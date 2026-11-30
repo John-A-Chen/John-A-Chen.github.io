@@ -130,7 +130,10 @@ export function initLogoLoop() {
 
   track.appendChild(primaryList);
   track.appendChild(mirrorList);
-  viewport.appendChild(track);
+  const mask = document.createElement("div");
+  mask.className = "logo-loop-mask";
+  mask.appendChild(track);
+  viewport.appendChild(mask);
   root.appendChild(viewport);
 
   nav.insertBefore(root, randomButton);

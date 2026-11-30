@@ -418,6 +418,7 @@
   bottom: auto;
   right: var(--calc-right);
   max-height: calc(100vh - 7.5rem);
+  max-height: calc(100dvh - 7.5rem);
   border: 1px solid rgba(188, 214, 238, 0.38);
   border-radius: 1rem;
   background: rgba(10, 32, 57, 0.9);
@@ -479,6 +480,7 @@
   .calc-drawer {
     top: 50%;
     max-height: calc(100vh - 12rem);
+    max-height: calc(100dvh - 12rem);
   }
 }
 
