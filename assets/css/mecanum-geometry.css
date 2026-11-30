@@ -9,11 +9,11 @@
 }
 
 .tool-hero {
-  padding: 2.6rem 0 1.2rem;
+  padding: 3rem 0 1rem;
 }
 
 .tool-hero h1 {
-  margin: 0.5rem 0 0.7rem;
+  margin: 0.5rem 0 0.75rem;
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.05;
@@ -21,25 +21,25 @@
 
 .tool-hero p {
   max-width: 62ch;
-  margin: 0 0 1.2rem;
+  margin: 0 0 1rem;
   color: var(--muted-strong);
 }
 
 .tool-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
 .tool-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.7rem;
-  margin: 1.4rem 0 0;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
 }
 
 .tool-stat {
-  padding: 0.75rem 0.9rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--border);
   border-left: 3px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -71,7 +71,7 @@
 .plot-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
+  gap: 1rem;
 }
 
 .plot-grid.single {
@@ -79,14 +79,14 @@
 }
 
 .plot h3 {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.5rem;
 }
 
 .plot canvas {
   display: block;
   width: 100%;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 0.75rem;
   background: var(--plot-bg);
   touch-action: none;
 }
@@ -104,7 +104,7 @@
 .plot-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
+  gap: 1rem;
   margin: 0 0 0.5rem;
   color: var(--muted-strong);
   font-size: 0.82rem;
@@ -114,7 +114,7 @@
   display: inline-block;
   width: 18px;
   height: 3px;
-  margin-right: 0.4rem;
+  margin-right: 0.5rem;
   border-radius: 2px;
   vertical-align: middle;
 }
@@ -123,9 +123,9 @@
 .field {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 92px;
-  gap: 0.2rem 0.6rem;
+  gap: 0.25rem 0.5rem;
   align-items: center;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.75rem;
 }
 
 .field label {
@@ -142,9 +142,9 @@
 .field input[type="number"],
 .field select {
   width: 100%;
-  padding: 0.3rem 0.4rem;
+  padding: 0.25rem 0.5rem;
   border: 1px solid var(--border-strong);
-  border-radius: 7px;
+  border-radius: 0.5rem;
   background: var(--surface);
   color: var(--text);
   font: 500 0.86rem "IBM Plex Mono", monospace;
@@ -154,15 +154,15 @@
 .field-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 1.2rem;
-  margin-bottom: 0.6rem;
+  gap: 0 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .tool-check {
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  margin: 0.2rem 0 1rem;
+  margin: 0.25rem 0 1rem;
   color: var(--muted-strong);
   font-size: 0.88rem;
 }
@@ -181,7 +181,7 @@
 
 .tool-table th,
 .tool-table td {
-  padding: 0.4rem 0.6rem;
+  padding: 0.5rem 0.5rem;
   border-bottom: 1px solid var(--border);
   text-align: right;
 }
@@ -206,8 +206,8 @@
 .tool-table .good { color: var(--good); }
 
 .tool-warning {
-  margin: 0.6rem 0 0;
-  padding: 0.55rem 0.75rem;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--bad);
   border-radius: 8px;
   color: var(--bad);
@@ -221,9 +221,9 @@
 .tool-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
+  gap: 0.75rem;
   align-items: center;
-  margin-top: 0.9rem;
+  margin-top: 1rem;
 }
 
 .tool-equations {
@@ -242,7 +242,7 @@
   bottom: 1rem;
   z-index: 40;
   width: var(--drawer-w);
-  padding: 1rem 1rem 1.2rem;
+  padding: 1rem 1rem 1rem;
   overflow-y: auto;
   border: 1px solid var(--border-strong);
   border-right: 0;
@@ -258,7 +258,7 @@
 }
 
 .calc-drawer h2 {
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.5rem;
   color: var(--accent);
   font: 600 0.74rem "IBM Plex Mono", monospace;
   letter-spacing: 0.1em;
@@ -269,7 +269,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .calc-pin {
@@ -302,7 +302,7 @@
 }
 
 .calc-presets button {
-  padding: 0.45rem 0.4rem;
+  padding: 0.5rem 0.5rem;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   background: var(--surface);
@@ -327,7 +327,7 @@
   padding: 0;
   border: 1px solid var(--border-strong);
   border-right: 0;
-  border-radius: 10px 0 0 10px;
+  border-radius: 0.75rem 0 0 0.75rem;
   background: var(--surface-strong);
   color: var(--muted-strong);
   font: 600 0.68rem "IBM Plex Mono", monospace;
@@ -436,7 +436,7 @@
   place-items: center;
   width: 22px;
   height: 104px;
-  border-radius: 0.8rem 0 0 0.8rem;
+  border-radius: 0.75rem 0 0 0.75rem;
   font-size: 0;
 }
 
