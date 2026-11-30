@@ -98,7 +98,9 @@ export const siteProfile = {
         "Relevant study: Sensors and Control, Dynamic Systems and Control, Machines and Mechanisms, Embedded Mechatronics and Industrial Robotics."
     }
   ],
-  // Shown as one compact list. `image` and `credential` are optional.
+  // Shown as one compact list that follows the Technical / Non-technical tabs on the experience page.
+  // `category` is "technical" (the default), "other" (non-technical) or "both".
+  // `image` and `credential` are optional.
   certifications: [
     {
       title: "SOLIDWORKS Associate (CSWA)",
@@ -117,6 +119,26 @@ export const siteProfile = {
     {
       title: "First Place, Inter-University Design Competition",
       note: "Award / Engineers Without Borders / Mar 2023"
+    },
+    {
+      title: "White Card",
+      note: "General construction induction",
+      category: "both"
+    },
+    {
+      title: "RSA and RSG",
+      note: "Responsible service of alcohol and gambling",
+      category: "other"
+    },
+    {
+      title: "Working with Children Check",
+      note: "Clearance for child-related work",
+      category: "other"
+    },
+    {
+      title: "Driver licence",
+      note: "Provisional P2 / Car",
+      category: "other"
     }
   ],
   socials: [

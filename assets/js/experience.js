@@ -70,6 +70,8 @@ function renderExperience() {
   if (experienceList) {
     experienceList.innerHTML = createTimelineItems(rolesFor(activeGroup));
   }
+
+  renderCredentials();
 }
 
 if (experienceTabs) {
@@ -83,8 +85,6 @@ if (experienceTabs) {
     experienceTabs.querySelector(".is-active")?.focus();
   });
 }
-
-renderExperience();
 
 if (educationList) {
   educationList.innerHTML = createTimelineItems(siteProfile.educationTimeline || []);
@@ -116,8 +116,27 @@ function createCredentialRows(items) {
     .join("");
 }
 
-if (certificationGrid) {
-  certificationGrid.innerHTML = createCredentialRows(siteProfile.certifications || []);
+// The list under Education follows the same two tabs as the work history.
+const credentialHeadings = {
+  technical: "Certifications and awards",
+  other: "Licences and checks"
+};
+
+function renderCredentials() {
+  if (!certificationGrid) {
+    return;
+  }
+  const items = (siteProfile.certifications || []).filter((item) => {
+    const category = item.category || "technical";
+    return category === "both" || category === activeGroup;
+  });
+  certificationGrid.innerHTML = createCredentialRows(items);
+  const heading = document.getElementById("exp-cert-heading");
+  if (heading) {
+    heading.textContent = credentialHeadings[activeGroup];
+  }
 }
+
+renderExperience();
 
 initRevealAnimations();
