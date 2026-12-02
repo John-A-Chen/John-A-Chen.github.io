@@ -424,41 +424,43 @@ export const projects = [
     slug: "robo-arm",
     featured: true,
     title: "Four-Bar Robot Hand",
-    subtitle: "A 3D-printable robot hand whose fingers are driven by four-bar linkages, developed over five CAD iterations from a published prosthetic hand design.",
-    year: "2024-2025",
-    status: "Fingers designed, thumb in progress",
+    subtitle: "A human-size robot hand with linkage-driven fingers and visible linear actuators, developed over six CAD iterations from a published prosthetic hand design.",
+    year: "2024-2026",
+    status: "Four fingers closing in CAD, palm and thumb in progress",
     projectType: "Solo",
     tags: [
       "Robotics",
       "Mechanisms",
       "Four-Bar Linkage",
       "CAD",
+      "FEA",
       "3D Printing"
     ],
-    thumbnail: "assets/images/projects/robo-arm/cad/iteration-5-hand-iso.png",
-    heroImage: "assets/images/projects/robo-arm/cad/iteration-5-hand-iso.png",
+    thumbnail: "assets/images/projects/robo-arm/renders/hand2-hero-closed.jpg",
+    heroImage: "assets/images/projects/robo-arm/renders/hand2-hero-closed.jpg",
     cardImages: [
+      "assets/images/projects/robo-arm/renders/hand2-hero-closed.jpg",
+      "assets/images/projects/robo-arm/renders/hand2-hero-open.jpg",
+      "assets/images/projects/robo-arm/renders/hand2-side-closed.jpg",
+      "assets/images/projects/robo-arm/renders/hand2-front-closed.jpg",
       "assets/images/projects/robo-arm/cad/iteration-5-hand-iso.png",
-      "assets/images/projects/robo-arm/cad/iteration-1-finger-iso.png",
-      "assets/images/projects/robo-arm/cad/iteration-2-assembly-iso.png",
-      "assets/images/projects/robo-arm/cad/iteration-3-hand-iso.png",
-      "assets/images/projects/robo-arm/cad/iteration-4-hand-iso.png",
-      "assets/images/projects/robo-arm/cad/iteration-4-thumb-iso.png",
-      "assets/images/projects/robo-arm/cad/iteration-5-finger-iso.png"
+      "assets/images/projects/robo-arm/cad/iteration-1-finger-iso.png"
     ],
-    summary: "Each finger curls through a four-bar linkage, so one input moves the whole finger. Every iteration improved clearance and range of motion. The thumb is still unsolved.",
+    summary: "A mecha hand with rigid linkages and visible pistons instead of tendons. Each finger curls all three joints from one linear actuator through two crossed four-bar linkages. The detailed write-up compares the finger with the paper it came from.",
     overview: [
-      "This project is a robot hand built around four-bar linkage fingers. It started from a published design for a 3D-printed prosthetic hand and reworks the linkage geometry in SolidWorks.",
-      "The CAD runs through five iterations, from a single finger to a multi-finger hand. Each one adjusted the linkage to give more clearance between parts and a wider range of motion."
+      "This project is a robot hand built around four-bar linkage fingers. It started from a published design for a 3D-printed prosthetic hand (Abdul Wahit et al., 2020) and reworks the linkage geometry in SolidWorks. Instead of hidden tendons, each finger is pushed by a small linear actuator you can see, a bit like a Gundam hand.",
+      "The CAD runs through six iterations, from a single finger to a four-finger hand. The current version, Hand 2, uses one LA-WR mini linear actuator per finger and gives the middle finger and pinky their own bone and link lengths, matched to a human hand."
     ],
     problem: [
       "A finger has several joints, and putting an actuator on each one makes a hand heavy and complicated. A four-bar linkage couples the joints so a single input curls the whole finger.",
-      "The published design gave a starting geometry. The work here was improving its clearance and range of motion while keeping the parts printable."
+      "The published design gives bone lengths and measured joint angles but not its linkage dimensions, and its print reached only 79% of its designed range. The work here was to rebuild the linkage, beat that range, and make it strong enough to grip real objects while keeping the parts printable."
     ],
     role: [
-      "Reworked the four-bar finger linkage from the published design",
-      "Modelled the fingers and hand assemblies in SolidWorks across five iterations",
-      "Exported parts for 3D printing"
+      "Reverse-engineered and redesigned the four-bar finger linkage from the published design",
+      "Modelled the fingers, hand and a parametric linear actuator library in SolidWorks across six iterations",
+      "Solved the linkage kinematics and statics from the CAD pin positions in Python",
+      "Ran linear static FEA on every link variant (gmsh and scikit-fem)",
+      "Rendered and animated the hand in Blender from the CAD export"
     ],
     process: [
       {
@@ -467,25 +469,31 @@ export const projects = [
       },
       {
         title: "Iterations 2 and 3: from finger to hand",
-        body: "The finger was built into an assembly and then into a full hand layout."
+        body: "The finger was built into an assembly with a servo mount, and then into a full hand layout."
       },
       {
         title: "Iterations 4 and 5: refinement and the thumb",
-        body: "Later iterations reworked the linkage for more clearance and range of motion, and included attempts at a thumb, which is not yet resolved."
+        body: "Later iterations reworked the linkage for more clearance and range of motion, and included first attempts at a thumb."
+      },
+      {
+        title: "Iteration 6 and Hand 2: actuators, analysis and proportions",
+        body: "The finger was scaled to my own hand and the cranks moved to 6.4 mm, which raised the end-joint range from 77 to 92 degrees. Each finger got a linear actuator on a 15.44 mm lever. FEA showed the thin links yielding at about 17 N at the fingertip, so they were widened to 6 mm, which moved that to 35 to 45 N. A kinematic check then showed the middle finger only closing to 77 degrees because its actuator sat too far back; moving it and lengthening the middle finger to human proportions brought it to 95 degrees like the others."
       }
     ],
     technicalHighlights: [
       {
-        title: "Four-bar finger linkage",
-        body: "Each finger is a four-bar linkage, so its joints move together from one input instead of needing an actuator at every joint."
+        title: "One actuator, three joints",
+        body: "Two crossed four-bars couple the middle and end joints to the knuckle, so one linear actuator curls the whole finger, and each finger moves on its own."
       },
       {
-        title: "Clearance and range of motion",
-        body: "The main changes between iterations were to stop links colliding with each other and to let the finger travel further."
+        title: "Checked before printing",
+        body: "The linkage was solved from the CAD and every link checked with FEA. The write-up compares range and strength with the paper and finds the finger mostly adapted rather than stronger: the links are stronger, the wire pins are not."
       }
     ],
     tools: [
       "SolidWorks",
+      "Python (NumPy, gmsh, scikit-fem)",
+      "Blender",
       "3D printing",
       "GitHub"
     ],
@@ -495,9 +503,87 @@ export const projects = [
       drawings: null,
       print: "https://github.com/John-A-Chen/Robo-Arm/tree/main/stl",
       docs: "https://github.com/John-A-Chen/Robo-Arm/tree/main/docs",
-      media: null
+      media: null,
+      tool: { href: "robo-arm/design.html", label: "Read the design write-up" }
     },
     gallery: [
+      {
+        src: "assets/images/projects/robo-arm/renders/hand2-pose-point.jpg",
+        alt: "Hand 2 pointing, index open and the other fingers closed",
+        caption: "Each finger has its own actuator: pointing.",
+        group: "Hand 2 renders",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand2-pose-ripple.jpg",
+        alt: "Hand 2 fingers at staggered positions",
+        caption: "The four actuators at 0, 33, 66 and 100% stroke.",
+        group: "Hand 2 renders",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/analysis/finger-section.gif",
+        alt: "Half-section of the finger opening and closing",
+        caption: "Half section of the index finger, drawn from the CAD meshes and the linkage solution.",
+        group: "Analysis",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand2-hero-closed.jpg",
+        alt: "Hand 2 fingers closed, three-quarter view",
+        caption: "Hand 2 fingers curled, rendered in Blender. Render colours are placeholders; the parts will be printed in PA6.",
+        group: "Hand 2 renders",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand2-hero-open.jpg",
+        alt: "Hand 2 fingers open, three-quarter view",
+        caption: "Open, with one LA-WR linear actuator behind each finger.",
+        group: "Hand 2 renders",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand2-side-open.jpg",
+        alt: "Hand 2 side view, open",
+        caption: "Side view, open. The middle finger is longer, matched to human proportions.",
+        group: "Hand 2 renders",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand2-side-closed.jpg",
+        alt: "Hand 2 side view, closed",
+        caption: "Side view, closed: about 95 degrees at the knuckle and 296 degrees of total curl.",
+        group: "Hand 2 renders",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand2-front-closed.jpg",
+        alt: "Hand 2 fist from the front",
+        caption: "The fist from the front.",
+        group: "Hand 2 renders",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand2-top-open.jpg",
+        alt: "Hand 2 from above, open",
+        caption: "From above: the fingers splay 7 degrees apart.",
+        group: "Hand 2 renders",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand2-back-closed.jpg",
+        alt: "Hand 2 from behind, closed",
+        caption: "From behind, showing the actuators on the back of the hand.",
+        group: "Hand 2 renders",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/analysis/fea-in-place.jpg",
+        alt: "FEA stress plot of the LinkPIP link",
+        caption: "The links in place on a straight finger at 16 N, coloured by FEA stress: low everywhere except the loaded pin holes.",
+        group: "Analysis",
+        source: "render"
+      },
       {
         src: "assets/images/projects/robo-arm/cad/iteration-5-hand-iso.png",
         alt: "Iteration 5 hand, isometric view",
@@ -579,12 +665,14 @@ export const projects = [
     ],
     lessonsLearned: [
       "Each generation works from a published design, improving the clearance and range of motion of its linkage: Abdul Wahit et al., <a class=\"text-link\" href=\"https://www.mdpi.com/1424-8220/20/15/4174\" target=\"_blank\" rel=\"noreferrer\">3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application</a>, Sensors, 2020.",
-      "I designed several fingers but have not yet worked out a thumb."
+      "A linkage multiplies the fingertip load about 15 times in its first link, so the small parts near the pins decide how strong the finger is, not the bones.",
+      "Checking the kinematics of the whole assembly, not one finger, caught a mounting error that would only have shown up after printing."
     ],
     futureWork: [
-      "Design a thumb to go with the existing fingers.",
-      "Print the latest iteration and check its motion against the CAD.",
-      "Add actuation and control once the mechanical design is settled."
+      "Finish the palm and the thumb, starting with the curl actuator and a locked swing.",
+      "Replace the wire pins with dowels so the links, not the pins, set the strength.",
+      "Print the hand and measure its joint angles and fingertip load against the paper.",
+      "Wire the actuators to an ESP32 with fingertip switches so each finger stops on contact."
     ],
     relatedProjects: ["mecanum-wheel-study", "warman-attempts"]
   },
