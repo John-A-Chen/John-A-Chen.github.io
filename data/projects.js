@@ -1695,54 +1695,218 @@ export const allProjects = [
     relatedProjects: ["holoassist-ai", "forestguard", "matlab-welding-robot"]
   },
   {
-    slug: "self-driving-car",
-    course: "Programming for Mechatronic Systems",
-    featured: true,
-    title: "Self-Driving Car",
-    subtitle: "A simulated car that drives a track from its lidar: first with my own code, then with an AI policy.",
-    year: "2026",
-    status: "Laps the track; drifting still to come",
-    projectType: "Solo",
-    tags: ["Robotics", "AI Robotics", "Reinforcement Learning", "Simulation", "ROS 2"],
-    thumbnail: "assets/images/projects/self-driving-car/policy-lap.gif",
-    heroImage: "assets/images/projects/self-driving-car/policy-lap.gif",
-    summary: "My lidar-driven car from a university subject, taken further for fun with a learned racing line and an AI policy.",
-    overview: [
+    "slug": "self-driving-car",
+    "course": "Programming for Mechatronic Systems",
+    "featured": true,
+    "title": "Self-Driving Car",
+    "subtitle": "A simulated car that drives a track from its lidar: first with my own code, then with an AI policy.",
+    "year": "2025-2026",
+    "status": "Laps the track; drifting not working yet",
+    "projectType": "Solo",
+    "tags": [
+      "Robotics",
+      "AI Robotics",
+      "Reinforcement Learning",
+      "Simulation",
+      "ROS 2"
+    ],
+    "thumbnail": "assets/images/projects/self-driving-car/policy-lap.gif",
+    "heroImage": "assets/images/projects/self-driving-car/policy-lap.gif",
+    "summary": "My lidar-driven car from a university subject, taken further for fun with a learned racing line and an AI policy.",
+    "overview": [
       "A car in the Gazebo simulator that drives a walled track using a lidar. It started as my project for a programming subject.",
       "I came back to it to make it faster and to see how an AI compares with the code I wrote."
     ],
-    problem: [
+    "problem": [
       "Mostly for fun. My final project idea was to make it drift, and I wanted to know whether a trained policy could drive the car, which was hard to drive by hand."
     ],
-    role: [
-      "Wrote the original goal-following and lidar nodes",
-      "Added speed control, the racing line and the AI policy in December 2026",
-      "The simulator, car model and interface came from the course"
+    "role": [
+      "Wrote the original goal-following, lidar and mission code",
+      "December 2026: speed control, racing line, AI policy, click to drive and the drift attempt, with an AI coding assistant",
+      "The simulator, car model and vehicle interface came from the course"
     ],
-    tools: ["ROS 2 Humble", "Ignition Gazebo", "C++", "Python", "PPO"],
-    process: [
-      { title: "The course project", body: "The car had to find its way round a walled track from a lidar. My nodes picked the next goal in the corridor and steered to it.", figure: "assets/images/projects/self-driving-car/chase-first-lap.gif" },
-      { title: "Learning the track", body: "December 2026: record one lap, smooth a line through it, then follow that line with planned speeds. 75 seconds, down from 183.", figure: "assets/images/projects/self-driving-car/racing-line-map.png" },
-      { title: "Training an AI", body: "A policy given only 19 lidar distances and its speed, trained in a fast copy of the track, not in the simulator itself.", figure: "assets/images/projects/self-driving-car/what-the-ai-sees.png" },
-      { title: "Into the wall", body: "It lapped the copy and crashed at the first big corner in Gazebo, again and again. Measuring the car showed my copy was too kind about braking and steering.", figure: "assets/images/projects/self-driving-car/policy-first-try.gif" },
-      { title: "Two mistakes of mine", body: "The real causes were simpler. The lidar updates 3 times a second but I had trained at 10, and the car lets go of the pedals if commands stop arriving.", figure: "assets/images/projects/self-driving-car/policy-lap.gif" }
+    "tools": [
+      "ROS 2 Humble",
+      "Ignition Gazebo",
+      "C++",
+      "Python",
+      "PPO"
     ],
-    gallery: [
-      { src: "assets/images/projects/self-driving-car/policy-lap.gif", alt: "The AI driving a lap.", caption: "The AI driving a lap." },
-      { src: "assets/images/projects/self-driving-car/chase-racing-line.gif", alt: "Following the racing line.", caption: "Following the racing line." },
-      { src: "assets/images/projects/self-driving-car/racing-line-map.png", alt: "The learned racing line.", caption: "The learned racing line." },
-      { src: "assets/images/projects/self-driving-car/chase-first-lap.gif", alt: "The first lap with speed control.", caption: "The first lap with speed control." },
-      { src: "assets/images/projects/self-driving-car/what-the-ai-sees.png", alt: "Everything the AI is given.", caption: "Everything the AI is given." },
-      { src: "assets/images/projects/self-driving-car/policy-first-try.gif", alt: "The first attempt in Gazebo.", caption: "The first attempt in Gazebo." }
+    "gallery": [
+      {
+        "src": "assets/images/projects/self-driving-car/driving-nodes.svg",
+        "alt": "The nodes that drive it.",
+        "caption": "The nodes that drive it."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/chase-first-lap.gif",
+        "alt": "First full lap with speed control.",
+        "caption": "First full lap with speed control."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/racing-line-map.png",
+        "alt": "The learned line on the track.",
+        "caption": "The learned line on the track."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/racing-line.svg",
+        "alt": "From one recorded lap to a followed line.",
+        "caption": "From one recorded lap to a followed line."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/chase-racing-line.gif",
+        "alt": "Following the racing line.",
+        "caption": "Following the racing line."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/race-comparison.gif",
+        "alt": "The two drivers side by side.",
+        "caption": "The two drivers side by side."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/what-the-ai-sees.png",
+        "alt": "Everything the policy is given.",
+        "caption": "Everything the policy is given."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/policy-first-try.gif",
+        "alt": "An early attempt in Gazebo.",
+        "caption": "An early attempt in Gazebo."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/policy-lap.gif",
+        "alt": "The AI driving a lap.",
+        "caption": "The AI driving a lap."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/chase-corner.jpg",
+        "alt": "Through a corner.",
+        "caption": "Through a corner."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/click-drive.png",
+        "alt": "Five clicked points and the path driven.",
+        "caption": "Five clicked points and the path driven."
+      },
+      {
+        "src": "assets/images/projects/self-driving-car/drift-attempt.gif",
+        "alt": "Best attempt from above. Pink is sliding.",
+        "caption": "Best attempt from above. Pink is sliding."
+      }
     ],
-    lessonsLearned: [
+    "lessonsLearned": [
       "Check the plumbing before blaming the model: decision rate and command timing mattered more than physics.",
       "A policy is only as good as the world it practised in.",
       "If stopping costs less than crashing, the car learns to park."
     ],
-    futureWork: [
+    "futureWork": [
       "Tune the racing-line follower as hard as the AI, for a fair comparison.",
       "Get it to hold a drift."
+    ],
+    "chapters": [
+      {
+        "id": "coursework",
+        "label": "Where it started",
+        "parts": [
+          {
+            "title": "Three assignments",
+            "text": [
+              "Programming for Mechatronic Systems built up over the semester. The first assignment was C++ controllers that drive a vehicle to goals, with a small state machine for the car: cruise, brake, stop. The second added threads and more than one vehicle, including a quadcopter, and an attempt at ordering the goals (travelling salesman). The third moved to ROS 2 and a lidar."
+            ],
+            "figures": []
+          },
+          {
+            "title": "The lidar car",
+            "text": [
+              "For the last one the car had to get round a walled track. My nodes look at the lidar, find the next goal in the corridor and steer to it. My final project idea was to make it drift.",
+              "Coming back to it, it needed a few fixes to run at all, then speed control so it slowed for corners. That got a lap in 182.8 s."
+            ],
+            "figures": [
+              "assets/images/projects/self-driving-car/driving-nodes.svg",
+              "assets/images/projects/self-driving-car/chase-first-lap.gif"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "racing",
+        "label": "The racing line",
+        "parts": [
+          {
+            "title": "Learn the track, then drive it properly",
+            "text": [
+              "Added in December 2026, with an AI coding assistant (Claude). Record one lap, smooth a line through it inside the walls, plan a speed for every point from how tight the corner is, and follow it with a small C++ node. 75.2 s."
+            ],
+            "figures": [
+              "assets/images/projects/self-driving-car/racing-line-map.png",
+              "assets/images/projects/self-driving-car/racing-line.svg",
+              "assets/images/projects/self-driving-car/chase-racing-line.gif",
+              "assets/images/projects/self-driving-car/race-comparison.gif"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ai",
+        "label": "The AI",
+        "parts": [
+          {
+            "title": "What it gets to see",
+            "text": [
+              "Only 19 lidar distances and its speed. No map and no position. It outputs steering and pedals. It is trained with PPO in a fast copy of the track, because training inside the simulator would take far too long."
+            ],
+            "figures": [
+              "assets/images/projects/self-driving-car/what-the-ai-sees.png"
+            ]
+          },
+          {
+            "title": "Into the wall",
+            "text": [
+              "It lapped the copy and then hit the wall about 190 m into the real simulator, again and again.",
+              "I measured the car: full brakes give about 5.5 m/s², grip is about 9 m/s² sideways, and the wheel takes about a second to get to full lock. My copy braked far too hard and steered too fast. Fixing that did not fix the crash."
+            ],
+            "figures": [
+              "assets/images/projects/self-driving-car/policy-first-try.gif"
+            ]
+          },
+          {
+            "title": "Two mistakes in the plumbing",
+            "text": [
+              "The lidar updates 3 times a second, but I had trained it deciding 10 times a second. And the car lets go of the pedals if commands stop arriving, so they have to be repeated.",
+              "With both fixed it lapped in 62.9 s and kept going for more than four laps without touching a wall.",
+              "That is not a perfectly fair win over 75.2 s: the racing-line code plans its speeds cautiously and could probably be tuned faster."
+            ],
+            "figures": [
+              "assets/images/projects/self-driving-car/policy-lap.gif",
+              "assets/images/projects/self-driving-car/chase-corner.jpg"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "playing",
+        "label": "Drift and click to drive",
+        "parts": [
+          {
+            "title": "Click to drive",
+            "text": [
+              "A small window: click some points and the car drives a smooth loop through them. In a test with five points it stayed 0.4 m off on average. It drives with grip."
+            ],
+            "figures": [
+              "assets/images/projects/self-driving-car/click-drive.png"
+            ]
+          },
+          {
+            "title": "Drifting, not there yet",
+            "text": [
+              "I gave the car less rear grip and a second motion sensor on the front axle, then tried 120 sets of controller settings. The best one slides about 37% of the time and grips again in between, so it is loops and wiggles rather than a held drift."
+            ],
+            "figures": [
+              "assets/images/projects/self-driving-car/drift-attempt.gif"
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -2047,9 +2211,9 @@ export const allProjects = [
         "caption": "Sketching the sensor frame in Blender."
       },
       {
-        "src": "assets/images/projects/forestguard/repo/images/31_gazebo_husky_side_profile.png",
-        "alt": "The Husky with the frame, cameras and LiDAR.",
-        "caption": "The Husky with the frame, cameras and LiDAR."
+        "src": "assets/images/projects/forestguard/report/husky.png",
+        "alt": "The robot, rendered from its description file.",
+        "caption": "The robot, rendered from its description file."
       },
       {
         "src": "assets/images/projects/forestguard/repo/images/32_rviz_husky_tf_axes_visualization.png",
@@ -2228,7 +2392,7 @@ export const allProjects = [
             ],
             "figures": [
               "assets/images/projects/forestguard/repo/images/29_blender_chassis_frame_mockup.png",
-              "assets/images/projects/forestguard/repo/images/31_gazebo_husky_side_profile.png"
+              "assets/images/projects/forestguard/report/husky.png"
             ]
           },
           {
