@@ -504,7 +504,8 @@ export const allProjects = [
       print: "https://github.com/John-A-Chen/Robo-Arm/tree/main/stl",
       docs: "https://github.com/John-A-Chen/Robo-Arm/tree/main/docs",
       media: null,
-      tool: { href: "robo-arm/design.html", label: "Read the design write-up" }
+      tool: { href: "robo-arm/design.html", label: "Read the design write-up" },
+      calculator: { href: "four-bar.html", label: "Try the four-bar calculator" }
     },
     gallery: [
       {

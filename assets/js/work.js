@@ -1,5 +1,5 @@
-import { projects } from "../../data/projects.js?v=202612222339";
-import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=202612222339";
+import { projects } from "../../data/projects.js?v=202612222343";
+import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=202612222343";
 
 // Order on the page. Projects not named here follow at the end.
 const order = ["robo-arm", "john-stm", "solid-connections", "mecanum-wheel-study", "holoassist", "holoassist-ai", "test-bench-vehicle", "matlab-welding-robot", "forestguard", "helical-heat-exchanger"];

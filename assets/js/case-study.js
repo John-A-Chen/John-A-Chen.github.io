@@ -1,6 +1,6 @@
-import { getProjectBySlug } from "../../data/projects.js?v=202612222339";
-import { repoImages } from "../../data/repo-images.js?v=202612222339";
-import { asset, followScroll, pictureFor, siteProfile, teamLabel, tintFor } from "./site.js?v=202612222339";
+import { getProjectBySlug } from "../../data/projects.js?v=202612222343";
+import { repoImages } from "../../data/repo-images.js?v=202612222343";
+import { asset, followScroll, pictureFor, siteProfile, teamLabel, tintFor } from "./site.js?v=202612222343";
 
 const project = getProjectBySlug(document.body.dataset.projectSlug);
 const page = document.getElementById("main-content");
@@ -91,6 +91,7 @@ function render() {
     href ? `<a class="btn${extra}" href="${href}" target="_blank" rel="noreferrer">${label}</a>` : "";
   const actions = [
     links.tool ? `<a class="btn btn-solid" href="${links.tool.href}">${links.tool.label.replace(/^Open G/, "Open the g").replace("Calculator", "calculator")}</a>` : "",
+    links.calculator ? `<a class="btn" href="${links.calculator.href}">${links.calculator.label}</a>` : "",
     external(links.website, "Project website", links.tool ? "" : " btn-solid"),
     external(links.repo, "Files on GitHub")
   ].join("");

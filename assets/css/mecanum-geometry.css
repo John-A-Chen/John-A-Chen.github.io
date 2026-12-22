@@ -1,7 +1,8 @@
-/* Mecanum wheel calculator. Loads after site.css. */
+/* Mecanum wheel and four-bar calculators. Loads after site.css. */
 .calc {
   --accent: #3f63b8; --warn: #b25a00; --good: #1d7a48; --bad: #bd2638;
   --muted: #505869; --text: #12151c; --surface: #fff; --border-strong: #8b93a3;
+  --link-in: #3f63b8; --link-mid: #d98a1f; --link-out: #1d7a48;
   display: grid; grid-template-columns: 330px minmax(0, 1fr); align-items: start;
 }
 
@@ -50,6 +51,10 @@
 .plot-note { max-width: 44em; margin-top: 10px; color: var(--muted); font-size: .97rem; line-height: 1.5; }
 .plot-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 8px; font-size: .95rem; }
 .plot-legend i { display: inline-block; width: 18px; height: 4px; margin-right: 8px; vertical-align: middle; }
+.position { display: flex; flex: 1; align-items: center; gap: 14px; min-width: 220px; min-height: 44px; font-weight: 600; }
+.position input { flex: 1; min-width: 0; height: 28px; margin: 0; accent-color: var(--accent); }
+#play { min-width: 100px; }
+#view-bars { margin-top: 22px; display: block; width: 100%; background: #fff; }
 .tool-scroll { overflow-x: auto; }
 .tool-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .tool-table th, .tool-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: right; }

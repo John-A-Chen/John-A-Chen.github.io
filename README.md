@@ -19,7 +19,7 @@ Short, separate pages; Work follows the opening screen on the home page.
 - `experience.html` - Experience
 - `contact.html` - Contact
 - `projects/*.html` - Project pages: one scrolling write-up with a section bar, built by `assets/js/case-study.js`
-- `projects/mecanum-geometry.html` - Geometry calculator
+- `projects/mecanum-geometry.html`, `projects/four-bar.html` - Calculators; shared parts in `assets/js/calc-tools.js`
 - `assets/css/site.css` - Site style
 - `assets/js/site.js` - Shared colours, main pictures and the section bar
 - `data/site.js`, `data/projects.js`, `data/repo-images.js` - Content
