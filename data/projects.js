@@ -92,7 +92,6 @@ export const allProjects = [
     ],
     tools: [
       "SolidWorks",
-      "Fusion 360",
       "Onshape",
       "GitHub",
       "3D printing",
@@ -314,7 +313,6 @@ export const allProjects = [
     ],
     tools: [
       "SolidWorks",
-      "Fusion 360",
       "GitHub",
       "FDM 3D printing",
       "Calipers and fit-check testing"
@@ -1085,7 +1083,6 @@ export const allProjects = [
     ],
     tools: [
       "SolidWorks",
-      "Fusion 360",
       "3D printing",
       "Mechanical measurement tools",
       "GitHub documentation"
@@ -1191,7 +1188,6 @@ export const allProjects = [
     ],
     tools: [
       "SolidWorks",
-      "Fusion 360",
       "Python",
       "OBD-II tooling",
       "GitHub",
@@ -1665,7 +1661,7 @@ export const allProjects = [
         caption: "Printed AprilTag cube preparation for repeatable physical perception tests."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/simtestingold.png",
+        src: "assets/images/projects/holoassist/simulation-testing.webp",
         alt: "HoloAssist simulation testing",
         caption: "Simulation testing capture from an earlier system-integration pass."
       }

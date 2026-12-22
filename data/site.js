@@ -44,7 +44,7 @@ export const siteProfile = {
   contactSubheading: "University of Technology Sydney (UTS) - I am practically always here.",
   contactEmail: "johnalfredchen@gmail.com",
   mapEmbedUrl:
-    "https://www.google.com/maps?q=Ultimo+NSW+2007+Australia&output=embed",
+    "https://www.google.com/maps?q=University+of+Technology+Sydney&z=15&output=embed",
   // category: "technical" or "other" decides which tab the role appears under.
   experienceTimeline: [
     {

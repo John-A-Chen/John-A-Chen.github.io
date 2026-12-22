@@ -1,4 +1,4 @@
-import { asset, initTabs, siteProfile } from "./site.js";
+import { asset, followScroll, siteProfile } from "./site.js";
 
 const rows = (items) =>
   items
@@ -8,7 +8,7 @@ const roles = (category) => rows(siteProfile.experienceTimeline.filter((role) =>
 
 document.getElementById("technical").innerHTML = roles("technical");
 document.getElementById("other").innerHTML = roles("other");
-document.getElementById("education").innerHTML = rows(siteProfile.educationTimeline);
+document.getElementById("education-list").innerHTML = rows(siteProfile.educationTimeline);
 document.getElementById("certifications").innerHTML = siteProfile.certifications
   .map(
     (item) => `<li><h3>${item.title}</h3><p>${item.note || ""}${
@@ -17,4 +17,4 @@ document.getElementById("certifications").innerHTML = siteProfile.certifications
   )
   .join("");
 
-initTabs(document.getElementById("tabs"), [...document.querySelectorAll("[data-panel]")]);
+followScroll(document.getElementById("tabs"));

@@ -16,7 +16,6 @@ export const disciplines = [
       { name: "Mechanism design", proof: ["robo-arm", "mecanum-wheel-study"] },
       { name: "3D printing", proof: ["mecanum-wheel-study", "helical-heat-exchanger"] },
       { name: "FEA", proof: ["robo-arm", "@motorsports"] },
-      { name: "Fusion 360", proof: ["mecanum-wheel-study"] },
       { name: "AS 1100 drawings", proof: ["@opentech"] },
       { name: "CAD automation", proof: ["@opentech"] },
       { name: "Controlled documentation", proof: ["@toshiba", "@opentech"] }

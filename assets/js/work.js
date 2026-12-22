@@ -2,7 +2,7 @@ import { projects } from "../../data/projects.js";
 import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js";
 
 // Order on the page. Projects not named here follow at the end.
-const order = ["robo-arm", "john-stm", "solid-connections", "mecanum-wheel-study", "holoassist", "test-bench-vehicle", "matlab-welding-robot", "forestguard", "holoassist-ai", "helical-heat-exchanger"];
+const order = ["robo-arm", "john-stm", "solid-connections", "mecanum-wheel-study", "holoassist", "holoassist-ai", "test-bench-vehicle", "matlab-welding-robot", "forestguard", "helical-heat-exchanger"];
 const rank = (project) => (order.includes(project.slug) ? order.indexOf(project.slug) : order.length);
 const list = [...projects].sort((a, b) => rank(a) - rank(b));
 

@@ -16,18 +16,19 @@ Short, separate pages instead of one long scroll.
 - `index.html` - Home, one screen
 - `portfolio.html` - Work, one project at a time (`assets/js/work.js` holds the order and short intros)
 - `skills.html` - Skills map; edit `data/skills.js`
-- `experience.html` - Experience, in tabs
+- `experience.html` - Experience
 - `contact.html` - Contact
-- `projects/*.html` - Project pages, in tabs, built by `assets/js/case-study.js`
+- `projects/*.html` - Project pages: one scrolling write-up with a section bar, built by `assets/js/case-study.js`
 - `projects/mecanum-geometry.html` - Geometry calculator
 - `assets/css/site.css` - Site style
-- `assets/js/site.js` - Shared colours, main pictures and tabs
+- `assets/js/site.js` - Shared colours, main pictures and the section bar
 - `data/site.js`, `data/projects.js`, `data/repo-images.js` - Content
 
 ## Project Images
 
 The main picture for a project is set in `pictures` in `assets/js/site.js`; without one, `heroImage` is used.
-The Images tab shows `heroImage`, `thumbnail`, `gallery` and the entries in `data/repo-images.js`.
+CAD renders in a project's `cad/` folder are shown with the backdrop cut away: run `python tools/cad-renders/cutouts.py` after adding one.
+The Images section shows `heroImage`, `thumbnail`, `gallery` and the entries in `data/repo-images.js`.
 
 ## Editing Projects
 

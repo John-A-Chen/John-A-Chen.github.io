@@ -18,19 +18,21 @@ const tints = {
   "helical-heat-exchanger": "#f0b48e",
   forestguard: "#b5dccb",
   holoassist: "#b9c9ec",
-  "holoassist-ai": "#f3bfd6"
+  "holoassist-ai": "#f3bfd6",
+  "matlab-welding-robot": "#b5dccb"
 };
-// The main picture for each project. "cut" pictures sit on white and blend into the colour.
+// The main picture for each project. "cut" pictures have no background and sit on the project's colour.
 const home = (name) => `assets/images/home/${name}.webp`;
+const cutOut = (name) => `assets/images/cut/${name}.webp`;
 const pictures = {
   "robo-arm": { src: home("hand-point"), alt: "Robot hand with one finger pointing and three curled" },
-  "john-stm": { src: home("desk-cube"), cut: true, alt: "CAD render of the desk cube with its screen and circuit board visible through a clear case" },
-  "solid-connections": { src: home("step-tracker"), cut: true, alt: "CAD render of the pink step tracker with its small screen and side connector" },
-  "mecanum-wheel-study": { src: home("mecanum-wheel"), cut: true, alt: "CAD render of a mecanum wheel with black angled rollers around a grey hub" },
-  "test-bench-vehicle": { src: home("test-bench"), cut: true, alt: "CAD render of the four-wheeled test-bench chassis" },
-  "helical-heat-exchanger": { src: home("heat-exchanger"), cut: true, alt: "CAD render of a tube bundle wrapped by a helical baffle" },
+  "john-stm": { src: cutOut("john-stm/enclosure-assembly-iso"), cut: true, alt: "CAD render of the desk cube with its screen and circuit board visible through a clear case" },
+  "solid-connections": { src: cutOut("solid-connections/device-assembly-iso"), cut: true, alt: "CAD render of the pink step tracker with its small screen and side connector" },
+  "mecanum-wheel-study": { src: cutOut("mecanum-wheel-study/wheel-assembly-latest-iso"), cut: true, alt: "CAD render of a mecanum wheel with black angled rollers around a grey hub" },
+  "test-bench-vehicle": { src: cutOut("test-bench-vehicle/chassis-7-iso"), cut: true, alt: "CAD render of the four-wheeled test-bench chassis" },
+  "helical-heat-exchanger": { src: cutOut("helical-heat-exchanger/final-assembly-iso"), cut: true, alt: "CAD render of a tube bundle wrapped by a helical baffle" },
   forestguard: { src: "assets/images/projects/forestguard/repo/images/12_gazebo_husky_between_trees.png", alt: "Simulated ground robot driving between trees" },
-  "matlab-welding-robot": { src: "assets/images/projects/matlab-welding-robot/repo/media/dsc03374.jpg", alt: "Photo from the welding robot project" }
+  "matlab-welding-robot": { src: home("welding-cell"), cut: true, alt: "Render of the simulated cell: a large orange KUKA arm holding work for a UR3e welding arm on a bench" }
 };
 const pictureFor = (project) =>
   pictures[project.slug] || { src: project.heroImage || project.thumbnail, alt: project.title, whole: true };
@@ -49,6 +51,39 @@ export function initTabs(nav, panels, onChange = () => {}, { keepScroll = false 
   };
   window.addEventListener("hashchange", show);
   show();
+}
+
+// Mark the section being read, and keep its link in view when the bar is wider than the screen.
+export function followScroll(nav) {
+  const links = [...nav.querySelectorAll("a[href^='#']")];
+  const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
+  let current;
+  const update = () => {
+    const line = nav.getBoundingClientRect().bottom + 60;
+    const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    let at = atEnd ? targets.length - 1 : 0;
+    if (!atEnd) targets.forEach((target, i) => { if (target.getBoundingClientRect().top <= line) at = i; });
+    if (at === current) return;
+    current = at;
+    links.forEach((link, i) => (i === at ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current")));
+    nav.scrollTo({ left: links[at].offsetLeft - nav.clientWidth / 2 + links[at].offsetWidth / 2 });
+  };
+  // A link to a folded section opens it.
+  const reveal = () => {
+    const target = targets.find((item) => `#${item.id}` === window.location.hash);
+    if (!target) return;
+    if (target.matches("details")) target.open = true;
+    target.scrollIntoView({ behavior: "instant" });
+  };
+  links.forEach((link, i) => link.addEventListener("click", () => { if (targets[i].matches("details")) targets[i].open = true; }));
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("hashchange", reveal);
+  reveal();
+  update();
+  // Text changes height when the fonts arrive, so land on the linked section again.
+  const landed = window.scrollY;
+  document.fonts?.ready.then(() => { if (window.scrollY === landed) reveal(); update(); });
 }
 
 const tintFor = (slug) => tints[slug] || "#d5dae6";

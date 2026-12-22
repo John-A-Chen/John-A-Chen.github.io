@@ -33,7 +33,10 @@
     </header>
     <main id="main-content">
       <section class="opening">
-        <img src="assets/images/home/hand-open.webp" alt="Render of a robot hand with white linkage fingers, open, each driven by its own linear actuator" width="1880" height="1050" fetchpriority="high" />
+        <video id="hand" src="assets/images/home/hand-loop.mp4" poster="assets/images/home/hand-open.webp" width="1600" height="900" autoplay muted loop playsinline aria-label="Render of a robot hand opening and closing, each finger driven by its own linear actuator"></video>
+        <script>
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const hand = document.getElementById("hand"); hand.autoplay = false; hand.pause(); }
+        </script>
         <div class="opening-text">
           <h1>John Alfred Chen</h1>
           <p>Mechanical and mechatronic engineering student at UTS, graduating in 2027. Currently a mechanical engineering intern at Toshiba.</p>
