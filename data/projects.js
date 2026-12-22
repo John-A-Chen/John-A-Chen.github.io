@@ -1746,130 +1746,249 @@ export const allProjects = [
     ]
   },
   {
-    slug: "holoassist-ai",
-    featured: true,
-    title: "UR3e + RG2 in MuJoCo",
-    detailsLabel: "Where it came from",
-    subtitle: "My MuJoCo package for the UR3e arm and OnRobot RG2 gripper, and the grasping project around it.",
-    year: "2026",
-    status: "Package works; learned grasping parked",
-    projectType: "Solo",
-    tags: ["AI Robotics", "Simulation", "MuJoCo", "Reinforcement Learning", "ROS 2"],
-    thumbnail: "assets/images/projects/holoassist-ai/pick-and-place.gif",
-    heroImage: "assets/images/projects/holoassist-ai/pick-and-place.gif",
-    summary: "A small MuJoCo model of the UR3e with a working RG2 gripper, made during a team project on learned grasping.",
-    overview: [
+    "slug": "holoassist-ai",
+    "featured": true,
+    "title": "UR3e + RG2 in MuJoCo",
+    "subtitle": "My MuJoCo package for the UR3e arm and OnRobot RG2 gripper, and the grasping project around it.",
+    "year": "2026",
+    "status": "Package works; learned grasping parked",
+    "projectType": "Solo",
+    "tags": [
+      "AI Robotics",
+      "Simulation",
+      "MuJoCo",
+      "Reinforcement Learning",
+      "ROS 2"
+    ],
+    "thumbnail": "assets/images/projects/holoassist-ai/pick-and-place.gif",
+    "heroImage": "assets/images/projects/holoassist-ai/pick-and-place.gif",
+    "summary": "A small MuJoCo model of the UR3e with a working RG2 gripper, made during a team project on learned grasping.",
+    "overview": [
       "A MuJoCo (MJCF) model of a Universal Robots UR3e with an OnRobot RG2 gripper, plus a small scene with a cube to pick up. It opens without a ROS workspace."
     ],
-    problem: [
+    "problem": [
       "I wanted the arm and gripper from our ROS 2 work as one small model I could open straight in MuJoCo and try things with. Mostly for fun."
     ],
-    role: [
-      "The package: MuJoCo model, four-bar gripper, frame matching and demo",
+    "role": [
+      "Ported Tony Le's RG2 and Universal Robots' UR3e ROS 2 descriptions into one MuJoCo model, matched the frames and added the demo",
       "In the team project: the MuJoCo simulation and staged policies, the move to Ignition Gazebo, and the project website"
     ],
-    tools: ["MuJoCo", "Python", "ROS 2 Humble", "PPO"],
-    process: [
-      { title: "Starting from the ROS 2 packages", body: "Universal Robots and Tony Le's OnRobot packages provide the meshes and measurements. They are linked as submodules instead of copied.", figure: "assets/images/projects/holoassist-ai/how-it-fits.svg" },
-      { title: "The gripper", body: "The RG2 fingers are a four-bar parallel jaw held together with equality constraints, so they open and close like the real linkage.", figure: "assets/images/projects/holoassist-ai/grasp.png" },
-      { title: "Arm frames and colours", body: "Rotations had to be written as quaternions: Euler angles that looked the same put the tool the wrong way round. In December 2026 the official UR colours were restored." },
-      { title: "A demo to show it works", body: "Added in December 2026: the arm picks up a cube and sets it down 14 mm from the target using inverse kinematics. It is scripted, with no perception or learning.", figure: "assets/images/projects/holoassist-ai/carry.png" }
+    "tools": [
+      "MuJoCo",
+      "Python",
+      "ROS 2 Humble",
+      "PPO"
     ],
-    technicalHighlights: [
-      { title: "The project: HoloAssist AI", body: "A team add-on to HoloAssist: find coloured cubes with an RGB-D camera, then learn to pick them up. A teammate's point-cloud clustering found the cubes to within about 1.6 cm in simulation.", figure: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering.gif" },
-      { title: "Where this package sits", body: "I did the MuJoCo side. My first training scene had a gripper that was only an open or closed flag, and I made this package, with moving fingers, in June 2026 during the project.", figure: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif" },
-      { title: "Where the project stopped", body: "We went from Gazebo to Ignition, then MuJoCo, and a teammate tried Isaac Sim. No single learned policy ever did the whole pick and place, and nothing ran on the real arm. It is parked there.", figure: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif" }
-    ],
-    links: {
-      repo: "https://github.com/John-A-Chen/onrobot-rg2-mujoco",
-      calculator: { href: "https://sebastian-baudille.github.io/HoloAssist-AI/", label: "HoloAssist AI team site" }
+    "links": {
+      "repo": "https://github.com/John-A-Chen/onrobot-rg2-mujoco",
+      "calculator": {
+        "href": "https://sebastian-baudille.github.io/HoloAssist-AI/",
+        "label": "HoloAssist AI team site"
+      }
     },
-    gallery: [
-      { src: "assets/images/projects/holoassist-ai/pick-and-place.gif", alt: "Scripted pick and place.", caption: "Scripted pick and place." },
-      { src: "assets/images/projects/holoassist-ai/grasp.png", alt: "Closing on the cube.", caption: "Closing on the cube." },
-      { src: "assets/images/projects/holoassist-ai/carry.png", alt: "Carrying the cube.", caption: "Carrying the cube." },
-      { src: "assets/images/projects/holoassist-ai/how-it-fits.svg", alt: "How the model is put together.", caption: "How the model is put together." },
-      { src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif", alt: "A learned MuJoCo policy from HoloAssist AI.", caption: "A learned MuJoCo policy from HoloAssist AI." },
-      { src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering.gif", alt: "HoloAssist AI: clustering finding the cubes.", caption: "HoloAssist AI: clustering finding the cubes." },
-      { src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif", alt: "HoloAssist AI: a teammate's Isaac Sim training.", caption: "HoloAssist AI: a teammate's Isaac Sim training." }
+    "gallery": [
+      {
+        "src": "assets/images/projects/holoassist-ai/how-it-fits.svg",
+        "alt": "Where each piece comes from.",
+        "caption": "Where each piece comes from."
+      },
+      {
+        "src": "assets/images/projects/holoassist-ai/open-closed.png",
+        "alt": "Open and closed, from the same model.",
+        "caption": "Open and closed, from the same model."
+      },
+      {
+        "src": "assets/images/projects/holoassist-ai/grasp.png",
+        "alt": "UR colours back, closing on the cube.",
+        "caption": "UR colours back, closing on the cube."
+      },
+      {
+        "src": "assets/images/projects/holoassist-ai/pick-and-place.gif",
+        "alt": "The full run.",
+        "caption": "The full run."
+      },
+      {
+        "src": "assets/images/projects/holoassist-ai/carry.png",
+        "alt": "Carrying the cube across.",
+        "caption": "Carrying the cube across."
+      },
+      {
+        "src": "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering.gif",
+        "alt": "A teammate's clustering finding the cubes.",
+        "caption": "A teammate's clustering finding the cubes."
+      },
+      {
+        "src": "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif",
+        "alt": "A learned MuJoCo policy from the project.",
+        "caption": "A learned MuJoCo policy from the project."
+      },
+      {
+        "src": "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif",
+        "alt": "A teammate's Isaac Sim training.",
+        "caption": "A teammate's Isaac Sim training."
+      }
     ],
-    lessonsLearned: [
+    "lessonsLearned": [
       "RL progress depends heavily on observation design, action scale, and environment fidelity; training plots need interpretation, not just display.",
       "The policies were never run on the real arm, because we were not allowed to.",
       "Gazebo cannot run environments in parallel unless it is headless, and a headless run cannot be checked by eye, so we used other methods for training."
     ],
-    relatedProjects: ["holoassist", "forestguard", "matlab-welding-robot"]
+    "relatedProjects": [
+      "holoassist",
+      "forestguard",
+      "matlab-welding-robot"
+    ],
+    "chapters": [
+      {
+        "id": "package",
+        "label": "The package",
+        "parts": [
+          {
+            "title": "Why a separate model",
+            "text": [
+              "Our ROS 2 setup needs a workspace, a driver and a launch file before you can see anything. I wanted one folder I could open straight in MuJoCo and poke at.",
+              "The gripper is not my design. It is OnRobot's RG2, and the ROS 2 description of it, the one our arm setup used, is Tony Le's. The arm is from Universal Robots' description. Both are linked as git submodules. What I made is the MuJoCo version that puts them together."
+            ],
+            "figures": [
+              "assets/images/projects/holoassist-ai/how-it-fits.svg"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gripper",
+        "label": "The gripper",
+        "parts": [
+          {
+            "title": "One motor, two moving fingers",
+            "text": [
+              "The RG2 is a four-bar parallel jaw: each side has an outer knuckle, an inner knuckle and a fingertip, and the tips stay parallel while they close. Tony Le's description expresses this with URDF mimic joints. In my MuJoCo version I drive one joint and tie the other five to it with equality constraints, with the fingertips on the opposite sign so they stay parallel.",
+              "The driven joint goes from 0 (open) to 0.8 rad (closed). I also had to switch off collisions between neighbouring links, otherwise the linkage fights itself."
+            ],
+            "figures": [
+              "assets/images/projects/holoassist-ai/open-closed.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "arm",
+        "label": "The arm",
+        "parts": [
+          {
+            "title": "Frames",
+            "text": [
+              "This one was annoying. Rotations written as Euler angles that looked equivalent put the tool the wrong way round in MuJoCo. Writing the multi-axis ones as quaternions, checked against the ROS 2 model, fixed it."
+            ],
+            "figures": []
+          },
+          {
+            "title": "Why it was grey",
+            "text": [
+              "MuJoCo could not load UR's Collada visual meshes here, so a script converts them to OBJ. MuJoCo gives each mesh one colour, so the script splits every part by colour. In December 2026 I got it back to the proper UR blue and greys."
+            ],
+            "figures": [
+              "assets/images/projects/holoassist-ai/grasp.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "demo",
+        "label": "The demo",
+        "parts": [
+          {
+            "title": "Pick it up, put it down",
+            "text": [
+              "Added in December 2026 with an AI coding assistant (Claude). The script works out joint angles for a gripper-pointing-down pose (damped least squares inverse kinematics), eases between them, closes, lifts, moves and opens. The cube is 4 cm and 50 g, and it finished 14 mm from the target in the recorded run.",
+              "It is scripted. It knows where the cube is, and there is no camera or learning in it."
+            ],
+            "figures": [
+              "assets/images/projects/holoassist-ai/pick-and-place.gif"
+            ]
+          },
+          {
+            "title": "Halfway",
+            "text": [
+              "The friction between the pads and the cube is all that holds it, so if the grip or contact settings are off it just slides out."
+            ],
+            "figures": [
+              "assets/images/projects/holoassist-ai/carry.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "project",
+        "label": "Where it came from",
+        "parts": [
+          {
+            "title": "HoloAssist AI",
+            "text": [
+              "A team add-on to HoloAssist: find coloured cubes with an RGB-D camera, then learn to pick them up. A teammate's point-cloud clustering found the cubes to within about 1.6 cm in simulation."
+            ],
+            "figures": [
+              "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering.gif"
+            ]
+          },
+          {
+            "title": "My side of it",
+            "text": [
+              "I did the MuJoCo simulation and the staged policies, the move to Ignition Gazebo and the project website. My first training scene had a gripper that was just an open or closed flag. I made this package, with fingers that actually move, in June 2026 during the project."
+            ],
+            "figures": [
+              "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif"
+            ]
+          },
+          {
+            "title": "Where it stopped",
+            "text": [
+              "We went Gazebo, then Ignition, then MuJoCo, and a teammate tried Isaac Sim. No single learned policy ever did the whole pick and place, and nothing ran on the real arm. It is parked there."
+            ],
+            "figures": [
+              "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif"
+            ]
+          }
+        ]
+      }
+    ]
   },
 
   {
-    slug: "forestguard",
-    course: "41068 Robotics Studio 1",
-    featured: true,
-    title: "ForestGuard",
-    subtitle:
-      "A ROS 2 Humble simulation stack for a Husky-style UGV, combining Gazebo, RViz, SLAM, Nav2, joystick teleop, and autonomy bringup from one launch file.",
-    year: "2025-2026",
-    status: "Sanitized public release",
-    projectType: "Project",
-    tags: ["ROS 2", "Autonomy", "Simulation", "Navigation", "Team Project"],
-    thumbnail: "assets/images/projects/forestguard/repo/images/02_gazebo_rviz_robotmodel_nav2_panel.png",
-    heroImage: "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.png",
-    summary:
-      "A simulation-first autonomy project that packages environment generation, robot localisation, perception debugging, UI control, and mission execution into a reproducible single-terminal workflow.",
-    overview: [
-      "ForestGuard is a simulation stack built around ROS 2 Humble for a Husky-style UGV operating in a forest environment. The project integrates Ignition/Gazebo, RViz visualisation, SLAM, Nav2, teleop, and autonomy behavior into one launch path so setup overhead is low and demonstrations are consistent.",
-      "The public repository is intentionally sanitized for subject protection, but still documents system architecture, launch workflow, UI operation, and world-generation tooling. The project is designed to be usable for demonstrations, debugging, and controlled variation of forest world layouts."
+    "slug": "forestguard",
+    "course": "41068 Robotics Studio 1",
+    "featured": true,
+    "title": "ForestGuard",
+    "subtitle": "A simulated Husky that drives through a forest looking for dead trees, with its own operator screen.",
+    "year": "2025-2026",
+    "status": "Demoed 2025; behaviour redone December 2026",
+    "projectType": "Project",
+    "tags": [
+      "ROS 2",
+      "Autonomy",
+      "Simulation",
+      "Navigation",
+      "Team Project"
     ],
-    problem: [
-      "Multi-node robotics stacks are easy to break when each subsystem is launched and configured manually. Reproducing the same working state for simulation, localisation, perception, and control can become unreliable.",
-      "ForestGuard addresses this by centralising bringup and documenting operator flow so users can run a full mission scenario from a single launch command while still exposing tuning entry points for Nav2, SLAM, perception, and autonomy."
+    "thumbnail": "assets/images/projects/forestguard/repo/images/23_ui_camera_and_radial_tree_map.png",
+    "heroImage": "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.png",
+    "summary": "A ROS 2 simulation where a Husky maps a forest, finds trees with LiDAR, checks their colour with cameras and reports the dead ones.",
+    "overview": [
+      "ForestGuard is a simulated ground robot for checking tree health. It drives around a forest, maps it, finds the trunks, and uses its cameras to decide whether each tree is healthy (green) or dead (red). You can watch and take over from one screen.",
+      "It was a Robotics Studio 1 team project, built on ROS 2 Humble, Ignition Gazebo and Nav2."
     ],
-    role: [
+    "problem": [
+      "Checking a forest tree by tree is slow, and a ground robot can get under the canopy where a drone cannot see the trunks. We actually started out on a drone and changed to the Husky.",
+      "For me it was mostly the first time wiring a whole robot together: world, sensors, mapping, detection, autonomy and a UI someone else could use."
+    ],
+    "role": [
       "Wrote all the control code for the Husky",
       "Built the operator GUI",
       "Set up the camera and the lidar approximation",
-      "Forest world pipeline development using terrain meshes and generated tree layouts"
+      "Forest world pipeline using terrain meshes and generated tree layouts",
+      "December 2026: calmer autonomy and a detection fix, done with an AI coding assistant"
     ],
-    process: [
-      {
-        title: "Single-command bringup architecture",
-        body:
-          "The stack was organised so Gazebo, bridges, state estimation, SLAM, Nav2, UI, and autonomy services are launched together from forestguardmission.launch.py. This reduced startup mismatch and made demos repeatable."
-      },
-      {
-        title: "Operator-first UI and control flow",
-        body:
-          "Controller actions were mapped to practical runtime tasks like teleop takeover, speed scaling, camera switching, and HSV mask mode toggling so the stack can be driven and debugged without opening multiple terminals."
-      },
-      {
-        title: "Procedural forest world generation",
-        body:
-          "Terrain and tree placement were separated into reusable scripts. Tree XY samples are snapped to terrain height and converted into SDF world files, enabling fast environment variants without manual object placement."
-      },
-      {
-        title: "Troubleshooting and tuning documentation",
-        body:
-          "The README captures dependency fixes, runtime failure modes, launch prerequisites, and key parameter files so users can recover quickly when simulation, TF, joystick, or rendering issues appear."
-      }
-    ],
-    technicalHighlights: [
-      {
-        title: "Integrated Nav2 + SLAM + autonomy workflow",
-        body:
-          "The project combines mapping/localisation and mission behavior in one simulation loop, allowing controlled transitions between manual teleop and autonomous execution."
-      },
-      {
-        title: "Perception debugging via HSV camera mode",
-        body:
-          "Camera view cycling and HSV remap mode support faster canopy threshold debugging and visual verification of segmentation behavior during runtime."
-      },
-      {
-        title: "Terrain-aware tree placement pipeline",
-        body:
-          "World generation scripts cast tree positions onto mesh height before SDF export, which keeps generated forests physically aligned with terrain geometry."
-      }
-    ],
-    tools: [
+    "tools": [
       "ROS 2 Humble",
       "Nav2",
       "SLAM Toolbox",
@@ -1878,44 +1997,414 @@ export const allProjects = [
       "Python",
       "PySide6"
     ],
-    links: {
-      repo: "https://github.com/John-A-Chen/ForestGuard",
-      cad: null,
-      drawings: null,
-      print: null,
-      docs: "https://github.com/John-A-Chen/ForestGuard#readme",
-      media: "https://github.com/John-A-Chen/ForestGuard/tree/main/images"
+    "links": {
+      "repo": "https://github.com/John-A-Chen/ForestGuard",
+      "cad": null,
+      "drawings": null,
+      "print": null,
+      "docs": "https://github.com/John-A-Chen/ForestGuard#readme",
+      "media": "https://github.com/John-A-Chen/ForestGuard/tree/main/images"
     },
-    gallery: [
+    "gallery": [
       {
-        src: "assets/images/projects/forestguard/repo/images/02_gazebo_rviz_robotmodel_nav2_panel.png",
-        alt: "ForestGuard Gazebo and RViz dual-view bringup",
-        caption: "Full simulation bringup showing Husky in Gazebo with RViz overlays and Nav2 context."
+        "src": "assets/images/projects/forestguard/report/system.svg",
+        "alt": "How the parts talk to each other.",
+        "caption": "How the parts talk to each other."
       },
       {
-        src: "assets/images/projects/forestguard/repo/images/23_ui_camera_and_radial_tree_map.png",
-        alt: "ForestGuard runtime UI with camera and tree map",
-        caption: "Operator UI panel with camera feed and radial tree-map view for runtime monitoring."
+        "src": "assets/images/projects/forestguard/report/first-bringup.png",
+        "alt": "Early bringup: one tree, every transform OK, Nav2 active.",
+        "caption": "Early bringup: one tree, every transform OK, Nav2 active."
       },
       {
-        src: "assets/images/projects/forestguard/repo/images/39_topdown_scan_with_tree_detections.png",
-        alt: "ForestGuard top-down LiDAR detections",
-        caption: "Top-down sensor map showing scan structure and tree detection feedback."
+        "src": "assets/images/projects/forestguard/report/first-tree-markers.png",
+        "alt": "First tree markers in RViz, one of them already marked red.",
+        "caption": "First tree markers in RViz, one of them already marked red."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/10_blender_terrain_with_tree_instances.png",
+        "alt": "Terrain with the tree instances placed on it.",
+        "caption": "Terrain with the tree instances placed on it."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/24_blender_island_forest_layout.png",
+        "alt": "The island layout, with a river.",
+        "caption": "The island layout, with a river."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.png",
+        "alt": "Down among the trees.",
+        "caption": "Down among the trees."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/13_gazebo_tree_detection_red_highlights.png",
+        "alt": "Green trees are healthy, red ones are the dead ones to find.",
+        "caption": "Green trees are healthy, red ones are the dead ones to find."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/29_blender_chassis_frame_mockup.png",
+        "alt": "Sketching the sensor frame in Blender.",
+        "caption": "Sketching the sensor frame in Blender."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/31_gazebo_husky_side_profile.png",
+        "alt": "The Husky with the frame, cameras and LiDAR.",
+        "caption": "The Husky with the frame, cameras and LiDAR."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/32_rviz_husky_tf_axes_visualization.png",
+        "alt": "Every TF frame on the robot.",
+        "caption": "Every TF frame on the robot."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/34_vscode_rviz_robot_model_config.png",
+        "alt": "Editing the URDF next to RViz.",
+        "caption": "Editing the URDF next to RViz."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/39_topdown_scan_with_tree_detections.png",
+        "alt": "LiDAR hits on trunks, in red.",
+        "caption": "LiDAR hits on trunks, in red."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/40_isometric_tree_map_overview.png",
+        "alt": "The map after looking around.",
+        "caption": "The map after looking around."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/06_hsv_calibration_ui_tree_silhouettes.png",
+        "alt": "Calibrator: picking out the canopy.",
+        "caption": "Calibrator: picking out the canopy."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/08_hsv_calibration_ui_variant_b.png",
+        "alt": "Green range dialled in.",
+        "caption": "Green range dialled in."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/09_hsv_calibration_ui_partial_mask_issue.png",
+        "alt": "Red tree in view, empty mask.",
+        "caption": "Red tree in view, empty mask."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/15_segmentation_debug_red_green_overlay.png",
+        "alt": "Mask view with green and red picked out.",
+        "caption": "Mask view with green and red picked out."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/16_segmentation_debug_green_mask_scene.png",
+        "alt": "The HSV tuning tab next to the camera.",
+        "caption": "The HSV tuning tab next to the camera."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/17_multiview_ui_camera_lidar_panel.png",
+        "alt": "Camera, map, mission status and log.",
+        "caption": "Camera, map, mission status and log."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/35_ui_camera_and_polar_tree_plot.png",
+        "alt": "Waypoint tab with the radial tree plot.",
+        "caption": "Waypoint tab with the radial tree plot."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/36_ui_tree_distribution_topdown_map.png",
+        "alt": "The tree plot beside the SLAM map.",
+        "caption": "The tree plot beside the SLAM map."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/38_runtime_log_and_task_control_panel.png",
+        "alt": "E-stop events in the log.",
+        "caption": "E-stop events in the log."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/26_runtime_log_camera_mode_switching.png",
+        "alt": "Switching camera and mask views.",
+        "caption": "Switching camera and mask views."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/22_ros_node_graph_controller_flow_v5.png",
+        "alt": "ROS graph of the control side.",
+        "caption": "ROS graph of the control side."
+      },
+      {
+        "src": "assets/images/projects/forestguard/report/behaviour.svg",
+        "alt": "The new state machine.",
+        "caption": "The new state machine."
+      },
+      {
+        "src": "assets/images/projects/forestguard/report/forest-mission.gif",
+        "alt": "Follow camera on top, the robot's four cameras below. 4x speed.",
+        "caption": "Follow camera on top, the robot's four cameras below. 4x speed."
+      },
+      {
+        "src": "assets/images/projects/forestguard/report/ui.jpg",
+        "alt": "The operator screen during the new run.",
+        "caption": "The operator screen during the new run."
+      },
+      {
+        "src": "assets/images/projects/forestguard/repo/images/27_gazebo_husky_tipped_near_red_tree.png",
+        "alt": "Husky on its side next to a dead tree.",
+        "caption": "Husky on its side next to a dead tree."
       }
     ],
-    lessonsLearned: [
-      "Single-entry launch orchestration dramatically improves reproducibility for complex robotics demos.",
-      "Operator controls and debug views should be designed as first-class system interfaces, not afterthought tooling.",
-      "Procedural environment generation becomes more useful when mesh alignment and asset paths are handled in scripts, not manual edits.",
-      "The state machine only came together the night before the demo.",
+    "lessonsLearned": [
+      "One launch file is worth the effort. It is the difference between a demo and a long apology.",
+      "Make the debug views early. The HSV tuning and the map tabs saved more time than they cost.",
+      "Generating the world with a script beat placing things by hand every time.",
+      "The state machine only came together the night before the demo, and it showed.",
       "If I started again I would begin with the Husky rather than a drone. Getting a drone URDF working cost time we did not have."
     ],
-    futureWork: [
-      "Replace pseudocode placeholders with publishable implementation modules when release constraints allow.",
-      "Expand automated mission evaluation metrics for path quality, detection stability, and autonomy completion reliability.",
-      "Add packaged presets for different forest densities and terrain profiles to speed scenario-based testing."
+    "futureWork": [
+      "The two tree mappers both publish trees, so there are duplicates. One should own the list.",
+      "The camera code assumes a narrower lens than the robot has and may be reading left and right mirrored. I need to test and fix that.",
+      "The side cameras are partly blocked by the robot's own frame.",
+      "It has only ever run in simulation."
     ],
-    relatedProjects: ["test-bench-vehicle"]
+    "relatedProjects": [
+      "test-bench-vehicle"
+    ],
+    "chapters": [
+      {
+        "id": "system",
+        "label": "The system",
+        "parts": [
+          {
+            "title": "One launch file",
+            "text": [
+              "The whole thing starts from one command: the simulator, the robot model, the sensor bridge, the EKF, SLAM, Nav2, the joystick, the UI, both tree mappers, the colour check, the battery sim and the autonomy. With that many nodes, launching them by hand was never going to work on demo day.",
+              "Roughly: the simulator feeds SLAM and the tree detection, the behaviour picks a tree, Nav2 drives there, and the UI or joystick can take over at any point."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/report/system.svg"
+            ]
+          },
+          {
+            "title": "Where it started",
+            "text": [
+              "The first version was just a Husky on a bumpy green mesh with one red tree, to check that every transform in the robot model was OK and Nav2 came up as active. Then the first tree markers: green cylinders for healthy, red for dead."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/report/first-bringup.png",
+              "assets/images/projects/forestguard/report/first-tree-markers.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "world",
+        "label": "The forest",
+        "parts": [
+          {
+            "title": "Making the world with a script",
+            "text": [
+              "I did not want to place trees by hand. A script scatters tree positions with Poisson-disk sampling, so they look random but are never closer than a set spacing, and keeps a clear circle around where the robot spawns. A second script drops a ray onto the terrain mesh at each position so every tree sits on the ground instead of floating or being buried.",
+              "The world I ended up with has 75 healthy trees and 15 dead red ones."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/10_blender_terrain_with_tree_instances.png",
+              "assets/images/projects/forestguard/repo/images/24_blender_island_forest_layout.png"
+            ]
+          },
+          {
+            "title": "What the robot drives through",
+            "text": [
+              "The hills matter more than they look. A 2D LiDAR on a slope sees the ground as a wall, which the tree detection has to throw away."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.png",
+              "assets/images/projects/forestguard/repo/images/13_gazebo_tree_detection_red_highlights.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "robot",
+        "label": "The robot",
+        "parts": [
+          {
+            "title": "A Husky with sensors bolted on",
+            "text": [
+              "The base is a Husky. On top is a frame holding a 2D LiDAR and four RGB-D cameras, one facing each way, plus an IMU. The LiDAR has 360 beams, one per degree, at 15 Hz. The cameras are 120 degrees wide at 3 Hz."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/29_blender_chassis_frame_mockup.png",
+              "assets/images/projects/forestguard/repo/images/31_gazebo_husky_side_profile.png"
+            ]
+          },
+          {
+            "title": "Getting the frames right",
+            "text": [
+              "Most early problems were frames. If one joint in the URDF is off, the map drifts or the detections land in the wrong place, so I spent a fair while in RViz checking axes."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/32_rviz_husky_tf_axes_visualization.png",
+              "assets/images/projects/forestguard/repo/images/34_vscode_rviz_robot_model_config.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "navigation",
+        "label": "Mapping and navigation",
+        "parts": [
+          {
+            "title": "SLAM and Nav2",
+            "text": [
+              "An EKF blends odometry and the IMU, SLAM Toolbox builds the map as the robot goes, and Nav2 plans and drives on it. Trees show up in the map as small dots with a shadow behind each one, which is why the map looks like a sunburst."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/39_topdown_scan_with_tree_detections.png",
+              "assets/images/projects/forestguard/repo/images/40_isometric_tree_map_overview.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "perception",
+        "label": "Finding dead trees",
+        "parts": [
+          {
+            "title": "LiDAR finds the trunk",
+            "text": [
+              "The scan gets split into clusters wherever there is a jump in distance. A cluster only counts as a trunk if it has enough points, is not too wide, has a plausible radius and is not a straight line (that is usually a hillside). Then it is moved into the map frame and ignored if a tree is already there.",
+              "With beams a degree apart a thin trunk only gets a handful of points, so the robot has to be fairly close before it counts."
+            ],
+            "figures": []
+          },
+          {
+            "title": "Camera decides the colour",
+            "text": [
+              "For each tree the LiDAR found, the camera looks at a narrow strip in that direction and counts green and red pixels. Whichever has more wins, and once a tree is red it stays red.",
+              "It works in HSV rather than RGB so shadows matter less. I made a small calibration tool with sliders to find the ranges: original image, mask and result side by side."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/06_hsv_calibration_ui_tree_silhouettes.png",
+              "assets/images/projects/forestguard/repo/images/08_hsv_calibration_ui_variant_b.png"
+            ]
+          },
+          {
+            "title": "The red one caught me",
+            "text": [
+              "Red sits at both ends of the hue scale. With only the top end selected the red tree does not show up at all, so red needs two ranges joined together."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/09_hsv_calibration_ui_partial_mask_issue.png"
+            ]
+          },
+          {
+            "title": "Tuning it live",
+            "text": [
+              "The same sliders ended up inside the UI, so I could switch the camera to a mask view and fix thresholds while the robot was driving."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/15_segmentation_debug_red_green_overlay.png",
+              "assets/images/projects/forestguard/repo/images/16_segmentation_debug_green_mask_scene.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ui",
+        "label": "The operator screen",
+        "parts": [
+          {
+            "title": "Everything in one window",
+            "text": [
+              "I built the UI in PySide6 so whoever was driving did not need a terminal. Camera on one side, map on the other, mission status with a light for each step (spawn, scan, waypoint, move, confirm), a log, a table of trees, a waypoint list and a big E-stop."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/17_multiview_ui_camera_lidar_panel.png"
+            ]
+          },
+          {
+            "title": "Waypoints and the tree map",
+            "text": [
+              "You can type in waypoints or add the robot's current pose and send them. The tree tab plots what has been found around the robot."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/35_ui_camera_and_polar_tree_plot.png",
+              "assets/images/projects/forestguard/repo/images/36_ui_tree_distribution_topdown_map.png"
+            ]
+          },
+          {
+            "title": "Buttons for when it goes wrong",
+            "text": [
+              "Run Sim and Rebuild Code are in there too, because restarting was most of development. The E-stop latches until you release it."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/38_runtime_log_and_task_control_panel.png",
+              "assets/images/projects/forestguard/repo/images/26_runtime_log_camera_mode_switching.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "label": "Driving it",
+        "parts": [
+          {
+            "title": "Joystick over autonomy",
+            "text": [
+              "Hold RB to drive with an Xbox controller, D-pad to change the speed limit, buttons for camera, view and E-stop. Let go of RB and the mission carries on by itself.",
+              "All manual commands go through one small node that applies the speed scale, so the UI and the controller can never disagree about how fast the robot is allowed to go."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/22_ros_node_graph_controller_flow_v5.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "autonomy",
+        "label": "Autonomy, take two",
+        "parts": [
+          {
+            "title": "What we demoed",
+            "text": [
+              "The original behaviour waited, scanned, picked up to four trees, furthest first, and fired them at Nav2's waypoint follower. It came together the night before the demo. It worked, but it zoomed around the forest and it was not how I pictured it at all."
+            ],
+            "figures": []
+          },
+          {
+            "title": "Going back to it",
+            "text": [
+              "In December 2026 I went back with an AI coding assistant (Claude). The new one is simple: look, pick the nearest unchecked tree, drive to 1.5 m short of it facing it, stop and look, repeat, then go home. If Nav2 cannot reach a tree it gets skipped. Top speed went from 1.0 to 0.5 m/s with much gentler acceleration."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/report/behaviour.svg"
+            ]
+          },
+          {
+            "title": "It running",
+            "text": [
+              "One recorded run did 17 inspections in about four minutes of simulated time. To get there the LiDAR mapper had to be fixed: it wanted fairly round shapes, but you only ever see the front of a trunk, which is a shallow arc, so it was rejecting every one."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/report/forest-mission.gif",
+              "assets/images/projects/forestguard/report/ui.jpg"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "problems",
+        "label": "When it broke",
+        "parts": [
+          {
+            "title": "Not every run went well",
+            "text": [
+              "Simulators are happy to put a Husky on its side. Terrain, trunks and speed together did that more than once."
+            ],
+            "figures": [
+              "assets/images/projects/forestguard/repo/images/27_gazebo_husky_tipped_near_red_tree.png"
+            ]
+          }
+        ]
+      }
+    ],
+    "hiddenImages": [
+      "forestguard/repo/images"
+    ]
   },
   {
     slug: "john-stm",

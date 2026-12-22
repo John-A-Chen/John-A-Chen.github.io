@@ -111,9 +111,22 @@ function render() {
   const part = (title, body) => `<div><h3>${title}</h3>${body}</div>`;
 
   // Each one is a heading in the write-up and a link in the bar above it.
+  // A "chapters" project is a written report: pictures sit inside the text, with no grid at the end.
+  const figure = (src) => {
+    const index = images.findIndex((item) => item.src === src);
+    const item = (project.gallery || []).find((g) => g.src === src) || images[index];
+    return index < 0 ? "" : `<figure>${zoom(index)}<figcaption>${captionOf(item)}</figcaption></figure>`;
+  };
+  const report = (items) => items
+    .map((step) => `<div class="chapter"><h3>${step.title}</h3>${prose(step.text)}${
+      step.figures?.length ? `<div class="figs">${step.figures.map(figure).join("")}</div>` : ""}</div>`)
+    .join("");
+  const chapters = (project.chapters || []).map((c) => ({ id: c.id, label: c.label, has: c.parts, body: report(c.parts) }));
+
   const sections = [
     { id: "background", label: "Background", has: project.overview, body: `<div class="columns">${part("What it is", prose(project.overview))}${part("Why I made it", prose(project.problem))}</div>` },
     { id: "my-part", label: "My part", has: project.role, body: `<div class="columns">${part("What I did", list(project.role))}${part("Built with", list(project.tools))}</div>` },
+    ...chapters,
     { id: "process", label: "Process", has: process, body: steps(process) },
     { id: "details", label: project.detailsLabel || "Details", has: highlights, body: steps(highlights) },
     {
@@ -121,7 +134,7 @@ function render() {
         project.lessonsLearned?.length ? part("What I learned", list(project.lessonsLearned)) : ""}${
         project.futureWork?.length ? part("What comes next", list(project.futureWork)) : ""}</div>`
     },
-    { id: "images", label: "Images", has: images, body: `<ul class="grid">${images.map((_, i) => `<li>${zoom(i)}</li>`).join("")}</ul>` }
+    { id: "images", label: "Images", has: project.chapters ? [] : images, body: `<ul class="grid">${images.map((_, i) => `<li>${zoom(i)}</li>`).join("")}</ul>` }
   ].filter((section) => section.has?.length);
 
   page.style.setProperty("--tint", tintFor(project.slug));
