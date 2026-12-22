@@ -2221,11 +2221,6 @@ export const allProjects = [
         "caption": "Every TF frame on the robot."
       },
       {
-        "src": "assets/images/projects/forestguard/repo/images/34_vscode_rviz_robot_model_config.png",
-        "alt": "Editing the URDF next to RViz.",
-        "caption": "Editing the URDF next to RViz."
-      },
-      {
         "src": "assets/images/projects/forestguard/repo/images/39_topdown_scan_with_tree_detections.png",
         "alt": "LiDAR hits on trunks, in red.",
         "caption": "LiDAR hits on trunks, in red."
@@ -2402,7 +2397,6 @@ export const allProjects = [
             ],
             "figures": [
               "assets/images/projects/forestguard/repo/images/32_rviz_husky_tf_axes_visualization.png",
-              "assets/images/projects/forestguard/repo/images/34_vscode_rviz_robot_model_config.png"
             ]
           }
         ]

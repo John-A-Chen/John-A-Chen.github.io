@@ -225,11 +225,6 @@ export const repoImages = {
       caption: "Imported from repository: 01_rviz_husky_lidar_forest_grid.png"
     },
     {
-      src: "assets/images/projects/forestguard/repo/images/02_gazebo_rviz_robotmodel_nav2_panel.png",
-      alt: "forestguard repo image: 02 gazebo rviz robotmodel nav2 panel",
-      caption: "Imported from repository: 02_gazebo_rviz_robotmodel_nav2_panel.png"
-    },
-    {
       src: "assets/images/projects/forestguard/repo/images/03_gazebo_tree_silhouette_scene.png",
       alt: "forestguard repo image: 03 gazebo tree silhouette scene",
       caption: "Imported from repository: 03_gazebo_tree_silhouette_scene.png"
@@ -238,11 +233,6 @@ export const repoImages = {
       src: "assets/images/projects/forestguard/repo/images/04_gazebo_entity_tree_layout_view.png",
       alt: "forestguard repo image: 04 gazebo entity tree layout view",
       caption: "Imported from repository: 04_gazebo_entity_tree_layout_view.png"
-    },
-    {
-      src: "assets/images/projects/forestguard/repo/images/05_rviz_lidar_tree_markers_debug.png",
-      alt: "forestguard repo image: 05 rviz lidar tree markers debug",
-      caption: "Imported from repository: 05_rviz_lidar_tree_markers_debug.png"
     },
     {
       src: "assets/images/projects/forestguard/repo/images/06_hsv_calibration_ui_tree_silhouettes.png",
@@ -378,16 +368,6 @@ export const repoImages = {
       src: "assets/images/projects/forestguard/repo/images/32_rviz_husky_tf_axes_visualization.png",
       alt: "forestguard repo image: 32 rviz husky tf axes visualization",
       caption: "Imported from repository: 32_rviz_husky_tf_axes_visualization.png"
-    },
-    {
-      src: "assets/images/projects/forestguard/repo/images/33_vscode_rviz_urdf_debug_view.png",
-      alt: "forestguard repo image: 33 vscode rviz urdf debug view",
-      caption: "Imported from repository: 33_vscode_rviz_urdf_debug_view.png"
-    },
-    {
-      src: "assets/images/projects/forestguard/repo/images/34_vscode_rviz_robot_model_config.png",
-      alt: "forestguard repo image: 34 vscode rviz robot model config",
-      caption: "Imported from repository: 34_vscode_rviz_robot_model_config.png"
     },
     {
       src: "assets/images/projects/forestguard/repo/images/35_ui_camera_and_polar_tree_plot.png",
