@@ -1695,6 +1695,57 @@ export const allProjects = [
     relatedProjects: ["holoassist-ai", "forestguard", "matlab-welding-robot"]
   },
   {
+    slug: "self-driving-car",
+    course: "Programming for Mechatronic Systems",
+    featured: true,
+    title: "Self-Driving Car",
+    subtitle: "A simulated car that drives a track from its lidar: first with my own code, then with an AI policy.",
+    year: "2026",
+    status: "Laps the track; drifting still to come",
+    projectType: "Solo",
+    tags: ["Robotics", "AI Robotics", "Reinforcement Learning", "Simulation", "ROS 2"],
+    thumbnail: "assets/images/projects/self-driving-car/policy-lap.gif",
+    heroImage: "assets/images/projects/self-driving-car/policy-lap.gif",
+    summary: "My lidar-driven car from a university subject, taken further for fun with a learned racing line and an AI policy.",
+    overview: [
+      "A car in the Gazebo simulator that drives a walled track using a lidar. It started as my project for a programming subject.",
+      "I came back to it to make it faster and to see how an AI compares with the code I wrote."
+    ],
+    problem: [
+      "Mostly for fun. My final project idea was to make it drift, and I wanted to know whether a trained policy could drive the car, which was hard to drive by hand."
+    ],
+    role: [
+      "Wrote the original goal-following and lidar nodes",
+      "Added speed control, the racing line and the AI policy in December 2026",
+      "The simulator, car model and interface came from the course"
+    ],
+    tools: ["ROS 2 Humble", "Ignition Gazebo", "C++", "Python", "PPO"],
+    process: [
+      { title: "The course project", body: "The car had to find its way round a walled track from a lidar. My nodes picked the next goal in the corridor and steered to it.", figure: "assets/images/projects/self-driving-car/chase-first-lap.gif" },
+      { title: "Learning the track", body: "December 2026: record one lap, smooth a line through it, then follow that line with planned speeds. 75 seconds, down from 183.", figure: "assets/images/projects/self-driving-car/racing-line-map.png" },
+      { title: "Training an AI", body: "A policy given only 19 lidar distances and its speed, trained in a fast copy of the track, not in the simulator itself.", figure: "assets/images/projects/self-driving-car/what-the-ai-sees.png" },
+      { title: "Into the wall", body: "It lapped the copy and crashed at the first big corner in Gazebo, again and again. Measuring the car showed my copy was too kind about braking and steering.", figure: "assets/images/projects/self-driving-car/policy-first-try.gif" },
+      { title: "Two mistakes of mine", body: "The real causes were simpler. The lidar updates 3 times a second but I had trained at 10, and the car lets go of the pedals if commands stop arriving.", figure: "assets/images/projects/self-driving-car/policy-lap.gif" }
+    ],
+    gallery: [
+      { src: "assets/images/projects/self-driving-car/policy-lap.gif", alt: "The AI driving a lap.", caption: "The AI driving a lap." },
+      { src: "assets/images/projects/self-driving-car/chase-racing-line.gif", alt: "Following the racing line.", caption: "Following the racing line." },
+      { src: "assets/images/projects/self-driving-car/racing-line-map.png", alt: "The learned racing line.", caption: "The learned racing line." },
+      { src: "assets/images/projects/self-driving-car/chase-first-lap.gif", alt: "The first lap with speed control.", caption: "The first lap with speed control." },
+      { src: "assets/images/projects/self-driving-car/what-the-ai-sees.png", alt: "Everything the AI is given.", caption: "Everything the AI is given." },
+      { src: "assets/images/projects/self-driving-car/policy-first-try.gif", alt: "The first attempt in Gazebo.", caption: "The first attempt in Gazebo." }
+    ],
+    lessonsLearned: [
+      "Check the plumbing before blaming the model: decision rate and command timing mattered more than physics.",
+      "A policy is only as good as the world it practised in.",
+      "If stopping costs less than crashing, the car learns to park."
+    ],
+    futureWork: [
+      "Tune the racing-line follower as hard as the AI, for a fair comparison.",
+      "Get it to hold a drift."
+    ]
+  },
+  {
     slug: "holoassist-ai",
     featured: true,
     title: "UR3e + RG2 in MuJoCo",
