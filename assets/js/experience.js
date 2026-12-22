@@ -1,4 +1,4 @@
-import { asset, followScroll, siteProfile } from "./site.js";
+import { asset, followScroll, siteProfile } from "./site.js?v=202612222339";
 
 const rows = (items) =>
   items

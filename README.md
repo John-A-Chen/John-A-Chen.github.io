@@ -49,7 +49,7 @@ Edit `data/site.js` for:
 
 ## GitHub Pages Deploy
 
-1. Push to `main`.
+1. Run `python tools/stamp.py`, commit, then push to `main`. The stamp stops browsers mixing new pages with old styling.
 2. Open repository Settings -> Pages.
 3. Source: `Deploy from branch`.
 4. Branch: `main`, folder: `/ (root)`.
