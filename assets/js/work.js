@@ -32,4 +32,18 @@ initTabs(nav, [...stage.children], (id) => {
   // Keep the chosen name in view in the sideways list on phones.
   const link = nav.querySelector(`a[href="#${id}"]`);
   nav.scrollLeft = link.offsetLeft - nav.offsetLeft - 18;
-});
+}, { keepScroll: true });
+
+// Work follows the opening screen, so a link to a project scrolls down to it.
+const work = document.getElementById("work");
+if (window.location.hash.length > 1) {
+  const land = () => work.scrollIntoView({ behavior: "instant" });
+  land();
+  const landed = window.scrollY;
+  document.fonts?.ready.then(() => { if (window.scrollY === landed) land(); });
+}
+const menuLink = document.querySelector('.bar nav a[href="#work"]');
+new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) menuLink.setAttribute("aria-current", "true");
+  else menuLink.removeAttribute("aria-current");
+}, { rootMargin: "-50% 0px -50% 0px" }).observe(work);

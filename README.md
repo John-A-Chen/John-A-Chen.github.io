@@ -11,10 +11,10 @@ Static GitHub Pages portfolio for mechatronics, robotics, CAD, and engineering c
 
 ## Site Structure
 
-Short, separate pages instead of one long scroll.
+Short, separate pages; Work follows the opening screen on the home page.
 
-- `index.html` - Home, one screen
-- `portfolio.html` - Work, one project at a time (`assets/js/work.js` holds the order and short intros)
+- `index.html` - Home, scrolling into Work, one project at a time (`assets/js/work.js` holds the order and short intros)
+- `portfolio.html` - Sends old Work links to the home page
 - `skills.html` - Skills map; edit `data/skills.js`
 - `experience.html` - Experience
 - `contact.html` - Contact

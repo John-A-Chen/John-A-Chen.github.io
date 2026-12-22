@@ -11,7 +11,7 @@ const plain = (text) => String(text || "").replace(/"/g, "&quot;");
 if (project) {
   render();
 } else {
-  page.innerHTML = `<section class="section"><h1>Project not found</h1><p class="actions"><a class="btn" href="../portfolio.html">See all projects</a></p></section>`;
+  page.innerHTML = `<section class="section"><h1>Project not found</h1><p class="actions"><a class="btn" href="../index.html#work">See all projects</a></p></section>`;
 }
 
 // Hero first, then hand-picked images, then the ones imported from the repository.
@@ -125,7 +125,7 @@ function render() {
 
   page.style.setProperty("--tint", tintFor(project.slug));
   page.innerHTML = `
-    <nav class="tabs" id="tabs" aria-label="${plain(project.title)}"><a class="back" href="../portfolio.html#${project.slug}">All work</a><a href="#overview">Overview</a>${sections
+    <nav class="tabs" id="tabs" aria-label="${plain(project.title)}"><a class="back" href="../index.html#${project.slug}">All work</a><a href="#overview">Overview</a>${sections
       .map((section) => `<a href="#${section.id}">${section.label}</a>`)
       .join("")}</nav>
     <section id="overview" class="case-hero${picture.src ? "" : " no-image"}${picture.cut ? " cut" : ""}">

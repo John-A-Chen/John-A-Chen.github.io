@@ -45,12 +45,19 @@ button { font: inherit; color: inherit; }
 .btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* Home opening */
-.opening { position: relative; display: grid; min-height: calc(100svh - 60px); background: #22252b; color: #fff; overflow: hidden; }
+.opening { position: relative; display: grid; min-height: calc(100svh - 108px); background: #22252b; color: #fff; overflow: hidden; }
 .opening > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 70%; }
 .opening-text { position: relative; padding: clamp(36px, 6vw, 84px) var(--gutter); }
 .opening h1 { max-width: 9em; }
 .opening p { max-width: 27em; margin-top: 20px; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; }
 .opening .btn-solid { border-color: #fff; background: #fff; color: var(--ink); }
+
+/* The home page settles on the opening screen or on Work */
+.home { scroll-padding-top: 60px; }
+@media (min-width: 821px) and (min-height: 600px) {
+  .home { scroll-snap-type: y proximity; }
+  .home .opening, .home .work { scroll-snap-align: start; }
+}
 
 /* Work: one project fills the screen, the list beside it changes which */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
