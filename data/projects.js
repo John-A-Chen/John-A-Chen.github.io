@@ -1695,6 +1695,42 @@ export const allProjects = [
     relatedProjects: ["holoassist-ai", "forestguard", "matlab-welding-robot"]
   },
   {
+    slug: "rg2-gripper",
+    featured: true,
+    title: "UR3e + RG2 in MuJoCo",
+    subtitle: "A UR3e arm and OnRobot RG2 gripper as one small MuJoCo model, with a pick-and-place demo.",
+    year: "2026",
+    status: "Working model and scripted demo",
+    projectType: "Solo",
+    tags: ["Robotics", "Simulation", "MuJoCo", "ROS 2"],
+    thumbnail: "assets/images/projects/rg2-gripper/pick-and-place.gif",
+    heroImage: "assets/images/projects/rg2-gripper/pick-and-place.gif",
+    summary: "The UR3e and RG2 as one MuJoCo model that opens without a ROS workspace, with a scripted pick and place.",
+    overview: [
+      "A MuJoCo (MJCF) model of a Universal Robots UR3e with an OnRobot RG2 gripper on the end, plus a small scene with a cube to pick up."
+    ],
+    problem: [
+      "I wanted the arm and gripper from my ROS 2 work as one small model that opens straight in MuJoCo, so I could try things quickly. Mostly for fun."
+    ],
+    role: [
+      "Built the MuJoCo model from the ROS 2 description packages",
+      "Wrote the RG2 fingers as a four-bar parallel jaw",
+      "Matched the arm's frames to the ROS 2 model"
+    ],
+    tools: ["MuJoCo", "Python", "ROS 2 description packages"],
+    process: [
+      { title: "Starting from the ROS 2 packages", body: "Universal Robots and Tony Le's OnRobot packages provide the meshes and measurements. They are linked as submodules, not copied.", figure: "assets/images/projects/rg2-gripper/how-it-fits.svg" },
+      { title: "Fingers and frames", body: "The RG2 linkage is a four-bar mechanism held together with equality constraints. The arm needed quaternions: rotations that looked the same as Euler angles put the tool the wrong way round.", figure: "assets/images/projects/rg2-gripper/grasp.png" },
+      { title: "Pick and place", body: "December 2026: a scripted demo solves inverse kinematics, picks up the cube and sets it down. In the recorded run it finished 14 mm from the target. There is no perception or learning in it.", figure: "assets/images/projects/rg2-gripper/carry.png" }
+    ],
+    links: { repo: "https://github.com/John-A-Chen/onrobot-rg2-mujoco" },
+    gallery: [
+      { src: "assets/images/projects/rg2-gripper/carry.png", alt: "Arm carrying a red cube", caption: "Carrying the cube." },
+      { src: "assets/images/projects/rg2-gripper/grasp.png", alt: "Gripper closed on a red cube", caption: "Closing on the cube." },
+      { src: "assets/images/projects/rg2-gripper/how-it-fits.svg", alt: "Diagram of how the model files fit together", caption: "How the model is put together." }
+    ]
+  },
+  {
     slug: "holoassist-ai",
     course: "41118 Artificial Intelligence in Robotics",
     featured: true,
