@@ -1695,159 +1695,61 @@ export const allProjects = [
     relatedProjects: ["holoassist-ai", "forestguard", "matlab-welding-robot"]
   },
   {
-    slug: "rg2-gripper",
+    slug: "holoassist-ai",
     featured: true,
     title: "UR3e + RG2 in MuJoCo",
-    subtitle: "A UR3e arm and OnRobot RG2 gripper as one small MuJoCo model, with a pick-and-place demo.",
+    detailsLabel: "Where it came from",
+    subtitle: "My MuJoCo package for the UR3e arm and OnRobot RG2 gripper, and the grasping project around it.",
     year: "2026",
-    status: "Working model and scripted demo",
+    status: "Package works; learned grasping parked",
     projectType: "Solo",
-    tags: ["Robotics", "Simulation", "MuJoCo", "ROS 2"],
-    thumbnail: "assets/images/projects/rg2-gripper/pick-and-place.gif",
-    heroImage: "assets/images/projects/rg2-gripper/pick-and-place.gif",
-    summary: "The UR3e and RG2 as one MuJoCo model that opens without a ROS workspace, with a scripted pick and place.",
+    tags: ["AI Robotics", "Simulation", "MuJoCo", "Reinforcement Learning", "ROS 2"],
+    thumbnail: "assets/images/projects/holoassist-ai/pick-and-place.gif",
+    heroImage: "assets/images/projects/holoassist-ai/pick-and-place.gif",
+    summary: "A small MuJoCo model of the UR3e with a working RG2 gripper, made during a team project on learned grasping.",
     overview: [
-      "A MuJoCo (MJCF) model of a Universal Robots UR3e with an OnRobot RG2 gripper on the end, plus a small scene with a cube to pick up."
+      "A MuJoCo (MJCF) model of a Universal Robots UR3e with an OnRobot RG2 gripper, plus a small scene with a cube to pick up. It opens without a ROS workspace."
     ],
     problem: [
-      "I wanted the arm and gripper from my ROS 2 work as one small model that opens straight in MuJoCo, so I could try things quickly. Mostly for fun."
+      "I wanted the arm and gripper from our ROS 2 work as one small model I could open straight in MuJoCo and try things with. Mostly for fun."
     ],
     role: [
-      "Built the MuJoCo model from the ROS 2 description packages",
-      "Wrote the RG2 fingers as a four-bar parallel jaw",
-      "Matched the arm's frames to the ROS 2 model"
+      "The package: MuJoCo model, four-bar gripper, frame matching and demo",
+      "In the team project: the MuJoCo simulation and staged policies, the move to Ignition Gazebo, and the project website"
     ],
-    tools: ["MuJoCo", "Python", "ROS 2 description packages"],
+    tools: ["MuJoCo", "Python", "ROS 2 Humble", "PPO"],
     process: [
-      { title: "Starting from the ROS 2 packages", body: "Universal Robots and Tony Le's OnRobot packages provide the meshes and measurements. They are linked as submodules, not copied.", figure: "assets/images/projects/rg2-gripper/how-it-fits.svg" },
-      { title: "Fingers and frames", body: "The RG2 linkage is a four-bar mechanism held together with equality constraints. The arm needed quaternions: rotations that looked the same as Euler angles put the tool the wrong way round.", figure: "assets/images/projects/rg2-gripper/grasp.png" },
-      { title: "Pick and place", body: "December 2026: a scripted demo solves inverse kinematics, picks up the cube and sets it down. In the recorded run it finished 14 mm from the target. There is no perception or learning in it.", figure: "assets/images/projects/rg2-gripper/carry.png" }
-    ],
-    links: { repo: "https://github.com/John-A-Chen/onrobot-rg2-mujoco" },
-    gallery: [
-      { src: "assets/images/projects/rg2-gripper/carry.png", alt: "Arm carrying a red cube", caption: "Carrying the cube." },
-      { src: "assets/images/projects/rg2-gripper/grasp.png", alt: "Gripper closed on a red cube", caption: "Closing on the cube." },
-      { src: "assets/images/projects/rg2-gripper/how-it-fits.svg", alt: "Diagram of how the model files fit together", caption: "How the model is put together." }
-    ]
-  },
-  {
-    slug: "holoassist-ai",
-    course: "41118 Artificial Intelligence in Robotics",
-    featured: true,
-    title: "HoloAssist AI: Grasping Add-on",
-    subtitle:
-      "An AI extension to HoloAssist combining RGB-D point-cloud clustering, Gazebo/Isaac simulation, and reinforcement-learning experiments for robotic grasping.",
-    year: "2026",
-    status: "Course project site",
-    projectType: "Project",
-    tags: ["AI Robotics", "Reinforcement Learning", "Perception", "Simulation", "Team Project"],
-    thumbnail: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering_method_comparison.png",
-    heroImage: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif",
-    summary:
-      "A team-built follow-up to HoloAssist that explores marker-free cube perception and policy-learning workflows for autonomous grasping, with a dedicated documentation site and live cross-links back to the base project.",
-    overview: [
-      "HoloAssist-AI extends the base HoloAssist platform into autonomous perception and learning. Instead of relying only on AprilTag markers, the AI project explores RGB-D point-cloud preprocessing, DBSCAN clustering, centroid extraction, and reinforcement-learning pipelines for UR3e cube manipulation.",
-      "The website documents the project's simulation paths across Gazebo, MuJoCo, and Isaac Sim, while also being clear about what was demonstrated, what remained partial, and how the AI work relates back to HoloAssist calibration and teleoperation data."
-    ],
-    problem: [
-      "Robot grasping projects can get trapped between clean simulation assumptions and messy physical perception. The project needed to connect object detection, calibration, action design, and policy training without pretending that an isolated demo was a complete deployed robot.",
-      "HoloAssist-AI frames that challenge as an end-to-end pipeline problem: perceive cube positions from RGB-D data, feed useful observations to a learning agent, and evaluate whether reinforcement learning can support the grasping workflow."
-    ],
-    role: [
-      "Built all of the MuJoCo simulation work",
-      "Designed and trained the staged manipulation policies",
-      "Website and documentation development for the HoloAssist-AI public project site",
-      "Cross-linking the AI extension with the base HoloAssist perception and calibration work"
-    ],
-    process: [
-      {
-        title: "Point-cloud perception pipeline",
-        body:
-          "The project explored marker-free cube detection by cropping RGB-D point clouds, clustering candidate cube regions, and reporting object centroids for downstream control experiments."
-      },
-      {
-        title: "Simulation and policy experiments",
-        body:
-          "Team members compared simulation routes including Gazebo, MuJoCo, and Isaac Sim to understand where RL training was stable, where it broke down, and what each environment made easier or harder."
-      },
-      {
-        title: "Documentation as evidence",
-        body:
-          "The public site records successes, failures, limitations, and training plots so the project reads as an engineering investigation rather than a polished-only showcase."
-      },
-      {
-        title: "Continuity with HoloAssist",
-        body:
-          "The AI pipeline keeps the base project's calibration and sim-to-real context in view, connecting new perception work back to the original XR teleoperation stack."
-      }
+      { title: "Starting from the ROS 2 packages", body: "Universal Robots and Tony Le's OnRobot packages provide the meshes and measurements. They are linked as submodules instead of copied.", figure: "assets/images/projects/holoassist-ai/how-it-fits.svg" },
+      { title: "The gripper", body: "The RG2 fingers are a four-bar parallel jaw held together with equality constraints, so they open and close like the real linkage.", figure: "assets/images/projects/holoassist-ai/grasp.png" },
+      { title: "Arm frames and colours", body: "Rotations had to be written as quaternions: Euler angles that looked the same put the tool the wrong way round. In December 2026 the official UR colours were restored." },
+      { title: "A demo to show it works", body: "Added in December 2026: the arm picks up a cube and sets it down 14 mm from the target using inverse kinematics. It is scripted, with no perception or learning.", figure: "assets/images/projects/holoassist-ai/carry.png" }
     ],
     technicalHighlights: [
-      {
-        title: "DBSCAN cube clustering",
-        body:
-          "RGB-D captures are converted into filtered point clouds, clustered, and evaluated as cube-centroid candidates without requiring AprilTag markers on every face."
-      },
-      {
-        title: "RL training comparisons",
-        body:
-          "The site documents policy-training attempts across simulation environments, including partial successes, unstable grasping behavior, and action-space lessons."
-      },
-      {
-        title: "Live project cross-linking",
-        body:
-          "The HoloAssist-AI site links back to HoloAssist's base perception and calibration pages, making the relationship between both semester projects explicit."
-      }
-    ],
-    tools: [
-      "ROS 2 Humble",
-      "Gazebo",
-      "MuJoCo",
-      "NVIDIA Isaac Sim / Isaac Lab",
-      "Python",
-      "DBSCAN",
-      "PPO",
-      "GitHub Pages"
+      { title: "The project: HoloAssist AI", body: "A team add-on to HoloAssist: find coloured cubes with an RGB-D camera, then learn to pick them up. A teammate's point-cloud clustering found the cubes to within about 1.6 cm in simulation.", figure: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering.gif" },
+      { title: "Where this package sits", body: "I did the MuJoCo side. My first training scene had a gripper that was only an open or closed flag, and I made this package, with moving fingers, in June 2026 during the project.", figure: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif" },
+      { title: "Where the project stopped", body: "We went from Gazebo to Ignition, then MuJoCo, and a teammate tried Isaac Sim. No single learned policy ever did the whole pick and place, and nothing ran on the real arm. It is parked there.", figure: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif" }
     ],
     links: {
-      repo: "https://github.com/Sebastian-Baudille/HoloAssist-AI",
-      website: "https://sebastian-baudille.github.io/HoloAssist-AI/",
-      cad: null,
-      drawings: null,
-      print: null,
-      docs: "https://sebastian-baudille.github.io/HoloAssist-AI/docs/",
-      media: "https://sebastian-baudille.github.io/HoloAssist-AI/#gallery"
+      repo: "https://github.com/John-A-Chen/onrobot-rg2-mujoco",
+      calculator: { href: "https://sebastian-baudille.github.io/HoloAssist-AI/", label: "HoloAssist AI team site" }
     },
     gallery: [
-      {
-        src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif",
-        alt: "HoloAssist-AI MuJoCo policy experiment",
-        caption: "MuJoCo policy experiment used to study staged reaching and grasp behavior."
-      },
-      {
-        src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering.gif",
-        alt: "HoloAssist-AI point-cloud clustering demo",
-        caption: "Animated clustering demo showing the RGB-D perception pipeline."
-      },
-      {
-        src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif",
-        alt: "HoloAssist-AI Isaac Sim experiment",
-        caption: "Isaac Sim experiment exploring scalable RL training for the UR3e task."
-      }
+      { src: "assets/images/projects/holoassist-ai/pick-and-place.gif", alt: "Scripted pick and place.", caption: "Scripted pick and place." },
+      { src: "assets/images/projects/holoassist-ai/grasp.png", alt: "Closing on the cube.", caption: "Closing on the cube." },
+      { src: "assets/images/projects/holoassist-ai/carry.png", alt: "Carrying the cube.", caption: "Carrying the cube." },
+      { src: "assets/images/projects/holoassist-ai/how-it-fits.svg", alt: "How the model is put together.", caption: "How the model is put together." },
+      { src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif", alt: "A learned MuJoCo policy from HoloAssist AI.", caption: "A learned MuJoCo policy from HoloAssist AI." },
+      { src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering.gif", alt: "HoloAssist AI: clustering finding the cubes.", caption: "HoloAssist AI: clustering finding the cubes." },
+      { src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif", alt: "HoloAssist AI: a teammate's Isaac Sim training.", caption: "HoloAssist AI: a teammate's Isaac Sim training." }
     ],
     lessonsLearned: [
       "RL progress depends heavily on observation design, action scale, and environment fidelity; training plots need interpretation, not just display.",
-      "Marker-free point-cloud perception is portfolio-worthy when its limitations and calibration assumptions are made explicit.",
-      "Cross-linking the AI project to the base HoloAssist stack makes the semester sequence much clearer.",
       "The policies were never run on the real arm, because we were not allowed to.",
       "Gazebo cannot run environments in parallel unless it is headless, and a headless run cannot be checked by eye, so we used other methods for training."
     ],
-    futureWork: [
-      "Connect perception, policy output, and robot execution into one deployable end-to-end demonstration.",
-      "Compare the DBSCAN route against learned pose-estimation methods where hardware allows.",
-      "Use stronger demonstration data or staged policies to improve grasp and transport stability."
-    ],
     relatedProjects: ["holoassist", "forestguard", "matlab-welding-robot"]
   },
+
   {
     slug: "forestguard",
     course: "41068 Robotics Studio 1",

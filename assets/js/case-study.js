@@ -115,7 +115,7 @@ function render() {
     { id: "background", label: "Background", has: project.overview, body: `<div class="columns">${part("What it is", prose(project.overview))}${part("Why I made it", prose(project.problem))}</div>` },
     { id: "my-part", label: "My part", has: project.role, body: `<div class="columns">${part("What I did", list(project.role))}${part("Built with", list(project.tools))}</div>` },
     { id: "process", label: "Process", has: process, body: steps(process) },
-    { id: "details", label: "Details", has: highlights, body: steps(highlights) },
+    { id: "details", label: project.detailsLabel || "Details", has: highlights, body: steps(highlights) },
     {
       id: "lessons", label: "Lessons", has: [...(project.lessonsLearned || []), ...(project.futureWork || [])], body: `<div class="columns">${
         project.lessonsLearned?.length ? part("What I learned", list(project.lessonsLearned)) : ""}${

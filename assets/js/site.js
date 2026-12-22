@@ -19,7 +19,6 @@ const tints = {
   forestguard: "#b5dccb",
   holoassist: "#b9c9ec",
   "holoassist-ai": "#f3bfd6",
-  "rg2-gripper": "#f3c433",
   "matlab-welding-robot": "#b5dccb"
 };
 // The main picture for each project. "cut" pictures have no background and sit on the project's colour.
