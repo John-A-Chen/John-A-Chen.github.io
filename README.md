@@ -11,35 +11,23 @@ Static GitHub Pages portfolio for mechatronics, robotics, CAD, and engineering c
 
 ## Site Structure
 
-- `index.html` - Home
-- `portfolio.html` - Project archive
-- `experience.html` - Experience page
-- `contact.html` - Contact page
-- `projects/*.html` - Project case-study page shells
-- `assets/css/styles.css` - Global styles
-- `assets/js/*.js` - Page scripts and shared UI logic
-- `data/site.js` - Profile/contact/experience content
-- `data/projects.js` - Project content and links
-- `data/repo-images.js` - Imported project image catalog
+Short, separate pages instead of one long scroll.
 
-## Current UX
-
-- Left fixed dock navigation with hover magnification (`assets/js/dock.js`)
-- Header random-project button
-- Portfolio filter supports `Solo` and `Project`
-- Project pages render a left/right carousel gallery
-- Project cards use a random thumbnail from each project's own image pool
+- `index.html` - Home, one screen
+- `portfolio.html` - Work, one project at a time (`assets/js/work.js` holds the order and short intros)
+- `skills.html` - Skills map; edit `data/skills.js`
+- `experience.html` - Experience, in tabs
+- `contact.html` - Contact
+- `projects/*.html` - Project pages, in tabs, built by `assets/js/case-study.js`
+- `projects/mecanum-geometry.html` - Geometry calculator
+- `assets/css/site.css` - Site style
+- `assets/js/site.js` - Shared colours, main pictures and tabs
+- `data/site.js`, `data/projects.js`, `data/repo-images.js` - Content
 
 ## Project Images
 
-Project card thumbnails are selected at runtime from:
-
-1. `thumbnail`
-2. `heroImage`
-3. `gallery[].src`
-4. `data/repo-images.js` entries for that project slug
-
-If an image fails to load, a fallback image is used automatically.
+The main picture for a project is set in `pictures` in `assets/js/site.js`; without one, `heroImage` is used.
+The Images tab shows `heroImage`, `thumbnail`, `gallery` and the entries in `data/repo-images.js`.
 
 ## Editing Projects
 

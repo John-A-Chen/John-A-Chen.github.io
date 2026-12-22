@@ -1,7 +1,9 @@
 // Update the URLs, images, and text below with your real project material.
-export const projects = [
+export const allProjects = [
   {
     slug: "warman-attempts",
+    // Hidden from the site lists; the page still works if you open it directly.
+    hidden: true,
     hiddenImages: [
       "/render/2024/Chassis 0 CAD.png",
       "/render/2024/Chassis 1 CAD.png",
@@ -2354,6 +2356,9 @@ export const projects = [
   }
 ];
 
+// Hidden projects stay out of every list, count, random link and related strip.
+export const projects = allProjects.filter((project) => !project.hidden);
+
 export const projectLinkLabels = {
   repo: "View Repository",
   website: "View Project Site",
@@ -2365,5 +2370,5 @@ export const projectLinkLabels = {
 };
 
 export function getProjectBySlug(slug) {
-  return projects.find((project) => project.slug === slug);
+  return allProjects.find((project) => project.slug === slug);
 }

@@ -1,22 +1,12 @@
 // Mecanum wheel geometry calculator.
 // Wheel axis is z. One roller's axis passes through (d, 0, 0) with direction (0, sin a, cos a).
-import { siteProfile } from "../../data/site.js";
-import { projects } from "../../data/projects.js";
-import { initClickSpark } from "./click-spark.js";
-import { initCursorPlus } from "./cursor-plus.js";
-import { initSiteDock } from "./dock.js";
-import { initRandomProjectLink, populateSharedProfile } from "./shared.js";
 
-populateSharedProfile(siteProfile);
-initSiteDock();
-initRandomProjectLink(projects);
-initClickSpark();
-initCursorPlus();
+import { initTabs } from "./site.js";
 
 const $ = (id) => document.getElementById(id);
-const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
+const css = (name) => getComputedStyle($("main-content")).getPropertyValue(name).trim();
 const DEG = 180 / Math.PI;
-const MONO = '"IBM Plex Mono", monospace';
+const FONT = 'Archivo, "Segoe UI", sans-serif';
 
 // ---------------------------------------------------------------- inputs
 const P = {};
@@ -305,7 +295,7 @@ function download(name, text, type) {
 function setup(canvas) {
   if (!canvas.dataset.h) canvas.dataset.h = canvas.getAttribute("height"); // setting canvas.height rewrites the attribute
   const w = canvas.clientWidth, h = +canvas.dataset.h;
-  if (!w) return null; // inside a folded section
+  if (!w) return null; // inside a hidden tab
   const dpr = window.devicePixelRatio || 1;
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
@@ -335,8 +325,8 @@ function plot(canvas, series, opt) {
   y1 = y0 + span * 1.24;
   const X = (x) => pad.l + ((x - x0) / (x1 - x0)) * (w - pad.l - pad.r);
   const Y = (y) => h - pad.b - ((y - y0) / (y1 - y0)) * (h - pad.t - pad.b);
-  const grid = "rgba(150, 190, 232, 0.12)", muted = css("--muted");
-  ctx.font = `500 11.5px ${MONO}`;
+  const grid = "rgba(18, 21, 28, 0.13)", muted = css("--muted");
+  ctx.font = `500 13px ${FONT}`;
   ctx.lineWidth = 1;
   const xs = niceStep(x1 - x0, 7), ys = niceStep(y1 - y0, 5);
   ctx.textAlign = "center";
@@ -353,7 +343,7 @@ function plot(canvas, series, opt) {
     ctx.fillStyle = muted; ctx.fillText(y.toFixed(dec), pad.l - 7, Y(y));
   }
   ctx.fillStyle = muted;
-  ctx.font = '600 11.5px "IBM Plex Sans", sans-serif';
+  ctx.font = `600 13px ${FONT}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "bottom";
   ctx.fillText(opt.xlabel, (pad.l + w - pad.r) / 2, h - 3);
@@ -384,7 +374,7 @@ function drawSide(M, F) {
   ctx.lineWidth = 1;
   for (let k = 0; k < M.N; k++) {
     const q = k * M.pitch, cq = Math.cos(q), sq = Math.sin(q);
-    ctx.strokeStyle = k % 2 ? "rgba(92, 174, 247, 0.5)" : "rgba(92, 174, 247, 0.9)";
+    ctx.strokeStyle = k % 2 ? "rgba(63, 99, 184, 0.5)" : "rgba(63, 99, 184, 0.9)";
     for (let i = 0; i <= 24; i++) {
       const s = -M.half + (2 * M.half * i) / 24, r = M.r(s);
       ctx.beginPath();
@@ -552,7 +542,7 @@ function drawRobot(M) {
     ctx.strokeStyle = css("--accent");
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.rect(-ww / 2, -wl / 2, ww, wl); ctx.fill(); ctx.stroke(); ctx.clip();
-    ctx.strokeStyle = "rgba(92, 174, 247, 0.6)";
+    ctx.strokeStyle = "rgba(63, 99, 184, 0.6)";
     ctx.lineWidth = 2;
     // rollers visible from above form an X across the four wheels
     for (let o = -wl; o <= wl; o += 9) { ctx.beginPath(); ctx.moveTo(-ww, o - u.x * u.y * ww); ctx.lineTo(ww, o + u.x * u.y * ww); ctx.stroke(); }
@@ -575,7 +565,7 @@ function drawRobot(M) {
     ctx.beginPath(); ctx.arc(cx + bx, cy + by, 4, 0, 7); ctx.fill();
   }
   ctx.fillStyle = css("--muted");
-  ctx.font = '600 11.5px "IBM Plex Sans", sans-serif';
+  ctx.font = `600 13px ${FONT}`;
   ctx.textAlign = "center";
   ctx.fillText("FRONT", cx, 14);
 }
@@ -676,29 +666,6 @@ $("download-csv").addEventListener("click", () => {
   download("mecanum-roller-configurations.csv", lines.join("\r\n") + "\r\n", "text/csv");
 });
 
-// folds
-const editor = $("tool-editor");
-const folds = [...editor.querySelectorAll(".doc-fold")];
-editor.querySelectorAll("[data-fold-all]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const open = button.dataset.foldAll === "open";
-    folds.forEach((fold) => {
-      fold.open = open;
-      fold.dataset.keepClosed = open ? "" : "1"; // "Fold all" is deliberate, so scrolling won't undo it
-    });
-  });
-});
-// A section the reader closes by hand stays closed.
-folds.forEach((fold) => fold.querySelector("summary").addEventListener("click", () => { fold.dataset.keepClosed = fold.open ? "1" : ""; }));
-// Open the next folded section once its heading is well into view, one at a time.
-window.addEventListener("scroll", () => {
-  const next = folds.find((fold) => !fold.open && !fold.dataset.keepClosed);
-  if (!next) return;
-  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-  if (atBottom || next.getBoundingClientRect().top < window.innerHeight * 0.72) next.open = true;
-}, { passive: true });
-editor.querySelectorAll(".doc-fold").forEach((fold) => fold.addEventListener("toggle", () => { if (fold.open) update(); }));
-
 // isometric view: drag to rotate
 {
   const canvas = $("view-iso");
@@ -717,61 +684,15 @@ editor.querySelectorAll(".doc-fold").forEach((fold) => fold.addEventListener("to
   canvas.addEventListener("dblclick", () => { Object.assign(isoView, isoDefault); update(); });
 }
 
-// controls drawer: peeks on hover, stays out when clicked, like the site dock
-{
-  const body = document.body, drawer = $("calc-drawer"), pin = $("calc-pin");
-  const handle = document.createElement("button");
-  handle.type = "button";
-  handle.className = "calc-handle";
-  handle.textContent = "Inputs";
-  handle.setAttribute("aria-label", "Show presets and inputs");
-  const edge = document.createElement("div");
-  edge.className = "calc-edge";
-  body.append(edge, handle);
-  const svg = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-  const pinIcon = `<svg ${svg}><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 15v6"/></svg>`;
-  const awayIcon = `<svg ${svg}><path d="M10 6l6 6-6 6"/><path d="M5 5v14"/></svg>`;
-  let timer = 0;
-  const sync = () => {
-    const pinned = body.classList.contains("calc-pinned");
-    body.classList.toggle("calc-shown", pinned || body.classList.contains("calc-open"));
-    pin.innerHTML = pinned ? awayIcon : pinIcon;
-    pin.setAttribute("aria-label", pinned ? "Put the panel away" : "Keep the panel open");
-    window.setTimeout(update, 260); // plots resize once the page has shifted
-  };
-  const setOpen = (open) => { window.clearTimeout(timer); body.classList.toggle("calc-open", open); sync(); };
-  const wide = () => window.innerWidth > 1100;
-  const setPinned = (pinned) => {
-    if (!wide()) { setOpen(pinned); return; } // on small screens it only overlays, never stays pinned
-    body.classList.toggle("calc-pinned", pinned);
-    if (!pinned) body.classList.remove("calc-open");
-    try { localStorage.setItem("calc-pinned", pinned ? "1" : "0"); } catch (error) { /* storage unavailable */ }
-    sync();
-  };
-  const scheduleClose = () => {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      if (!drawer.matches(":hover") && !handle.matches(":hover") && !drawer.contains(document.activeElement)) setOpen(false);
-    }, 450);
-  };
-  let hover = 0;
-  [handle, edge].forEach((el) => {
-    el.addEventListener("pointerenter", () => { hover = window.setTimeout(() => setOpen(true), 180); });
-    el.addEventListener("pointerleave", () => { window.clearTimeout(hover); scheduleClose(); });
-  });
-  handle.addEventListener("click", () => setPinned(true));
-  drawer.addEventListener("pointerleave", scheduleClose);
-  pin.addEventListener("click", () => (wide() ? setPinned(!body.classList.contains("calc-pinned")) : setOpen(false)));
-  $("open-controls").addEventListener("click", () => setPinned(true));
-  let stored = null;
-  try { stored = localStorage.getItem("calc-pinned"); } catch (error) { /* storage unavailable */ }
-  body.classList.toggle("calc-pinned", wide() && stored !== "0");
-  document.addEventListener("pointerdown", (e) => {
-    if (!wide() && body.classList.contains("calc-open") && !drawer.contains(e.target) && e.target !== handle && e.target.id !== "open-controls") setOpen(false);
-  });
-  window.addEventListener("resize", () => { if (!wide() && body.classList.contains("calc-pinned")) { body.classList.remove("calc-pinned"); sync(); } });
-  sync();
-}
+// Beside the results on a wide screen; folded away above them on a small one.
+const inputs = $("calc-inputs");
+const wide = window.matchMedia("(min-width: 1001px)");
+const placeInputs = () => { inputs.open = wide.matches; };
+wide.addEventListener("change", placeInputs);
+placeInputs();
+
+// Plots in a hidden tab have no width, so draw again whenever a tab opens.
+initTabs($("tabs"), [...document.querySelectorAll(".calc-panel")], update, { keepScroll: true });
 
 markPreset(document.querySelector("#presets button:nth-child(2)"));
 window.addEventListener("resize", update);

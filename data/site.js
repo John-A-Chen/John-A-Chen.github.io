@@ -52,7 +52,7 @@ export const siteProfile = {
       title: "Mechanical Engineering Intern, Toshiba International Corporation",
       period: "Jul 2026 - Present",
       detail:
-        "Support delivery of Energy Systems and Solutions engineering projects by coordinating resources, schedules, work orders and cost forecasts. Prepare and maintain controlled engineering documentation so project activities and technical decisions stay traceable."
+        "Building automations, including in Copilot Studio, that cut manual data entry and move information between proprietary systems without modifying them. The aim is more reliable entry than by hand, freeing coworkers for other tasks and moving checks to downtime. Also developing an onboarding curriculum after identifying a training gap, with a section future interns can add to, and supporting project scheduling, cost forecasts and controlled engineering documentation."
     },
     {
       category: "technical",
