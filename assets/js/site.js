@@ -1,4 +1,4 @@
-import { siteProfile } from "../../data/site.js?v=202612222343";
+import { siteProfile } from "../../data/site.js?v=202612222359";
 
 const root = document.body.dataset.root || "";
 const asset = (path) => (/^(https?:|data:)/.test(path) ? path : encodeURI(root + path));
@@ -51,6 +51,18 @@ export function initTabs(nav, panels, onChange = () => {}, { keepScroll = false 
   };
   window.addEventListener("hashchange", show);
   show();
+}
+
+// The button that folds or unfolds every section of a write-up.
+export function initFolds(page) {
+  const button = document.getElementById("fold-all");
+  const folds = [...page.querySelectorAll(".fold")];
+  const label = () => { button.textContent = folds.some((fold) => fold.open) ? "Fold all" : "Unfold all"; };
+  button.addEventListener("click", () => {
+    const open = !folds.some((fold) => fold.open);
+    folds.forEach((fold) => { fold.open = open; });
+  });
+  folds.forEach((fold) => fold.addEventListener("toggle", label));
 }
 
 // Mark the section being read, and keep its link in view when the bar is wider than the screen.

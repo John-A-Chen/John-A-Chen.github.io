@@ -448,46 +448,54 @@ export const allProjects = [
     ],
     summary: "A mecha hand with rigid linkages and visible pistons instead of tendons. Each finger curls all three joints from one linear actuator through two crossed four-bar linkages. The detailed write-up compares the finger with the paper it came from.",
     overview: [
-      "This project is a robot hand built around four-bar linkage fingers. It started from a published design for a 3D-printed prosthetic hand (Abdul Wahit et al., 2020) and reworks the linkage geometry in SolidWorks. Instead of hidden tendons, each finger is pushed by a small linear actuator you can see, a bit like a Gundam hand.",
-      "The CAD runs through six iterations, from a single finger to a four-finger hand. The current version, Hand 2, uses one LA-WR mini linear actuator per finger and gives the middle finger and pinky their own bone and link lengths, matched to a human hand."
+      "A robot hand with four-bar linkage fingers. Instead of hidden tendons, each finger is pushed by a small linear actuator you can see, a bit like a Gundam hand. It started from a published prosthetic hand, and has been through six iterations since."
     ],
     problem: [
-      "A finger has several joints, and putting an actuator on each one makes a hand heavy and complicated. A four-bar linkage couples the joints so a single input curls the whole finger.",
-      "The published design gives bone lengths and measured joint angles but not its linkage dimensions, and its print reached only 79% of its designed range. The work here was to rebuild the linkage, beat that range, and make it strong enough to grip real objects while keeping the parts printable."
+      "Putting an actuator on every joint makes a hand heavy and complicated. A linkage couples the joints, so one input curls the whole finger. The published design left out its linkage dimensions and only reached 79% of its range when printed, so I <a href=\"robo-arm/design.html#start\">rebuilt the linkage</a> to see if I could do better."
     ],
     role: [
-      "Reverse-engineered and redesigned the four-bar finger linkage from the published design",
-      "Modelled the fingers, hand and a parametric linear actuator library in SolidWorks across six iterations",
-      "Solved the linkage kinematics and statics from the CAD pin positions in Python",
-      "Ran linear static FEA on every link variant (gmsh and scikit-fem)",
-      "Rendered and animated the hand in Blender from the CAD export"
+      "Redesigned the finger linkage and modelled the hand in SolidWorks",
+      "Solved how it moves and what it can hold in Python",
+      "Checked every link with FEA",
+      "Rendered and animated it in Blender"
     ],
     process: [
       {
-        title: "Iteration 1: a single finger",
-        body: "The first model reproduced one linkage-driven finger to understand how the published geometry moves."
+        title: "Iteration 1: one finger",
+        body: "A single finger, to understand how the published linkage moves.",
+        figure: "assets/images/projects/robo-arm/cad/iteration-1-finger-iso.png"
       },
       {
-        title: "Iterations 2 and 3: from finger to hand",
-        body: "The finger was built into an assembly with a servo mount, and then into a full hand layout."
+        title: "Iterations 2 and 3: a hand",
+        body: "The finger gained a servo mount, then became a full hand layout.",
+        figure: "assets/images/projects/robo-arm/cad/iteration-3-hand-iso.png"
       },
       {
-        title: "Iterations 4 and 5: refinement and the thumb",
-        body: "Later iterations reworked the linkage for more clearance and range of motion, and included first attempts at a thumb."
+        title: "Iterations 4 and 5: more room",
+        body: "More clearance and range in the linkage, and first attempts at a thumb. The <a href=\"robo-arm/thumb.html\">current thumb plan</a> is drawn to scale.",
+        figure: "assets/images/projects/robo-arm/cad/iteration-5-hand-iso.png"
       },
       {
-        title: "Iteration 6 and Hand 2: actuators, analysis and proportions",
-        body: "The finger was scaled to my own hand and the cranks moved to 6.4 mm, which raised the end-joint range from 77 to 92 degrees. Each finger got a linear actuator on a 15.44 mm lever. FEA showed the thin links yielding at about 17 N at the fingertip, so they were widened to 6 mm, which moved that to 35 to 45 N. A kinematic check then showed the middle finger only closing to 77 degrees because its actuator sat too far back; moving it and lengthening the middle finger to human proportions brought it to 95 degrees like the others."
+        title: "Hand 2: my own proportions",
+        body: "Scaled to my own hand, with one linear actuator per finger. The index, middle and ring fingers now curl about 296 degrees. <a href=\"robo-arm/design.html#geometry\">See the geometry and sketches</a>.",
+        figure: "assets/images/projects/robo-arm/renders/hand2-hero-open.jpg"
       }
     ],
     technicalHighlights: [
       {
         title: "One actuator, three joints",
-        body: "Two crossed four-bars couple the middle and end joints to the knuckle, so one linear actuator curls the whole finger, and each finger moves on its own."
+        body: "Two crossed four-bars carry the knuckle's movement to the other joints. <a href=\"robo-arm/design.html#mechanism\">See how it moves</a>, or <a href=\"four-bar.html\">tune each link in the calculator</a>.",
+        figure: "assets/images/projects/robo-arm/analysis/finger-section.gif"
       },
       {
-        title: "Checked before printing",
-        body: "The linkage was solved from the CAD and every link checked with FEA. The write-up compares range and strength with the paper and finds the finger mostly adapted rather than stronger: the links are stronger, the wire pins are not."
+        title: "The pins break first",
+        body: "The links should hold more than the load that broke the paper's finger, but my wire pins would bend at about 4 N. <a href=\"robo-arm/design.html#strength\">See the strength check</a>.",
+        figure: "assets/images/projects/robo-arm/analysis/fea-in-place.jpg"
+      },
+      {
+        title: "Reach",
+        body: "A ball about 65 mm across fits inside the fingertip paths. <a href=\"robo-arm/workspace-3d.html\">Turn the 3D workspace around</a>.",
+        figure: "assets/images/projects/robo-arm/renders/hand2-side-closed.jpg"
       }
     ],
     tools: [
@@ -505,7 +513,7 @@ export const allProjects = [
       docs: "https://github.com/John-A-Chen/Robo-Arm/tree/main/docs",
       media: null,
       tool: { href: "robo-arm/design.html", label: "Read the design write-up" },
-      calculator: { href: "four-bar.html", label: "Try the four-bar calculator" }
+      calculator: { href: "four-bar.html", label: "Tune the finger yourself" }
     },
     gallery: [
       {

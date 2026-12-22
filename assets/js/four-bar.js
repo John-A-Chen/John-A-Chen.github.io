@@ -1,8 +1,8 @@
 // Four-bar linkage calculator.
 // O2 is at (0, 0) and O4 at (d, 0). The input link a turns about O2 and the output link c about O4.
 
-import { $, DEG, FONT, buildFields, css, download, dxfText, plot, setup } from "./calc-tools.js?v=202612222343";
-import { initTabs } from "./site.js?v=202612222343";
+import { $, DEG, FONT, buildFields, css, download, dxfText, plot, setup } from "./calc-tools.js?v=202612222359";
+import { initTabs } from "./site.js?v=202612222359";
 
 // ---------------------------------------------------------------- inputs
 const P = {};
@@ -28,8 +28,8 @@ const presets = [
     note: "The knuckle bends 95\u00b0 and this linkage curls the middle joint 110\u00b0. It is drawn from the bone between them, so the input turns backwards as the finger closes."
   },
   {
-    name: "My finger, end joint", crossed: true, v: { a: 6.4, b: 20, c: 7, d: 22.14, from: 105, to: -5, p: 10, s: 0 },
-    note: "The next linkage along: as the middle joint curls 110\u00b0, this one curls the fingertip about 92\u00b0. The link lengths are from the CAD, but the start angle here is my estimate."
+    name: "My finger, end joint", crossed: true, v: { a: 6.4, b: 20, c: 7, d: 22.14, from: 104.5, to: -5.5, p: 10, s: 0 },
+    note: "The next linkage along: as the middle joint curls 110\u00b0, this one curls the fingertip about 92\u00b0. The start angle is measured off the drawing in the write-up."
   },
   {
     name: "Crank and rocker", crossed: false, v: { a: 20, b: 60, c: 45, d: 60, from: 0, to: 360, p: 30, s: 20 },

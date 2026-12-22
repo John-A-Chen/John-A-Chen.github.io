@@ -1,4 +1,4 @@
-/* Mecanum wheel and four-bar calculators. Loads after site.css. */
+/* Mecanum wheel, finger and four-bar calculators. Loads after site.css. */
 .calc {
   --accent: #3f63b8; --warn: #b25a00; --good: #1d7a48; --bad: #bd2638;
   --muted: #505869; --text: #12151c; --surface: #fff; --border-strong: #8b93a3;
@@ -66,10 +66,35 @@
 .btn-solid { background: var(--ink); color: #fff; }
 .tool-equations { margin: 22px 0 0; overflow-x: auto; font: 400 .95rem/1.65 Consolas, Menlo, monospace; }
 
+/* Finger calculator */
+.finger-calc { --link-pip: #3f63b8; --link-dip: #d98a1f; }
+.finger-calc [data-panel="movement"] { padding-top: 20px; }
+.finger-calc [data-panel="movement"] > .plot { margin-top: 0; }
+.fingers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px var(--side) 0; }
+.fingers button { display: grid; grid-template-columns: minmax(0, 1fr) 5.2em; align-items: center; gap: 8px; min-width: 0; padding: 4px 8px; border: 2px solid transparent; background: #fff; text-align: left; cursor: pointer; }
+.fingers button:hover { border-color: var(--border-strong); }
+.fingers button[aria-pressed="true"] { border-color: var(--ink); }
+.fingers canvas { display: block; width: 100%; }
+.fingers b, .fingers span { display: block; line-height: 1.35; }
+.fingers span { color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.group { border-top: 1px solid rgb(255 255 255 / .25); }
+.group summary { display: flex; align-items: center; gap: 10px; min-height: 46px; list-style: none; }
+.group summary::-webkit-details-marker { display: none; }
+.group summary::before { content: ""; width: 14px; height: 14px; background: var(--swatch); }
+.group summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; font-weight: 400; }
+.group[open] summary::after { content: "\2212"; }
+.group[open] { padding-bottom: 10px; }
+.group p { margin-bottom: 10px; color: #c3cad8; font-size: .93rem; line-height: 1.45; }
+.reset { width: 100%; min-height: 46px; margin-top: 14px; border: 2px solid #fff; background: none; font-weight: 700; cursor: pointer; }
+.reset:hover { background: #fff; color: var(--ink); }
+.reset:disabled { border-color: #56607a; background: none; color: #98a2b5; cursor: default; }
+
 @media (max-width: 1250px) {
+  .fingers button { grid-template-columns: minmax(0, 1fr); padding: 8px 12px 12px; }
   .tool-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1000px) {
+  .calc-inputs .group summary { justify-content: flex-start; min-height: 46px; }
   .calc { display: block; }
   .calc-inputs { position: static; height: auto; padding: 0 var(--gutter); }
   .calc-inputs[open] { padding-bottom: 20px; }
@@ -80,5 +105,6 @@
   .calc-presets { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
+  .fingers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plot-grid { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive four-bar linkage calculator: motion, joint angles, transmission angle, leverage and a DXF of the links."
+    />
+    <title>Single Four-Bar Calculator | John Alfred Chen</title>
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="John Alfred Chen" />
+    <meta property="og:title" content="Single Four-Bar Calculator | John Alfred Chen" />
+    <meta property="og:description" content="Interactive four-bar linkage calculator: motion, joint angles, transmission angle, leverage and a DXF of the links." />
+    <meta property="og:url" content="https://john-a-chen.github.io/projects/single-four-bar.html" />
+    <meta property="og:image" content="https://john-a-chen.github.io/assets/images/projects/robo-arm/renders/hand2-hero-closed.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://john-a-chen.github.io/projects/single-four-bar.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/site.css?v=202612222359" />
+    <link rel="stylesheet" href="../assets/css/mecanum-geometry.css?v=202612222359" />
+    <link rel="icon" type="image/svg+xml" href="../assets/images/profile/mark.svg" />
+  </head>
+  <body data-root="../">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="bar">
+      <a class="brand" href="../index.html" aria-label="John Alfred Chen, home"><img src="../assets/images/profile/mark.svg" alt="" width="32" height="32" /><span>John Alfred Chen</span></a>
+      <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../skills.html">Skills</a><a href="../experience.html">Experience</a><a href="../assets/docs/John_A_Chen_CV.pdf" target="_blank" rel="noopener">CV</a><a href="../contact.html">Contact</a></nav>
+    </header>
+    <main id="main-content" class="calc">
+      <details class="calc-inputs" id="calc-inputs" open>
+        <summary>Change the linkage</summary>
+        <h2>Start from</h2>
+        <div class="calc-presets" id="presets"></div>
+        <h2>Links (mm)</h2>
+        <div id="link-inputs"></div>
+        <label class="tool-check"><input type="checkbox" id="crossed" /> Crossed links</label>
+        <h2>Input angle</h2>
+        <div id="range-inputs"></div>
+        <h2>Tracing point (mm)</h2>
+        <div id="point-inputs"></div>
+      </details>
+      <div class="calc-main">
+        <header class="calc-head">
+          <a href="four-bar.html">Back to the finger calculator</a>
+          <h1>Single four-bar calculator</h1>
+          <p>Set the four link lengths and see how the linkage moves, how far the output swings and where it jams. It starts from one linkage in my robot hand.</p>
+        </header>
+        <div class="tool-stats" id="stats"></div>
+        <nav class="tabs" id="tabs" aria-label="Calculator results"><a href="#movement">Movement</a><a href="#angles">Angles</a><a href="#leverage">Leverage</a><a href="#links">Links to cut</a><a href="#table">Table</a><a href="#equations">Equations</a></nav>
+          <section class="calc-panel" data-panel="movement">
+            <h2>Movement</h2>
+            <div class="plot">
+              <p class="plot-legend">
+                <span><i style="background: var(--ink)"></i>Fixed link</span>
+                <span><i style="background: var(--link-in)"></i>Input</span>
+                <span><i style="background: var(--link-mid)"></i>Coupler</span>
+                <span><i style="background: var(--link-out)"></i>Output</span>
+                <span><i style="background: var(--bad)"></i>Path of the tracing point</span>
+              </p>
+              <canvas id="view-linkage" class="draggable" height="440"></canvas>
+              <div class="tool-row">
+                <button type="button" class="btn btn-solid" id="play">Pause</button>
+                <label class="position">Position <input type="range" id="position" min="0" max="1" step="0.001" value="0" /></label>
+              </div>
+              <p class="tool-warning" id="warning" role="status" hidden></p>
+              <p class="plot-note" id="preset-note"></p>
+              <p class="plot-note">Drag across the drawing to turn the input by hand.</p>
+            </div>
+          </section>
+          <section class="calc-panel" data-panel="angles" hidden>
+            <h2>Angles</h2>
+            <div class="plot-grid">
+              <div class="plot">
+                <h3>How far the output turns</h3>
+                <canvas id="plot-output" height="320"></canvas>
+                <p class="plot-note">Both angles are measured from the start position. A straight line would mean the output follows the input evenly.</p>
+              </div>
+              <div class="plot">
+                <h3>Transmission angle</h3>
+                <p class="plot-legend"><span><i style="background: var(--accent)"></i>Transmission angle</span><span><i style="background: var(--bad)"></i>40&deg; guide</span></p>
+                <canvas id="plot-transmission" height="320"></canvas>
+                <p class="plot-note">The angle between the coupler and the output, where 90&deg; is best. Below about 40&deg; most of the push goes into the pins instead of turning the output.</p>
+              </div>
+            </div>
+          </section>
+          <section class="calc-panel" data-panel="leverage" hidden>
+            <h2>Leverage</h2>
+            <div class="plot-grid">
+              <div class="plot">
+                <h3>Speed</h3>
+                <canvas id="plot-speed" height="320"></canvas>
+                <p class="plot-note">Output speed divided by input speed. Below zero, the output turns the opposite way to the input.</p>
+              </div>
+              <div class="plot">
+                <h3>Torque</h3>
+                <canvas id="plot-torque" height="320"></canvas>
+                <p class="plot-note">Output torque divided by input torque, ignoring friction. It is cut off at 10, because it rises without limit where the output stops to change direction.</p>
+              </div>
+            </div>
+          </section>
+          <section class="calc-panel" data-panel="links" hidden>
+            <h2>Links to cut</h2>
+            <p>Three flat bars with a hole at each end, ready for laser cutting or for extruding in CAD. The fixed link is usually part of your frame, so it is optional.</p>
+            <div class="field-grid" id="bar-inputs"></div>
+            <canvas id="view-bars" height="320"></canvas>
+            <p class="tool-warning" id="bar-warning" hidden></p>
+            <div class="tool-row">
+              <button type="button" class="btn btn-solid" id="download-dxf">Download DXF</button>
+              <label class="tool-check"><input type="checkbox" id="with-ground" /> Include the fixed link</label>
+            </div>
+            <p class="plot-note">Hole centres match the link lengths. The tracing point is not included, and neighbouring links have to sit in different layers to pass each other.</p>
+          </section>
+          <section class="calc-panel" data-panel="table" hidden>
+            <h2>Position table</h2>
+            <div class="tool-scroll"><table class="tool-table" id="position-table"></table></div>
+            <div class="tool-row"><button type="button" class="btn" id="download-csv">Download every position (CSV)</button></div>
+          </section>
+          <section class="calc-panel" data-panel="equations" hidden>
+            <h2>The equations used</h2>
+<pre class="tool-equations">Links                     d fixed,  a input,  b coupler,  c output
+Fixed pins                O2 = ( 0, 0 )        O4 = ( d, 0 )
+
+Input pin                 A = ( a cos q2, a sin q2 )
+Distance to the far pin   e = | O4 - A |
+The links reach if        | b - c | &lt;= e &lt;= b + c
+
+Output pin                k = ( b^2 - c^2 + e^2 ) / 2e          h = sqrt( b^2 - k^2 )
+                          B = A + k u +/- h n                   u points from A to O4, n is square to it
+                          the sign chooses open or crossed links
+Coupler angle             q3 = atan2( B - A )
+Output angle              q4 = atan2( B - O4 )
+
+Transmission angle        cos m = ( b^2 + c^2 - e^2 ) / 2bc     shown as the smaller of m and 180 - m
+Speed ratio               w4 / w2 = a sin( q2 - q3 ) / ( c sin( q4 - q3 ) )
+Torque ratio              T4 / T2 = w2 / w4                     no friction
+
+Grashof's rule            shortest + longest &lt; the other two    at least one link can turn all the way round
+Tracing point             C = A + p ( cos q3, sin q3 ) + s ( -sin q3, cos q3 )</pre>
+          </section>
+      </div>
+    </main>
+    <footer class="foot">
+      <p>&copy; <span data-year>2026</span> John Alfred Chen, Sydney</p>
+      <img src="../assets/images/profile/channels4_profile.jpg" alt="Drawing of a round pink bird sheltering under a leaf" width="52" height="52" loading="lazy" />
+    </footer>
+    <script type="module" src="../assets/js/four-bar.js?v=202612222359"></script>
+  </body>
+</html>

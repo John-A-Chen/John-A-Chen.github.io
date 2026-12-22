@@ -1,20 +1,37 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gundam Hand thumb</title>
-<link rel="stylesheet" href="site.css?v=202612222343">
-<style>.svgfig { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px; } .svgfig svg { width:100%; height:auto; display:block; }</style>
-</head>
-<body>
-<main>
-<nav class="top"><a href="../robo-arm.html">Project page</a><a href="design.html">Finger design</a><a class="here" href="thumb.html">Thumb</a><a href="workspace-3d.html">3D workspace</a></nav>
-<h1>Thumb: next step</h1>
-<p class="sub">Layout drawn to scale with LA-WR actuators, 2 Dec 2026. Not modelled yet; <code>cad/Iteration 6/Thumb.SLDASM</code> exists from 1 Dec and hasn't been worked on since.</p>
-<p>The plan from 30 Nov puts the thumb on a swivel at the index edge of the palm, 55 mm behind the index knuckle, with the swing axis parallel to the index line. The thumb rests 45&deg; out on a 30 mm bracket. It has a 39.6 mm proximal and a 23.25 mm distal coupled by one link, and two actuators: one to curl it and one to swing it across the palm. Figure 1 draws that layout to scale with the smallest LA-WR actuator, the S10, which is 67.5 mm between its holes and about 77 mm overall.</p>
-<figure>
-<div class="svgfig"><svg viewBox="0 0 680 450" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif" font-size="13" role="img" aria-label="Thumb layout with LA-WR actuators, plan view, to scale">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A to-scale layout for the thumb of my robot hand, and why its swing needs a different drive." />
+    <title>Thumb plan | John Alfred Chen</title>
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Thumb plan" />
+    <meta property="og:description" content="A to-scale layout for the thumb of my robot hand, and why its swing needs a different drive." />
+    <meta property="og:url" content="https://john-a-chen.github.io/projects/robo-arm/thumb.html" />
+    <meta property="og:image" content="https://john-a-chen.github.io/assets/images/projects/robo-arm/renders/hand2-hero-closed.jpg" />
+    <link rel="canonical" href="https://john-a-chen.github.io/projects/robo-arm/thumb.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../assets/css/site.css?v=202612222359" />
+    <link rel="stylesheet" href="site.css?v=202612222359" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/profile/mark.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="bar">
+      <a class="brand" href="../../index.html" aria-label="John Alfred Chen, home"><img src="../../assets/images/profile/mark.svg" alt="" width="32" height="32" /><span>John Alfred Chen</span></a>
+      <nav aria-label="Main"><a href="../../index.html#work">Work</a><a href="../../skills.html">Skills</a><a href="../../experience.html">Experience</a><a href="../../assets/docs/John_A_Chen_CV.pdf" target="_blank" rel="noopener">CV</a><a href="../../contact.html">Contact</a></nav>
+    </header>
+    <main id="main-content">
+    <nav class="tabs" aria-label="Robot hand write-ups"><a class="back" href="../robo-arm.html">Robot hand</a><a href="design.html">Finger design</a><a href="thumb.html" aria-current="page">Thumb</a><a href="workspace-3d.html">3D workspace</a></nav>
+    <section class="short-hero"><h1>Thumb: the next step</h1><p>A layout drawn to scale with the same linear actuators, from 2 December 2026. It has not been modelled yet.</p></section>
+    <article class="doc">
+      <header class="doc-bar"><span class="doc-file">thumb-plan.md</span></header>
+      <section class="fold-body plain">
+        <div class="split">
+          <figure><div class="svgfig"><svg viewBox="0 0 680 450" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif" font-size="13" role="img" aria-label="Thumb layout with LA-WR actuators, plan view, to scale">
 <polygon points="256,80 504,80 462.5,350 297.5,350" fill="#ececea" stroke="#b4b2a9" stroke-width="0.8"/>
 <g fill="#ececea" stroke="#b4b2a9" stroke-width="0.8">
 <rect x="261.5" y="20" width="51.6" height="60" rx="8"/><rect x="323.3" y="20" width="51.6" height="60" rx="8"/>
@@ -50,20 +67,42 @@
 <text x="410" y="389" fill="#1b1b1f">Thumb: 30 bracket, 39.6, 23.25</text>
 <rect x="380" y="398" width="22" height="12" rx="2" fill="none" stroke="#E24B4A" stroke-dasharray="5 3"/>
 <text x="410" y="409" fill="#1b1b1f">S10 for the swing, won't fit</text>
-</svg></div>
-<figcaption><b>Figure 1.</b> Plan view from the back of a right hand, 1 mm = 3 px. The palm is 82.5 mm wide at the knuckles, 55 mm at the wrist and 90 mm long.</figcaption>
-</figure>
-<p>The curl actuator fits. An S10 running diagonally from the thumb's first joint back into the palm, on the palm side, sits where the thumb muscles are on a real hand. It pins to a lever on the thumb proximal the same way the fingers do, and because it rides on the bracket it swings with the thumb. The swing actuator does not fit. To swing the thumb, an actuator has to push across the palm. An S10 is about 77 mm overall against a palm about 66 mm wide at the swivel, and the back of the hand is already full of finger actuators. Mounted at 45&deg; to clear the wrist, it would lose about 30% of its force and still overhang the palm by about 15 mm.</p>
-<p>That leaves two ways to build it. A small servo could sit directly on the swivel axis, which keeps the drive out of the palm entirely. Or the swivel could be locked in one position for the first build, which gives a thumb that curls against the fingers, enough for a wrap grip, with the swing added later. The second is the stage-1 plan from 30 Nov, and it lets the palm be finished before the swing drive is chosen.</p>
-<div class="wrap"><table>
-<caption>To do, in order</caption>
-<tr><th>Step</th><th>Depends on</th></tr>
-<tr><td>Pick the swing drive: servo on the swivel, or locked for stage 1</td><td>&ndash;</td></tr>
-<tr><td>Finish the palm: four finger bases, thumb swivel, curl actuator pocket on the palm side, wrist face</td><td>swing choice</td></tr>
-<tr><td>Open <code>Thumb.SLDASM</code>, fit the S10 curl actuator and its lever, solve the thumb linkage like the fingers</td><td>palm</td></tr>
-<tr><td>Check the thumb tip meets the index and middle tips in a pinch (it can't yet: no swing)</td><td>thumb linkage</td></tr>
-</table></div>
-</main>
-<script src="site.js?v=202612222343"></script>
-</body>
+</svg></div><figcaption>A right hand seen from the back, to scale. The palm is 82.5 mm wide at the knuckles, 55 mm at the wrist and 90 mm long.</figcaption></figure>
+          <div>
+            <h3>The layout</h3>
+            <p>The thumb sits on a swivel at the index edge of the palm, 55 mm behind the index knuckle, and rests 45&deg; out on a 30 mm bracket. Its 39.6 mm and 23.25 mm bones are coupled by one link.</p>
+            <p>It needs two movements: a curl, and a swing across the palm. The drawing uses the smallest actuator, the S10, which is about 77 mm overall.</p>
+            <h3>The curl fits</h3>
+            <p>An S10 runs diagonally from the thumb's first joint into the palm, where the thumb muscles are on a real hand. It rides on the bracket, so it swings with the thumb.</p>
+            <h3>The swing does not</h3>
+            <p>The palm is only about 66 mm wide at the swivel, and the back of the hand is already full of finger actuators. Mounted at 45&deg;, an S10 would lose about 30% of its force and still overhang the palm by about 15 mm.</p>
+          </div>
+        </div>
+        <div class="split gap">
+          <div>
+            <h3>Two ways to build it</h3>
+            <ul class="lines">
+              <li>Put a small servo on the swivel axis, which keeps the drive out of the palm.</li>
+              <li>Lock the swivel for the first build. The thumb still curls against the fingers, enough for a wrap grip, and the swing comes later.</li>
+            </ul>
+            <p>The second is the plan for stage 1, because the palm can be finished before the swing drive is chosen.</p>
+          </div>
+          <div class="wide-table"><table class="words">
+            <caption>To do, in order</caption>
+            <tr><th>Step</th><th>Waits on</th></tr>
+            <tr><td>Choose the swing drive: servo, or locked for stage 1</td><td>&ndash;</td></tr>
+            <tr><td>Finish the palm: finger bases, swivel, actuator pocket and wrist face</td><td>swing drive</td></tr>
+            <tr><td>Fit the curl actuator and lever, and solve the thumb linkage like the fingers</td><td>palm</td></tr>
+            <tr><td>Check the thumb meets the index and middle fingertips in a pinch, which needs the swing</td><td>thumb linkage</td></tr>
+          </table></div>
+        </div>
+      </section>
+    </article>
+    </main>
+    <footer class="foot">
+      <p>&copy; 2026 John Alfred Chen, Sydney</p>
+      <img src="../../assets/images/profile/channels4_profile.jpg" alt="Drawing of a round pink bird sheltering under a leaf" width="52" height="52" loading="lazy" />
+    </footer>
+    <script type="module" src="site.js?v=202612222359"></script>
+  </body>
 </html>

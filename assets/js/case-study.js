@@ -1,6 +1,6 @@
-import { getProjectBySlug } from "../../data/projects.js?v=202612222343";
-import { repoImages } from "../../data/repo-images.js?v=202612222343";
-import { asset, followScroll, pictureFor, siteProfile, teamLabel, tintFor } from "./site.js?v=202612222343";
+import { getProjectBySlug } from "../../data/projects.js?v=202612222359";
+import { repoImages } from "../../data/repo-images.js?v=202612222359";
+import { asset, followScroll, initFolds, pictureFor, siteProfile, teamLabel, tintFor } from "./site.js?v=202612222359";
 
 const project = getProjectBySlug(document.body.dataset.projectSlug);
 const page = document.getElementById("main-content");
@@ -143,7 +143,7 @@ function render() {
       ${sections.map((section) => `<details class="fold" id="${section.id}" open><summary><h2>${section.label}</h2></summary><div class="fold-body">${section.body}</div></details>`).join("")}
     </article>`;
   followScroll(page.querySelector(".tabs"));
-  initFolds();
+  initFolds(page);
 
   // Pictures close to the panel's shape fill it; the rest are shown whole.
   page.querySelectorAll(".zoom:not(.is-cut) img").forEach((img) => {
@@ -159,17 +159,6 @@ function render() {
     const button = event.target.closest("[data-image]");
     if (button) openImage(Number(button.dataset.image));
   });
-}
-
-function initFolds() {
-  const button = document.getElementById("fold-all");
-  const folds = [...page.querySelectorAll(".fold")];
-  const label = () => { button.textContent = folds.some((fold) => fold.open) ? "Fold all" : "Unfold all"; };
-  button.addEventListener("click", () => {
-    const open = !folds.some((fold) => fold.open);
-    folds.forEach((fold) => { fold.open = open; });
-  });
-  folds.forEach((fold) => fold.addEventListener("toggle", label));
 }
 
 function openImage(index) {

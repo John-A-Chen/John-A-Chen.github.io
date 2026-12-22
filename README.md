@@ -19,7 +19,9 @@ Short, separate pages; Work follows the opening screen on the home page.
 - `experience.html` - Experience
 - `contact.html` - Contact
 - `projects/*.html` - Project pages: one scrolling write-up with a section bar, built by `assets/js/case-study.js`
-- `projects/mecanum-geometry.html`, `projects/four-bar.html` - Calculators; shared parts in `assets/js/calc-tools.js`
+- `projects/mecanum-geometry.html`, `projects/four-bar.html` (whole finger), `projects/single-four-bar.html` - Calculators; shared parts in `assets/js/calc-tools.js`
+- `assets/js/finger-model.js` - The robot finger's geometry and forces, from the Hand 2 CAD
+- `projects/robo-arm/` - The robot hand's detailed write-ups; they use the main `site.css` plus their own `site.css`
 - `assets/css/site.css` - Site style
 - `assets/js/site.js` - Shared colours, main pictures and the section bar
 - `data/site.js`, `data/projects.js`, `data/repo-images.js` - Content

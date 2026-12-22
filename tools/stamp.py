@@ -16,7 +16,7 @@ IMPORT = re.compile(r'(from "\.[^"?]+\.js)(?:\?v=\d+)?"')
 VIDEO = re.compile(r'(src="(?!https?:)[^"?]+\.mp4)(?:\?v=\d+)?"')
 
 pages = [p for p in Path(".").rglob("*.html") if ".git" not in p.parts]
-scripts = [*Path("assets/js").glob("*.js"), *Path("data").glob("*.js")]
+scripts = [*Path("assets/js").glob("*.js"), *Path("data").glob("*.js"), *Path("projects").glob("*/*.js")]
 for path in pages + scripts:
     text = path.read_bytes().decode("utf-8")
     stamped = text
