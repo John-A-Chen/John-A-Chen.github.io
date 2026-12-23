@@ -154,7 +154,6 @@ export const siteProfile = {
     website: "https://john-a-chen.github.io",
     linkedin: "https://linkedin.com/in/John-A-Chen",
     cv: "assets/docs/John_A_Chen_CV.pdf",
-    transcript: "assets/docs/John_Chen_Academic_Transcript.pdf",
     journal: "assets/docs/41070_EDP3_Journal_Final.pdf"
   }
 };
