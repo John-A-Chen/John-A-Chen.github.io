@@ -99,10 +99,10 @@ export const allProjects = [
     links: {
       repo: "https://github.com/John-A-Chen/Warman-Attempts",
       cad: "https://github.com/John-A-Chen/Warman-Attempts/tree/main/cad",
-      drawings: "https://github.com/John-A-Chen/Warman-Attempts/tree/main/drawing",
+      drawings: "https://github.com/John-A-Chen/Warman-Attempts/tree/main/docs/drawings",
       print: null,
       docs: null,
-      media: "https://github.com/John-A-Chen/Warman-Attempts/tree/main/render"
+      media: "https://github.com/John-A-Chen/Warman-Attempts/tree/main/docs/media"
     },
     gallery: [
       {
@@ -501,7 +501,7 @@ export const allProjects = [
       repo: "https://github.com/John-A-Chen/Robo-Arm",
       cad: "https://github.com/John-A-Chen/Robo-Arm/tree/main/cad",
       drawings: null,
-      print: "https://github.com/John-A-Chen/Robo-Arm/tree/main/stl",
+      print: "https://github.com/John-A-Chen/Robo-Arm/tree/main/print/stl",
       docs: "https://github.com/John-A-Chen/Robo-Arm/tree/main/docs",
       media: null,
       tool: {
@@ -1215,7 +1215,7 @@ export const allProjects = [
       repo: "https://github.com/John-A-Chen/JohnCar",
       cad: "https://github.com/John-A-Chen/JohnCar/tree/main/cad",
       drawings: null,
-      print: "https://github.com/John-A-Chen/JohnCar/tree/main/stl",
+      print: "https://github.com/John-A-Chen/JohnCar/tree/main/print",
       docs: "https://github.com/John-A-Chen/JohnCar/tree/main/docs",
       media: null
     },
@@ -1319,10 +1319,10 @@ export const allProjects = [
     ],
     links: {
       repo: "https://github.com/John-A-Chen/CycloidialStudy",
-      cad: "https://github.com/John-A-Chen/CycloidialStudy/tree/main/CAD",
+      cad: "https://github.com/John-A-Chen/CycloidialStudy/tree/main/cad",
       drawings: null,
       print: null,
-      docs: "https://github.com/John-A-Chen/CycloidialStudy/tree/main/Docs",
+      docs: "https://github.com/John-A-Chen/CycloidialStudy/tree/main/docs",
       media: null
     },
     gallery: [],
