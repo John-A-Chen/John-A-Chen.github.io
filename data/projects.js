@@ -1929,8 +1929,8 @@ export const allProjects = [
       "Reinforcement Learning",
       "ROS 2"
     ],
-    thumbnail: "assets/images/projects/holoassist-ai/pick-three-cubes.webp",
-    heroImage: "assets/images/projects/holoassist-ai/pick-three-cubes.webp",
+    thumbnail: "assets/images/projects/holoassist-ai/pick-three-cubes-v2.webp",
+    heroImage: "assets/images/projects/holoassist-ai/pick-three-cubes-v2.webp",
     summary: "A small MuJoCo model of the UR3e with a working RG2 gripper. It can pick up a cube from above or at 45 degrees, and I measured how well each one works.",
     overview: [
       "A MuJoCo (MJCF) model of a Universal Robots UR3e with an OnRobot RG2 gripper, plus a small scene with a cube to pick up. It opens without a ROS workspace."
@@ -1957,22 +1957,22 @@ export const allProjects = [
     },
     gallery: [
       {
-        src: "assets/images/projects/holoassist-ai/pick-three-cubes.webp",
-        alt: "Three random cubes, picked both ways and put on the yellow square. Played at 2.5 times speed.",
-        caption: "Three random cubes, picked both ways and put on the yellow square. Played at 2.5 times speed."
+        src: "assets/images/projects/holoassist-ai/pick-three-cubes-v2.webp",
+        alt: "Three random cubes, picked both ways and put on the yellow square. Played at 3.5 times speed.",
+        caption: "Three random cubes, picked both ways and put on the yellow square. Played at 3.5 times speed."
       },
       {
-        src: "assets/images/projects/holoassist-ai/grasp-both-ways.webp",
+        src: "assets/images/projects/holoassist-ai/grasp-both-ways-v2.webp",
         alt: "Fingers closed on the cube, both ways.",
         caption: "Fingers closed on the cube, both ways."
       },
       {
-        src: "assets/images/projects/holoassist-ai/where-it-works.webp",
+        src: "assets/images/projects/holoassist-ai/where-it-works-v2.webp",
         alt: "Where each grasp works, out of 600 random cube positions.",
         caption: "Where each grasp works, out of 600 random cube positions."
       },
       {
-        src: "assets/images/projects/holoassist-ai/position-error.webp",
+        src: "assets/images/projects/holoassist-ai/position-error-v2.webp",
         alt: "How often it still works when the arm is told the wrong place.",
         caption: "How often it still works when the arm is told the wrong place."
       },
@@ -2093,37 +2093,38 @@ export const allProjects = [
               "It is still scripted. It is told where the cube is, and there is no camera or learning in it."
             ],
             figures: [
-              "assets/images/projects/holoassist-ai/pick-three-cubes.webp"
+              "assets/images/projects/holoassist-ai/pick-three-cubes-v2.webp"
             ]
           },
           {
             title: "Fixing the miss",
             text: [
               "The first version left the cube 14 mm from the target. Most of that was the arm sagging under its own weight, which a real UR arm corrects for and my simulation did not.",
-              "Friction is all that holds the cube, so it also crept slowly through the fingers. Gripping slightly lower and changing the contact settings stopped that. Straight down, the typical miss is now 0.8 mm."
+              "Friction is all that holds the cube, so it also crept slowly through the fingers. Gripping slightly lower and changing the contact settings stopped that.",
+              "At 45 degrees it was still 3.7 mm off. On long swings some joints were turning so fast that the cube slid in the fingers, and it moved again when it was dropped from 2 mm up. Swinging slower, setting it right down and letting go gently brought that to 0.9 mm."
             ],
             figures: [
-              "assets/images/projects/holoassist-ai/grasp-both-ways.webp"
+              "assets/images/projects/holoassist-ai/grasp-both-ways-v2.webp"
             ]
           },
           {
             title: "Which way is better",
             text: [
-              "I tried 600 random cube positions with each. Straight down is more precise, but it runs out of reach about 40 cm from the base, so it placed 430 of the 600.",
-              "At 45 degrees it placed 564, with a typical miss of 3.7 mm. It has to lean sideways, because leaning towards or away from the base did not work."
+              "I tried 600 random cube positions with each. Straight down runs out of reach about 40 cm from the base, so it placed 430 of the 600. Its typical miss is 0.7 mm.",
+              "At 45 degrees it reaches further and placed 568, with a typical miss of 0.9 mm. So leaning over costs very little. It has to lean sideways, because leaning towards or away from the base did not work."
             ],
             figures: [
-              "assets/images/projects/holoassist-ai/where-it-works.webp"
+              "assets/images/projects/holoassist-ai/where-it-works-v2.webp"
             ]
           },
           {
             title: "If the camera is wrong",
             text: [
-              "A real camera is always a bit off, so I told the arm the wrong place on purpose, 200 cubes at a time. Straight down still worked 97% of the time when it was 15 mm out. At 45 degrees it started to drop past 6 mm.",
+              "A real camera is always a bit off, so I told the arm the wrong place on purpose, 200 cubes at a time. Straight down still worked 97% of the time when it was 15 mm out. At 45 degrees it started to drop past 10 mm.",
               "All of this is simulation, with one 4 cm, 50 g cube."
             ],
             figures: [
-              "assets/images/projects/holoassist-ai/position-error.webp"
+              "assets/images/projects/holoassist-ai/position-error-v2.webp"
             ]
           }
         ]
