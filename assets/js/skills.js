@@ -1,5 +1,5 @@
-import { projects } from "../../data/projects.js?v=202612231149";
+import { projects } from "../../data/projects.js?v=202612231200";
 import "./site.js";
-import { initSkillsMap } from "./skills-map.js?v=202612231149";
+import { initSkillsMap } from "./skills-map.js?v=202612231200";
 
 initSkillsMap(projects);

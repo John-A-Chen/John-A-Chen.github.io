@@ -1929,8 +1929,8 @@ export const allProjects = [
       "Reinforcement Learning",
       "ROS 2"
     ],
-    thumbnail: "assets/images/projects/holoassist-ai/pick-two-ways.webp",
-    heroImage: "assets/images/projects/holoassist-ai/pick-two-ways.webp",
+    thumbnail: "assets/images/projects/holoassist-ai/pick-three-cubes.webp",
+    heroImage: "assets/images/projects/holoassist-ai/pick-three-cubes.webp",
     summary: "A small MuJoCo model of the UR3e with a working RG2 gripper. It can pick up a cube from above or at 45 degrees, and I measured how well each one works.",
     overview: [
       "A MuJoCo (MJCF) model of a Universal Robots UR3e with an OnRobot RG2 gripper, plus a small scene with a cube to pick up. It opens without a ROS workspace."
@@ -1957,14 +1957,14 @@ export const allProjects = [
     },
     gallery: [
       {
-        src: "assets/images/projects/holoassist-ai/pick-two-ways.webp",
-        alt: "Straight down and at 45 degrees, side by side.",
-        caption: "Straight down and at 45 degrees, side by side."
+        src: "assets/images/projects/holoassist-ai/pick-three-cubes.webp",
+        alt: "Three random cubes, picked both ways and put on the yellow square. Played at 2.5 times speed.",
+        caption: "Three random cubes, picked both ways and put on the yellow square. Played at 2.5 times speed."
       },
       {
-        src: "assets/images/projects/holoassist-ai/two-grasps.webp",
-        alt: "Closing on the cube both ways.",
-        caption: "Closing on the cube both ways."
+        src: "assets/images/projects/holoassist-ai/grasp-both-ways.webp",
+        alt: "Fingers closed on the cube, both ways.",
+        caption: "Fingers closed on the cube, both ways."
       },
       {
         src: "assets/images/projects/holoassist-ai/where-it-works.webp",
@@ -2093,7 +2093,7 @@ export const allProjects = [
               "It is still scripted. It is told where the cube is, and there is no camera or learning in it."
             ],
             figures: [
-              "assets/images/projects/holoassist-ai/pick-two-ways.webp"
+              "assets/images/projects/holoassist-ai/pick-three-cubes.webp"
             ]
           },
           {
@@ -2103,7 +2103,7 @@ export const allProjects = [
               "Friction is all that holds the cube, so it also crept slowly through the fingers. Gripping slightly lower and changing the contact settings stopped that. Straight down, the typical miss is now 0.8 mm."
             ],
             figures: [
-              "assets/images/projects/holoassist-ai/two-grasps.webp"
+              "assets/images/projects/holoassist-ai/grasp-both-ways.webp"
             ]
           },
           {
