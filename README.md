@@ -9,6 +9,16 @@ Static GitHub Pages portfolio for mechatronics, robotics, CAD, and engineering c
 - No build step
 - GitHub Pages compatible
 
+## Run It Locally
+
+There is nothing to install or build. From this folder:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. Opening `index.html` directly does not work, because browsers block the scripts from loading that way.
+
 ## Site Structure
 
 Short, separate pages; Work follows the opening screen on the home page.
