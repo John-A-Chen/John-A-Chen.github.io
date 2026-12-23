@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/site.css?v=202612231219" />
+    <link rel="stylesheet" href="assets/css/site.css?v=202612231453" />
     <link rel="icon" type="image/svg+xml" href="assets/images/profile/mark.svg" />
   </head>
   <body>
@@ -33,16 +33,19 @@
     </header>
     <main id="main-content">
       <section class="section skills">
-        <h1>Skills</h1>
+        <div class="skills-heading">
+          <h1>Skills</h1>
+          <button type="button" id="skill-view" aria-controls="skill-list map-view" hidden>Show list</button>
+        </div>
         <p class="lead">Every skill here links to a project or job where I used it.</p>
-        <div class="map-wrap">
+        <div class="map-wrap" id="map-view">
           <ul class="map-key"><li class="mechanical">Mechanical</li><li class="electronics">Electronics</li><li class="robotics">Robotics and software</li><li class="work-key">Projects and jobs</li></ul>
-          <div class="map-info" id="map-info" aria-live="polite"><p>Point at or select anything on the map to follow its links.</p></div>
+          <div class="map-info" id="map-info" aria-live="polite"><p>Hover to preview connections. Select a skill to keep its project links open.</p></div>
           <div class="map" id="map"></div>
         </div>
         <div class="skill-list" id="skill-list"></div>
       </section>
     </main>
-    <script type="module" src="assets/js/skills.js?v=202612231219"></script>
+    <script type="module" src="assets/js/skills.js?v=202612231453"></script>
   </body>
 </html>

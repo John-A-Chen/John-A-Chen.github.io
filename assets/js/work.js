@@ -1,5 +1,22 @@
-import { projects } from "../../data/projects.js?v=202612231219";
+import { projects } from "../../data/projects.js?v=202612231453";
 import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=202612231219";
+
+const hand = document.getElementById("hand");
+const motion = document.getElementById("motion");
+const updateMotion = () => {
+  motion.textContent = hand.paused ? "Play animation" : "Pause animation";
+};
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  hand.play().catch(updateMotion);
+}
+hand.addEventListener("play", updateMotion);
+hand.addEventListener("pause", updateMotion);
+motion.addEventListener("click", () => {
+  if (hand.paused) hand.play().catch(updateMotion);
+  else hand.pause();
+});
+updateMotion();
+motion.hidden = false;
 
 // Order on the page. Projects not named here follow at the end.
 const order = ["robo-arm", "john-stm", "solid-connections", "mecanum-wheel-study", "holoassist", "holoassist-ai", "self-driving-car", "test-bench-vehicle", "matlab-welding-robot", "forestguard", "helical-heat-exchanger"];
@@ -8,10 +25,10 @@ const list = [...projects].sort((a, b) => rank(a) - rank(b));
 
 // Short versions for this page. Other projects use their summary.
 const intros = {
-  "robo-arm": "Each finger curls all three joints from one linear actuator. I solved the linkage in Python and checked every link with FEA. Four fingers now close in CAD, with the palm and thumb in progress.",
-  "john-stm": "A battery-powered clock, timer and desk toy. I designed the circuit board in Altium and the enclosure in SolidWorks. The board has been ordered; bring-up is waiting on the right parts.",
+  "robo-arm": "Each finger curls all three joints from one linear actuator. I used Python to work out how the fingers move and checked the loads on the links with FEA. Four fingers now close in CAD, with the palm and thumb in progress.",
+  "john-stm": "A battery-powered clock, timer and desk toy. I designed the circuit board in Altium and the enclosure in SolidWorks. The board is made, but the wrong parts arrived so I haven’t powered it up yet.",
   "solid-connections": "A wearable that counts steps and tells walking from running, tested at under 5% step-count error on one-minute walks and runs. I led integration in a team of four and wrote the routine that classifies walking pace.",
-  "mecanum-wheel-study": "I could not afford the $90 set my class was buying, so I designed a mostly printable wheel that students can make themselves. The first print of the rebuilt version is done."
+  "mecanum-wheel-study": "I could not afford the $90 set my class was buying, so I designed a mostly printable wheel that students can make themselves. The hub plates printed well. I’m still working on the rollers."
 };
 
 const nav = document.getElementById("picker");
@@ -34,9 +51,49 @@ initTabs(nav, [...stage.children], (id) => {
   nav.scrollLeft = link.offsetLeft - nav.offsetLeft - 18;
 }, { keepScroll: true });
 
+// Swipe the project itself. The picker keeps its native sideways scrolling.
+const mobile = matchMedia("(max-width: 820px)");
+let swipeStart = null;
+stage.addEventListener("touchstart", (event) => {
+  swipeStart = mobile.matches && event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+// Claim horizontal movement before the browser starts a scroll gesture.
+stage.addEventListener("touchmove", (event) => {
+  if (!swipeStart || !event.cancelable) return;
+  const { clientX, clientY } = event.touches[0];
+  const dx = Math.abs(clientX - swipeStart.clientX);
+  const dy = Math.abs(clientY - swipeStart.clientY);
+  if (dx > 8 && dx > 1.5 * dy) event.preventDefault();
+  else if (dy > 8) swipeStart = null;
+}, { passive: false });
+stage.addEventListener("touchcancel", () => {
+  swipeStart = null;
+});
+stage.addEventListener("touchend", (event) => {
+  const start = swipeStart;
+  swipeStart = null;
+  if (!start || event.touches.length || !mobile.matches) return;
+
+  const end = event.changedTouches[0];
+  const dx = end.clientX - start.clientX;
+  const dy = end.clientY - start.clientY;
+  if (Math.abs(dx) < 48 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+
+  // A swipe starting on the artwork should never open the project link.
+  if (event.cancelable) event.preventDefault();
+  const current = nav.querySelector("a[aria-current]").parentElement;
+  const next = dx < 0 ? current.nextElementSibling : current.previousElementSibling;
+  next?.querySelector("a").click();
+}, { passive: false });
+
 // Work follows the opening screen, so a link to a project scrolls down to it.
 const work = document.getElementById("work");
-if (window.location.hash.length > 1) {
+nav.addEventListener("click", (event) => {
+  if (event.target.closest("a") && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    work.scrollIntoView({ block: "start" });
+  }
+});
+if (window.location.hash === "#work" || list.some(({ slug }) => window.location.hash === "#" + slug)) {
   const land = () => work.scrollIntoView({ behavior: "instant" });
   land();
   const landed = window.scrollY;

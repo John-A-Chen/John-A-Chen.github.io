@@ -36,14 +36,14 @@ export const disciplines = [
     label: "Robotics and software",
     skills: [
       { name: "Python", proof: ["robo-arm", "forestguard", "holoassist-ai"] },
-      { name: "ROS 2", proof: ["holoassist", "holoassist-ai", "forestguard"] },
-      { name: "Robot simulation", proof: ["holoassist-ai", "forestguard", "matlab-welding-robot"] },
+      { name: "ROS 2", proof: ["holoassist", "holoassist-ai", "forestguard", "self-driving-car"] },
+      { name: "Robot simulation", proof: ["holoassist-ai", "forestguard", "matlab-welding-robot", "self-driving-car"] },
       { name: "Robot kinematics", proof: ["robo-arm", "matlab-welding-robot"] },
       { name: "Computer vision", proof: ["holoassist", "forestguard"] },
       { name: "Copilot Studio", proof: ["@toshiba"] },
       { name: "Workflow automation", proof: ["@toshiba", "@opentech"] },
       { name: "MATLAB", proof: ["matlab-welding-robot"] },
-      { name: "Reinforcement learning", proof: ["holoassist-ai"] },
+      { name: "Reinforcement learning", proof: ["holoassist-ai", "self-driving-car"] },
       { name: "Blender", proof: ["robo-arm", "forestguard"] }
     ]
   }

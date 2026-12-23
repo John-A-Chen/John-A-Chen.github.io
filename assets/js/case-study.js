@@ -1,4 +1,4 @@
-import { getProjectBySlug } from "../../data/projects.js?v=202612231219";
+import { getProjectBySlug } from "../../data/projects.js?v=202612231453";
 import { repoImages } from "../../data/repo-images.js?v=202612231219";
 import { asset, followScroll, initFolds, pictureFor, siteProfile, teamLabel, tintFor } from "./site.js?v=202612231219";
 

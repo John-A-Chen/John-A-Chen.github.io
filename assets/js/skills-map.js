@@ -1,4 +1,4 @@
-import { disciplines, jobs } from "../../data/skills.js?v=202612231219";
+import { disciplines, jobs } from "../../data/skills.js?v=202612231453";
 
 const W = 1280;
 const H = 560;
@@ -122,7 +122,13 @@ export async function initSkillsMap(projects) {
   const graph = buildGraph(projects);
   const byName = new Map(graph.nodes.map((node) => [node.id, node]));
 
-  // Phones get the same information as a list, which is readable at that size.
+  const toggle = document.getElementById("skill-view");
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    const showingList = list.closest(".skills").classList.toggle("show-list");
+    toggle.textContent = showingList ? "Show map" : "Show list";
+  });
+
   list.innerHTML = disciplines
     .map((group) => `<section class="${group.id}"><h3>${group.label}</h3>${group.skills
       .map((skill) => `<details><summary>${skill.name}</summary><ul>${byName.get(skill.name).near

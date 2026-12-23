@@ -250,8 +250,8 @@ export const allProjects = [
       "One wheel is two hub plates and eight rollers. All ten parts fit on a single print plate."
     ],
     problem: [
-      "Mecanum wheels let a robot drive sideways, which makes them a great thing to learn with, but the price keeps students out.",
-      "I wanted a wheel that prints on a normal student printer and goes together with ordinary tools."
+      "As the wheel turns, one roller has to take over from the next without the hub moving up and down. I wanted to keep the outside profile circular and still leave enough room for each roller to turn.",
+      "I also wanted someone with access to a standard 3D printer and a few hand tools to be able to put a set together."
     ],
     role: [
       "Designed the wheel, hub and rollers in SolidWorks",
@@ -282,7 +282,7 @@ export const allProjects = [
       },
       {
         title: "First print",
-        body: "The first plate finished on 20 November 2026. Both hub plates came out well. The rollers failed: they were printed standing on end and came out stringy with uneven ends, so I need a different print setup before I can assemble the wheel.",
+        body: "I printed the first plate on 20 November 2026. Both hub plates came out well, including the bosses and the square drive holes. I’d stood the rollers on end and they came out stringy and uneven. I need to reprint them before I can assemble the wheel.",
         figure: "assets/images/projects/mecanum-wheel-study/print/first-print-hub-plates-and-rollers.webp"
       }
     ],
@@ -294,7 +294,7 @@ export const allProjects = [
       },
       {
         title: "Grip",
-        body: "Hard printed rollers slip on smooth floors. The plan is to cover them in heat-shrink tubing, or print a texture into the surface instead.",
+        body: "I’m considering heat-shrink tubing to give the rollers some grip on smooth floors. I’ll have to allow for the thickness of the sleeve when I check the clearance. Another option is to print a texture into the roller.",
         figure: "assets/images/projects/mecanum-wheel-study/cad/wheel-part-iso.png"
       }
     ],
@@ -305,12 +305,12 @@ export const allProjects = [
       "GitHub"
     ],
     links: {
-      repo: "https://github.com/John-A-Chen/MechanumWheelStudy",
-      cad: "https://github.com/John-A-Chen/MechanumWheelStudy/tree/main/cad",
+      repo: "https://github.com/John-A-Chen/MecanumWheelStudy",
+      cad: "https://github.com/John-A-Chen/MecanumWheelStudy/tree/main/cad",
       drawings: null,
-      print: "https://github.com/John-A-Chen/MechanumWheelStudy/tree/main/print",
-      docs: "https://github.com/John-A-Chen/MechanumWheelStudy#readme",
-      media: "https://github.com/John-A-Chen/MechanumWheelStudy/tree/main/images",
+      print: "https://github.com/John-A-Chen/MecanumWheelStudy/tree/main/print",
+      docs: "https://github.com/John-A-Chen/MecanumWheelStudy#readme",
+      media: "https://github.com/John-A-Chen/MecanumWheelStudy/tree/main/images",
       tool: {
         href: "mecanum-geometry.html",
         label: "Open Geometry Calculator"
@@ -398,7 +398,7 @@ export const allProjects = [
     lessonsLearned: [
       "Fewer CAD operations made a cleaner part that is easier to change.",
       "The hardest parts were roller clearance and finding fasteners long enough for the assembly.",
-      "Printing a roller on its end does not work, at least not with my setup."
+      "I managed to fit all ten parts on one plate. In hindsight I’d print one roller first, as I ended up with eight of the same problem."
     ],
     futureWork: [
       "Reprint the rollers with a brim or lying down.",
@@ -416,7 +416,7 @@ export const allProjects = [
     slug: "robo-arm",
     featured: true,
     title: "Four-Bar Robot Hand",
-    subtitle: "A human-size robot hand with linkage-driven fingers and visible linear actuators, developed over six CAD iterations from a published prosthetic hand design.",
+    subtitle: "I wanted to curl all three joints of a finger with one linear actuator. Six CAD iterations later, I have four fingers closing together and I’m working out how to fit the thumb into the palm.",
     year: "2024-2026",
     status: "Four fingers closing in CAD, palm and thumb in progress",
     projectType: "Solo",
@@ -454,12 +454,12 @@ export const allProjects = [
     process: [
       {
         title: "Iteration 1: one finger",
-        body: "A single finger, to understand how the published linkage moves.",
+        body: "I started with a single finger. The paper gave the bone lengths and joint angles, so I had to work backwards to find a set of link lengths that would give me the same movement.",
         figure: "assets/images/projects/robo-arm/cad/iteration-1-finger-iso.png"
       },
       {
         title: "Iterations 2 and 3: a hand",
-        body: "The finger gained a servo mount, then became a full hand layout.",
+        body: "Once I had the finger moving, I added a servo mount and laid out the fingers together to see how much room I had in the hand.",
         figure: "assets/images/projects/robo-arm/cad/iteration-3-hand-iso.png"
       },
       {
@@ -480,7 +480,7 @@ export const allProjects = [
         figure: "assets/images/projects/robo-arm/analysis/finger-section-loop.webp"
       },
       {
-        title: "The pins break first",
+        title: "What limits the fingertip load",
         body: "The links should hold more than the load that broke the paper's finger, but my wire pins would bend at about 4 N. <a href=\"robo-arm/design.html#strength\">See the strength check</a>.",
         figure: "assets/images/projects/robo-arm/analysis/fea-in-place.jpg"
       },
@@ -672,8 +672,8 @@ export const allProjects = [
     ],
     lessonsLearned: [
       "Each generation works from a published design, improving the clearance and range of motion of its linkage: Abdul Wahit et al., <a class=\"text-link\" href=\"https://www.mdpi.com/1424-8220/20/15/4174\" target=\"_blank\" rel=\"noreferrer\">3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application</a>, Sensors, 2020.",
-      "A linkage multiplies the fingertip load about 15 times in its first link, so the small parts near the pins decide how strong the finger is, not the bones.",
-      "Checking the kinematics of the whole assembly, not one finger, caught a mounting error that would only have shown up after printing."
+      "I was initially concerned about how much load the printed links could take. The force in the first link is about 15 times the fingertip load, and my calculations suggest the wire pins would bend first.",
+      "I picked up a mounting error when I ran the kinematics for the whole assembly. I’d missed it while I was checking each finger on its own."
     ],
     futureWork: [
       "Finish the palm and the thumb, starting with the curl actuator and a locked swing.",
@@ -717,8 +717,8 @@ export const allProjects = [
       "It was finished before the team had software to run on it, so its first job was the Tech Fest stand."
     ],
     problem: [
-      "The team needed something small to try sensors and electronics on before risking a full-size car.",
-      "Tech Fest was about a week away, so it had to be quick to build and easy to change."
+      "We wanted somewhere to try the sensors before fitting them to the full-size car. I had about a week before Tech Fest to design something we could put together in the workshop.",
+      "The part I found hardest was the assembly order. It’s easy to get everything to fit in SolidWorks and then realise you still need room to get to the bolts."
     ],
     role: [
       "Designed the vehicle in SolidWorks",
@@ -729,7 +729,7 @@ export const allProjects = [
     process: [
       {
         title: "Four days of CAD",
-        body: "I kept it to what had to work on the day: a frame that goes together fast, steering, and somewhere to put the sensors.",
+        body: "I started with the plywood base and worked out how to mount the frame, steering and sensors. Most of my decisions came down to how quickly we could make a part and whether we could get to it once the next one went on.",
         figure: "assets/images/projects/test-bench-vehicle/cad/chassis-7-front.png"
       },
       {
@@ -739,7 +739,7 @@ export const allProjects = [
       },
       {
         title: "Two and a half days of building",
-        body: "We built it as a team on the workshop floor. The order things went together was the hardest part to get right.",
+        body: "Once I’d finished the CAD we had two and a half days left. We put the car together on the workshop floor and had the sensors mounted in time for Tech Fest.",
         figure: "assets/images/projects/test-bench-vehicle/repo/1719583870771.jpg"
       }
     ],
@@ -860,7 +860,7 @@ export const allProjects = [
       }
     ],
     lessonsLearned: [
-      "With under a week from start to finish, assembly order matters more than any single part.",
+      "I’d go through the assembly one fastener at a time in CAD before making the parts. Moving a hole at that point is fairly straightforward.",
       "Everything was mounted, but the car was ready before the team had software for it."
     ],
     futureWork: [
@@ -895,12 +895,12 @@ export const allProjects = [
     ],
     summary: "A tube bundle inside a flanged shell, with one continuous helical baffle guiding the shell-side flow. I modelled everything except the baffle, and we printed the final design.",
     overview: [
-      "The brief was to design a heat exchanger that takes hot wastewater from an industrial process and cools it against a cold-water stream, improving on the concentric-tube unit tested in the lab. Each team had to build an analytical model, model the design in SolidWorks, simulate the heat transfer, and 3D print the final design.",
-      "I did this with one teammate. Our design is a shell-and-tube exchanger: a bundle of 19 tubes inside a cylindrical shell, with a single helical baffle winding around the tubes so the shell-side water follows a spiral path across them instead of flowing straight through. My teammate modelled the helical baffle and I did the rest."
+      "In Thermofluids A we tested a concentric-tube heat exchanger in the lab. Our brief was to improve on it for an industrial process where we could use the heat from wastewater to preheat the incoming water.",
+      "My teammate and I designed a shell-and-tube exchanger in SolidWorks. I modelled the shell, the 19 tubes and the end caps. My teammate modelled the helical baffle that fits around the tubes."
     ],
     problem: [
-      "A plain concentric-tube exchanger has limited surface area and a short contact path between the two streams. The task was to propose a design with better thermal performance for the same duty: cooling hot wastewater before discharge while pre-heating water for the next process stage.",
-      "Our approach was to maximise heat-transfer surface area without resorting to a gyroid structure."
+      "I wanted to get more surface area in contact with the water. My first attempt was a stack of plates clamped together at either end. Getting that design to run in the simulation was the hardest part of the project.",
+      "We ended up using a bundle of smaller tubes. The helix guides the water around the outside of the tubes as it travels along the shell."
     ],
     role: [
       "Modelled the shell, tube bundle, end caps and final assembly in SolidWorks",
@@ -1026,10 +1026,9 @@ export const allProjects = [
       }
     ],
     lessonsLearned: [
-      "Only the helical design was built. The plate exchanger stayed a CAD concept.",
-      "The printed helical exchanger got us good marks for the project.",
-      "The exchanger was built but never tested. Its performance was assessed through simulation only.",
-      "Getting the simulation of my plate design to run was the hardest part."
+      "We printed the shell-and-tube design. My plate design stayed in CAD.",
+      "We assessed the thermal performance in simulation. We never ran water through the printed assembly.",
+      "To compare the two designs experimentally, I’d need to test the helical exchanger at the same flow rates and inlet temperatures we used on the concentric-tube rig."
     ],
     futureWork: [],
     relatedProjects: ["mecanum-wheel-study", "robo-arm"]
@@ -1345,7 +1344,7 @@ export const allProjects = [
     course: "41013 Industrial Robotics",
     featured: true,
     title: "MATLAB Welding Robot",
-    subtitle: "Two simulated robot arms welding together: one holds the heavy part, the other welds it.",
+    subtitle: "I modelled a welding cell in MATLAB and wrote much of the trajectory code. The KUKA positions the workpiece while a UR3e follows the weld.",
     year: "2024",
     status: "Finished, simulation only",
     projectType: "Project",
@@ -1365,7 +1364,7 @@ export const allProjects = [
     ],
     problem: [
       "Welding large parts by hand is hot, heavy and dangerous. We wanted to see how two robots could share the job and keep people away from it.",
-      "The hard part was moving both arms smoothly in the same space without hitting anything."
+      "If the KUKA turns the part, the weld line moves with it. I had to think about where the tool was relative to the part as well as where each arm was relative to its base."
     ],
     role: [
       "Built the simulation environment and the mesh models",
@@ -1381,7 +1380,7 @@ export const allProjects = [
       },
       {
         title: "Moving the arms",
-        body: "Both arms follow planned paths using resolved motion rate control: work out how fast the tool should move, then how fast each joint has to turn to do it.",
+        body: "We used resolved motion rate control for both arms. At each step we worked out the velocity we wanted at the tool, then used the Jacobian to calculate how fast each joint needed to turn.",
         figure: null
       },
       {
@@ -1397,13 +1396,13 @@ export const allProjects = [
     ],
     technicalHighlights: [
       {
-        title: "Staying out of trouble",
-        body: "Near some poses, a small tool movement needs a huge joint speed. The code watches for these and damps the motion (damped least squares) so the arm slows down instead of jumping.",
+        title: "Joint speeds near a singularity",
+        body: "Near a singularity, a small movement at the tool can require very high joint speeds. We monitored manipulability and used damped least squares to limit those speeds. The trade-off is that the tool can fall behind the requested path.",
         figure: null
       },
       {
         title: "Collision checks",
-        body: "Each link is turned into a cloud of points and checked against ellipsoids around the obstacles. Any point inside one counts as a hit.",
+        body: "We sampled points on each link and updated their positions as the joints moved. If a point fell inside an ellipsoid around an obstacle, we flagged a collision. How much detail that check picks up depends on where the sample points are.",
         figure: null
       },
       {
@@ -1445,8 +1444,8 @@ export const allProjects = [
     ],
     lessonsLearned: [
       "Pulling the scripts into classes made everything easier to run and change.",
-      "Damping near awkward poses is not optional once two different arms share a cell.",
-      "A clear set of buttons made the demo much more reliable under time pressure.",
+      "I’d plot the tool error through the awkward parts of the path. Watching the animation alone makes it hard to tell how much the damping changes the weld line.",
+      "Being able to move one joint at a time made it easier to check the model before running the whole sequence.",
       "Hand-eye calibration was the hardest part to get working."
     ],
     futureWork: [
@@ -1464,7 +1463,7 @@ export const allProjects = [
     course: "41069 Robotics Studio 2",
     featured: true,
     title: "HoloAssist",
-    subtitle: "Control a real robot arm from a Quest headset, while a camera tracks the cubes it picks up.",
+    subtitle: "Our team used a Quest headset to control a UR3e arm. My job was to work out where each cube was relative to the robot, even when the camera could only see one face.",
     year: "2025-2026",
     status: "Demoed at UTS Tech Fest",
     projectType: "Project",
@@ -1477,14 +1476,14 @@ export const allProjects = [
     ],
     thumbnail: "assets/images/projects/holoassist/rviz_cubes.webp",
     heroImage: "assets/images/projects/holoassist/quest_ar_overlay.webp",
-    summary: "A team project that links a Quest headset to a real UR3e arm. My part was the camera side: finding each cube accurately enough for the robot to pick it up.",
+    summary: "I built the cube tracking for our team’s UR3e robot. I used the tags on each visible face to calculate the centre of the cube and pass its position to the headset and arm.",
     overview: [
       "HoloAssist lets you see and control a UR3e robot arm through a Meta Quest headset. You can drive it yourself, or let it pick up cubes that a camera has found.",
       "It was a Robotics Studio 2 team project. Unity runs the headset, ROS 2 runs the robot, and a dashboard shows what is going on for everyone without a headset."
     ],
     problem: [
-      "To work next to a robot you need to know where it is, where the objects are and what it is about to do. That information is usually spread across several screens.",
-      "The hard part was making it all agree. A cube can look right on the camera and still be in the wrong place for the robot."
+      "Say I can see the top and two sides of a cube. I now have three tag positions, all different, and none of them are where I want the gripper to close.",
+      "I needed to get the same centre from each face and then make sure that a cube in Unity lined up with the position ROS 2 was reporting."
     ],
     role: [
       "Designed and built the camera tracking for the cubes",
@@ -1495,17 +1494,17 @@ export const allProjects = [
     process: [
       {
         title: "Starting too big",
-        body: "The first idea was to understand the whole workspace from a depth camera: every object, moving obstacles and no-go zones. It was too noisy to rely on for a demo.",
+        body: "I initially tried to model the whole workspace with a depth camera, including moving obstacles and areas the arm had to avoid. The point cloud was noisy and the rest of the team still needed a reliable way to locate the cubes.",
         figure: "assets/images/projects/holoassist/camera_setup.webp"
       },
       {
         title: "Tags on cubes",
-        body: "So I narrowed it down. Every cube gets AprilTags on its faces, which a camera can read very reliably, and each cube reports one clear position.",
+        body: "I gave each face its own AprilTag and grouped the six IDs belonging to each cube. That way I could tell which cube I was looking at even if I only saw one tag.",
         figure: "assets/images/projects/holoassist/printingaprilcubes.webp"
       },
       {
         title: "Several cubes at once",
-        body: "Each cube has six tags, one per face. Whichever faces are visible vote on where the centre is, and old sightings are dropped.",
+        body: "I calculated the centre from each visible face and checked how closely the estimates agreed before combining them. I dropped detections after half a second so the robot wouldn’t keep using an old position indefinitely.",
         figure: "assets/images/projects/holoassist/multicubetracking.webp"
       },
       {
@@ -1517,12 +1516,12 @@ export const allProjects = [
     technicalHighlights: [
       {
         title: "From camera to robot",
-        body: "The camera sees tags, the tags become a cube position, and that position goes to RViz, Unity and the robot's motion planner.",
+        body: "The printed tag was 32 mm wide and the cube was 40 mm across. I used the tag width to scale the camera measurement, then moved 20 mm inwards along the normal to the face to find the centre.",
         figure: "assets/images/projects/holoassist/rviz_cubes.webp"
       },
       {
         title: "Calibration",
-        body: "The camera has to know exactly where it is relative to the robot's base. Without that, a cube that looks right on screen is no use to the arm.",
+        body: "We fixed the camera in place and attached a calibration tag to the gripper. Moving the arm through a range of poses let us work out where the camera was relative to the robot base. Moving either the base or the camera meant doing this again.",
         figure: "assets/images/projects/holoassist/calibration.webp"
       },
       {
@@ -1681,14 +1680,14 @@ export const allProjects = [
       }
     ],
     lessonsLearned: [
-      "Doing less, reliably, beat doing everything badly. Tags on cubes worked; understanding the whole room did not.",
-      "Calibration is not a side task. It decides whether anything the camera sees is useful.",
-      "The hardest problem was getting Unity to match what ROS 2 reported.",
-      "Setup instructions are part of the project. If nobody else can start it, it is not finished.",
+      "I think I tried to do too much with the depth camera initially. Once I narrowed the problem down to the cubes, the rest of the team could start testing with the positions I was publishing.",
+      "I could draw an outline in exactly the right place on the camera image and still give the arm the wrong coordinates.",
+      "The hardest part was getting Unity to agree with ROS 2. I’d check one cube in each coordinate frame before trying to track several at once.",
+      "A clean copy of the project exposed missing paths that were already set up on our machines.",
       "I spoke with a lot of industry guests at Tech Fest and the response was good, though it did not win an award."
     ],
     futureWork: [
-      "Measure how accurate the cube positions are against known points.",
+      "Put a cube at measured points on the bench and compare the reported positions with one, two and three faces visible.",
       "Try finding objects without tags.",
       "Show on the dashboard whether the camera is calibrated.",
       "Add a setup script and a quick automatic check that everything starts."
@@ -1704,9 +1703,9 @@ export const allProjects = [
     "course": "Programming for Mechatronic Systems",
     "featured": true,
     "title": "Self-Driving Car",
-    "subtitle": "A simulated car that drives a track from its lidar: first with my own code, then with an AI policy.",
+    "subtitle": "My car kept hitting the wall about 190 m into a lap. It took me a while to realise I’d trained it to make decisions more than three times as often as the LiDAR updated.",
     "year": "2025-2026",
-    "status": "Laps the track; drifting not working yet",
+    "status": "Completed laps in Gazebo. Still working on the drift.",
     "projectType": "Solo",
     "tags": [
       "Robotics",
@@ -1717,18 +1716,18 @@ export const allProjects = [
     ],
     "thumbnail": "assets/images/projects/self-driving-car/policy-lap-loop.webp",
     "heroImage": "assets/images/projects/self-driving-car/policy-lap-loop.webp",
-    "summary": "My lidar-driven car from a university subject, taken further for fun with a learned racing line and an AI policy.",
+    "summary": "I tried three ways of driving the same simulated car around a track. My original controller took 182.8 s, following a racing line took 75.2 s and the trained policy managed 62.9 s.",
     "overview": [
-      "A car in the Gazebo simulator that drives a walled track using a lidar. It started as my project for a programming subject.",
-      "I came back to it to make it faster and to see how an AI compares with the code I wrote."
+      "For Programming for Mechatronic Systems I had to get a car around a walled track in Gazebo. I wrote the ROS 2 nodes that used the LiDAR scan to choose a point ahead of the car and steer towards it.",
+      "I came back to the same car in December 2026 to see how much faster I could get it to go."
     ],
     "problem": [
-      "Mostly for fun. My final project idea was to make it drift, and I wanted to know whether a trained policy could drive the car, which was hard to drive by hand."
+      "I found the car fairly difficult to drive by hand, which made me curious about how a trained controller would go with just the LiDAR and the car’s speed. I also still wanted to try my original idea for the final assignment, which was to make it drift."
     ],
     "role": [
-      "Wrote the original goal-following, lidar and mission code",
-      "December 2026: speed control, racing line, AI policy, click to drive and the drift attempt, with an AI coding assistant",
-      "The simulator, car model and vehicle interface came from the course"
+      "Wrote the original C++ controllers, LiDAR processing and mission code.",
+      "In December 2026 I added speed control, a racing line, a trained policy and a way to click out a route. I used an AI coding assistant for this work and the drift experiments.",
+      "The course supplied the simulator, car model and vehicle interface."
     ],
     "tools": [
       "ROS 2 Humble",
@@ -1800,9 +1799,9 @@ export const allProjects = [
       }
     ],
     "lessonsLearned": [
-      "Check the plumbing before blaming the model: decision rate and command timing mattered more than physics.",
-      "A policy is only as good as the world it practised in.",
-      "If stopping costs less than crashing, the car learns to park."
+      "I spent quite a while matching the braking and steering. I’d check how often the car receives a command much earlier next time.",
+      "I’d also record the sensor update times alongside the lap. Two runs can use the same controller and give very different results if one gets a fresh scan more often.",
+      "If I penalise a crash heavily enough and give the car very little reason to keep moving, it learns to park."
     ],
     "futureWork": [
       "Tune the racing-line follower as hard as the AI, for a fair comparison.",
@@ -1821,10 +1820,10 @@ export const allProjects = [
             "figures": []
           },
           {
-            "title": "The lidar car",
+            "title": "My first timed lap",
             "text": [
-              "For the last one the car had to get round a walled track. My nodes look at the lidar, find the next goal in the corridor and steer to it. My final project idea was to make it drift.",
-              "Coming back to it, it needed a few fixes to run at all, then speed control so it slowed for corners. That got a lap in 182.8 s."
+              "In the last assignment I used the walls on either side of the car to work out where to aim next. The goal kept moving as the car went around the track.",
+              "When I came back to the project I had to get it running again. I then added speed control so it would slow down for corners. With that change I timed a lap at 182.8 s."
             ],
             "figures": [
               "assets/images/projects/self-driving-car/driving-nodes.svg",
@@ -1838,9 +1837,9 @@ export const allProjects = [
         "label": "The racing line",
         "parts": [
           {
-            "title": "Learn the track, then drive it properly",
+            "title": "Using the previous lap",
             "text": [
-              "Added in December 2026, with an AI coding assistant. Record one lap, smooth a line through it inside the walls, plan a speed for every point from how tight the corner is, and follow it with a small C++ node. 75.2 s."
+              "Once I could get around the track I had a recording of the whole lap. I smoothed a line through it, kept it inside the walls and used the curvature to work out how fast to take each corner. Following that line with a small C++ node brought the lap down to 75.2 s."
             ],
             "figures": [
               "assets/images/projects/self-driving-car/racing-line-map.png",
@@ -1858,7 +1857,7 @@ export const allProjects = [
           {
             "title": "What it gets to see",
             "text": [
-              "Only 19 lidar distances and its speed. No map and no position. It outputs steering and pedals. It is trained with PPO in a fast copy of the track, because training inside the simulator would take far too long."
+              "I gave the policy 19 LiDAR distances and the speed of the car. From those 20 values it had to decide how far to steer and how much throttle or brake to apply. I trained it using Proximal Policy Optimisation (PPO) in a faster copy of the track so I could run more laps."
             ],
             "figures": [
               "assets/images/projects/self-driving-car/what-the-ai-sees.png"
@@ -1867,19 +1866,19 @@ export const allProjects = [
           {
             "title": "Into the wall",
             "text": [
-              "It lapped the copy and then hit the wall about 190 m into the real simulator, again and again.",
-              "I measured the car: full brakes give about 5.5 m/s², grip is about 9 m/s² sideways, and the wheel takes about a second to get to full lock. My copy braked far too hard and steered too fast. Fixing that did not fix the crash."
+              "It could get around the training track. In Gazebo it kept hitting the wall in almost exactly the same spot, about 190 m into the lap.",
+              "I thought I’d got the physics wrong, and to an extent I had. I measured about 5.5 m/s² under full braking, about 9 m/s² of lateral acceleration and roughly a second to reach full steering lock in Gazebo. My training model braked harder and steered faster. I corrected both and it still hit the wall."
             ],
             "figures": [
               "assets/images/projects/self-driving-car/policy-first-try-loop.webp"
             ]
           },
           {
-            "title": "Two mistakes in the plumbing",
+            "title": "What finally got it around the corner",
             "text": [
-              "The lidar updates 3 times a second, but I had trained it deciding 10 times a second. And the car lets go of the pedals if commands stop arriving, so they have to be repeated.",
-              "With both fixed it lapped in 62.9 s and kept going for more than four laps without touching a wall.",
-              "That is not a perfectly fair win over 75.2 s: the racing-line code plans its speeds cautiously and could probably be tuned faster."
+              "I’d trained the policy to make a decision 10 times a second. The LiDAR in Gazebo only updated three times a second. On top of that, the car released the pedals if it stopped receiving commands. I needed to match the decision rate to the scans and keep sending the last pedal command in between.",
+              "After those changes I got a 62.9 s lap. It kept going for more than four laps without touching a wall.",
+              "I don’t think the 12.3 s difference is a particularly fair comparison yet. I was fairly conservative when I set the corner speeds for the racing line, and I’d like to see how much time I can take out of that lap."
             ],
             "figures": [
               "assets/images/projects/self-driving-car/policy-lap-loop.webp",
@@ -1895,16 +1894,16 @@ export const allProjects = [
           {
             "title": "Click to drive",
             "text": [
-              "A small window: click some points and the car drives a smooth loop through them. In a test with five points it stayed 0.4 m off on average. It drives with grip."
+              "I added a window where I could click a few points and have the car follow a smooth loop through them. With five points the car was 0.4 m off the path on average. It still had grip through the corners."
             ],
             "figures": [
               "assets/images/projects/self-driving-car/click-drive.png"
             ]
           },
           {
-            "title": "Drifting, not there yet",
+            "title": "Can I get it to hold a drift?",
             "text": [
-              "I gave the car less rear grip and a second motion sensor on the front axle, then tried 120 sets of controller settings. The best one slides about 37% of the time and grips again in between, so it is loops and wiggles rather than a held drift."
+              "I reduced the rear grip, added a second motion sensor at the front axle and tried 120 combinations of controller settings. The best one slid for about 37% of the run. It kept regaining grip partway through, so I ended up with a series of loops and wiggles."
             ],
             "figures": [
               "assets/images/projects/self-driving-car/drift-attempt.gif"
@@ -1918,9 +1917,9 @@ export const allProjects = [
     slug: "holoassist-ai",
     featured: true,
     title: "UR3e + RG2 in MuJoCo",
-    subtitle: "My MuJoCo package for the UR3e arm and OnRobot RG2 gripper, and the grasping project around it.",
+    subtitle: "I wanted to try the UR3e and RG2 gripper without having to start our whole ROS 2 setup. I ended up spending a fair bit of time working out why the cube moved after I let go.",
     year: "2026",
-    status: "Package and picking work; learned grasping parked",
+    status: "Scripted pick and place in simulation",
     projectType: "Solo",
     tags: [
       "AI Robotics",
@@ -1931,16 +1930,16 @@ export const allProjects = [
     ],
     thumbnail: "assets/images/projects/holoassist-ai/pick-three-cubes-v2.webp",
     heroImage: "assets/images/projects/holoassist-ai/pick-three-cubes-v2.webp",
-    summary: "A small MuJoCo model of the UR3e with a working RG2 gripper. It can pick up a cube from above or at 45 degrees, and I measured how well each one works.",
+    summary: "I tested my MuJoCo model of the UR3e and RG2 at 600 cube positions per approach. Tilting the gripper sideways by 45° let it place the cube 568 times, up from 430 with a vertical approach.",
     overview: [
-      "A MuJoCo (MJCF) model of a Universal Robots UR3e with an OnRobot RG2 gripper, plus a small scene with a cube to pick up. It opens without a ROS workspace."
+      "I put the Universal Robots UR3e and OnRobot RG2 into a single MuJoCo model. You can open the scene directly in MuJoCo, move the joints and try picking up a 40 mm cube."
     ],
     problem: [
-      "I wanted the arm and gripper from our ROS 2 work as one small model I could open straight in MuJoCo and try things with. Mostly for fun."
+      "In my first training scene, the gripper was effectively a variable that said open or closed. I wanted to see what the fingers actually did when they came into contact with the cube, particularly if I came in at an angle."
     ],
     role: [
-      "Ported Tony Le's RG2 and Universal Robots' UR3e ROS 2 descriptions into one MuJoCo model, matched the frames and added the demo",
-      "In the team project: the MuJoCo simulation and staged policies, the move to Ignition Gazebo, and the project website"
+      "Converted Tony Le’s RG2 description and Universal Robots’ UR3e description to MJCF, aligned the tool frames and put together the picking demo.",
+      "For the earlier HoloAssist AI team project, I built the MuJoCo simulation, trained the individual stages, worked on the move to Ignition Gazebo and put together the website."
     ],
     tools: [
       "MuJoCo",
@@ -1950,6 +1949,7 @@ export const allProjects = [
     ],
     links: {
       repo: "https://github.com/John-A-Chen/onrobot-rg2-mujoco",
+      tool: { href: "#demo", label: "See the picking tests" },
       calculator: {
         href: "https://sebastian-baudille.github.io/HoloAssist-AI/",
         label: "HoloAssist AI team site"
@@ -2018,9 +2018,9 @@ export const allProjects = [
       }
     ],
     lessonsLearned: [
-      "RL progress depends heavily on observation design, action scale, and environment fidelity; training plots need interpretation, not just display.",
-      "The policies were never run on the real arm, because we were not allowed to.",
-      "Gazebo cannot run environments in parallel unless it is headless, and a headless run cannot be checked by eye, so we used other methods for training."
+      "For the original grasp stage, I used a distance of 2 cm from the cube as the stopping condition. In hindsight, that told me how close I’d got. I still had to check whether the cube came up with the gripper.",
+      "I’d use the vertical pick where I have the reach. It was more forgiving when I gave it the wrong cube position.",
+      "For the angled pick I had to watch the whole move. I could line the fingers up properly, pick the cube up and still lose accuracy on the way across the table."
     ],
     relatedProjects: [
       "holoassist",
@@ -2033,10 +2033,10 @@ export const allProjects = [
         label: "The package",
         parts: [
           {
-            title: "Why a separate model",
+            title: "Opening the model",
             text: [
-              "Our ROS 2 setup needs a workspace, a driver and a launch file before you can see anything. I wanted one folder I could open straight in MuJoCo and poke at.",
-              "The gripper is not my design. It is OnRobot's RG2, and the ROS 2 description of it, the one our arm setup used, is Tony Le's. The arm is from Universal Robots' description. Both are linked as git submodules. What I made is the MuJoCo version that puts them together."
+              "With our original setup I had to build a ROS 2 workspace, start the driver and run a launch file just to have a look at the arm. For this version, I wanted to be able to open one scene file and get straight to the part I was changing.",
+              "I used the same robot descriptions we used on HoloAssist. Tony Le modelled the OnRobot gripper for ROS 2 and Universal Robots supplied the arm description. I’ve linked both as Git submodules so you can see what I started with."
             ],
             figures: [
               "assets/images/projects/holoassist-ai/how-it-fits.svg"
@@ -2051,8 +2051,8 @@ export const allProjects = [
           {
             title: "One motor, two moving fingers",
             text: [
-              "The RG2 is a four-bar parallel jaw: each side has an outer knuckle, an inner knuckle and a fingertip, and the tips stay parallel while they close. Tony Le's description expresses this with URDF mimic joints. In my MuJoCo version I drive one joint and tie the other five to it with equality constraints, with the fingertips on the opposite sign so they stay parallel.",
-              "The driven joint goes from 0 (open) to 0.8 rad (closed). I also had to switch off collisions between neighbouring links, otherwise the linkage fights itself."
+              "Each side of the RG2 has an inner knuckle, an outer knuckle and a fingertip. The four-bar linkage keeps the gripping faces parallel as the fingers close. In the URDF, five joints follow the driven joint using mimic tags. I used equality constraints in MuJoCo to do the same thing, reversing the sign for the two fingertips.",
+              "I only have to drive one joint from 0 to 0.8 rad to close the gripper. I also had to disable collisions between neighbouring links, otherwise the gripper would get in its own way."
             ],
             figures: [
               "assets/images/projects/holoassist-ai/open-closed.png"
@@ -2065,9 +2065,9 @@ export const allProjects = [
         label: "The arm",
         parts: [
           {
-            title: "Frames",
+            title: "Which way is the gripper facing?",
             text: [
-              "This one was annoying. Rotations written as Euler angles that looked equivalent put the tool the wrong way round in MuJoCo. Writing the multi-axis ones as quaternions, checked against the ROS 2 model, fixed it."
+              "I had the arm and gripper in the same scene and the tool was facing the wrong way. The Euler angles looked equivalent when I compared the two models. For the rotations about more than one axis, I switched to quaternions and checked the resulting orientation against the ROS 2 model."
             ],
             figures: []
           },
@@ -2089,8 +2089,8 @@ export const allProjects = [
           {
             title: "Two ways to pick it up",
             text: [
-              "Added in December 2026 with an AI coding assistant. The arm can now pick up a cube from straight above or leaning over at 45 degrees, even when the cube is turned.",
-              "It is still scripted. It is told where the cube is, and there is no camera or learning in it."
+              "In December 2026 I added two scripted picks with an AI coding assistant. I could approach the cube vertically or tilt the gripper 45° to the side. I also varied the rotation of the cube on the table.",
+              "For these tests I gave the script the cube position directly. That let me check the mechanics of the pick independently of the camera and the policies we trained at uni."
             ],
             figures: [
               "assets/images/projects/holoassist-ai/pick-three-cubes-v2.webp"
@@ -2099,29 +2099,29 @@ export const allProjects = [
           {
             title: "Fixing the miss",
             text: [
-              "The first version left the cube 14 mm from the target. Most of that was the arm sagging under its own weight, which a real UR arm corrects for and my simulation did not.",
-              "Friction is all that holds the cube, so it also crept slowly through the fingers. Gripping slightly lower and changing the contact settings stopped that.",
-              "At 45 degrees it was still 3.7 mm off. On long swings some joints were turning so fast that the cube slid in the fingers, and it moved again when it was dropped from 2 mm up. Swinging slower, setting it right down and letting go gently brought that to 0.9 mm."
+              "On my first attempt the cube ended up 14 mm from where I wanted it. Most of that error came from the arm sagging under its own weight. I’d left out the gravity compensation the real arm uses.",
+              "The cube also crept down through the fingers. Friction was the only thing holding it there, so I gripped it a little lower and adjusted the contact settings.",
+              "I was still out by 3.7 mm at 45°. Watching the longer moves, I could see the cube slip as the arm swung around. I was also opening the fingers 2 mm above the table, so it moved again when it landed. Slowing the swing, lowering the cube all the way and easing the fingers open brought the error down to 0.9 mm."
             ],
             figures: [
               "assets/images/projects/holoassist-ai/grasp-both-ways-v2.webp"
             ]
           },
           {
-            title: "Which way is better",
+            title: "How much extra reach did I get?",
             text: [
-              "I tried 600 random cube positions with each. Straight down runs out of reach about 40 cm from the base, so it placed 430 of the 600. Its typical miss is 0.7 mm.",
-              "At 45 degrees it reaches further and placed 568, with a typical miss of 0.9 mm. So leaning over costs very little. It has to lean sideways, because leaning towards or away from the base did not work."
+              "I tried 600 random cube positions for each approach. With the gripper pointing straight down I ran out of reach about 400 mm from the base. The arm placed 430 of the 600 cubes, with a typical placement error of 0.7 mm.",
+              "At 45° it placed 568 out of 600. The typical error was 0.9 mm, so I gained 138 placements for an extra 0.2 mm. The direction of the tilt mattered as well. Leaning towards or away from the base didn’t work, so I had to tilt the gripper sideways."
             ],
             figures: [
               "assets/images/projects/holoassist-ai/where-it-works-v2.webp"
             ]
           },
           {
-            title: "If the camera is wrong",
+            title: "What if I give it the wrong position?",
             text: [
-              "A real camera is always a bit off, so I told the arm the wrong place on purpose, 200 cubes at a time. Straight down still worked 97% of the time when it was 15 mm out. At 45 degrees it started to drop past 10 mm.",
-              "All of this is simulation, with one 4 cm, 50 g cube."
+              "I deliberately offset the position I gave the arm, running 200 trials at a time. With a 15 mm offset the vertical pick still worked 97% of the time. The angled pick started to lose reliability once the offset exceeded 10 mm.",
+              "I used the same 40 mm, 50 g cube throughout. The offset was a way of simulating a camera error."
             ],
             figures: [
               "assets/images/projects/holoassist-ai/position-error-v2.webp"
@@ -2145,7 +2145,7 @@ export const allProjects = [
           {
             title: "My side of it",
             text: [
-              "I did the MuJoCo simulation and the staged policies, the move to Ignition Gazebo and the project website. My first training scene had a gripper that was just an open or closed flag. I made this package, with fingers that actually move, in June 2026 during the project."
+              "I moved our simulation to Ignition Gazebo and built a separate MuJoCo environment so I could try changes to the training code more quickly. I started with just the shoulder pan joint. Once the arm was facing the cube I could lock that joint and work on the reach. I added the moving RG2 fingers in June 2026."
             ],
             figures: [
               "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif"
@@ -2154,7 +2154,7 @@ export const allProjects = [
           {
             title: "Where it stopped",
             text: [
-              "We went Gazebo, then Ignition, then MuJoCo, and a teammate tried Isaac Sim. No single learned policy ever did the whole pick and place, and nothing ran on the real arm. It is parked there."
+              "A teammate also tried training in Isaac Sim. We got individual stages working, but we never had a single learned policy complete the pick and place. We weren’t permitted to run the policies on the physical UR3e."
             ],
             figures: [
               "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif"
@@ -2170,9 +2170,9 @@ export const allProjects = [
     "course": "41068 Robotics Studio 1",
     "featured": true,
     "title": "ForestGuard",
-    "subtitle": "A simulated Husky that drives through a forest looking for dead trees, with its own operator screen.",
+    "subtitle": "If I drive past the same tree twice, how do I know I’ve already counted it? That was one of the problems I worked on for our Robotics Studio 1 project.",
     "year": "2025-2026",
-    "status": "Demoed 2025; behaviour redone December 2026",
+    "status": "Demonstrated in 2025 and revisited in December 2026",
     "projectType": "Project",
     "tags": [
       "ROS 2",
@@ -2183,21 +2183,21 @@ export const allProjects = [
     ],
     "thumbnail": "assets/images/projects/forestguard/repo/images/23_ui_camera_and_radial_tree_map.webp",
     "heroImage": "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.webp",
-    "summary": "A ROS 2 simulation where a Husky maps a forest, finds trees with LiDAR, checks their colour with cameras and reports the dead ones.",
+    "summary": "I wrote the control code and built the operator interface for our simulated Husky. I used LiDAR to locate tree trunks and the cameras to check their colour.",
     "overview": [
-      "ForestGuard is a simulated ground robot for checking tree health. It drives around a forest, maps it, finds the trunks, and uses its cameras to decide whether each tree is healthy (green) or dead (red). You can watch and take over from one screen.",
-      "It was a Robotics Studio 1 team project, built on ROS 2 Humble, Ignition Gazebo and Nav2."
+      "Our team used a simulated Husky to survey a forest in Gazebo. We coloured the healthy trees green and the dead ones red. As the Husky drove around, the operator could see which trees it had found and where they were on the map.",
+      "We built the project using ROS 2 Humble, Ignition Gazebo and Nav2."
     ],
     "problem": [
-      "Checking a forest tree by tree is slow, and a ground robot can get under the canopy where a drone cannot see the trunks. We actually started out on a drone and changed to the Husky.",
-      "For me it was mostly the first time wiring a whole robot together: world, sensors, mapping, detection, autonomy and a UI someone else could use."
+      "At UTS Motorsports Autonomous the team was working on following a course marked out with cones. I’d used a depth camera before, but I hadn’t worked with LiDAR. I wanted to see how I could use it to work out where the robot was and where it should go next.",
+      "We originally tried to get a drone working. By the time we’d gone through the issues with its robot description, we were running short on time. We went back to the Husky, which also gave us a good view of the trunks under the canopy."
     ],
     "role": [
       "Wrote all the control code for the Husky",
-      "Built the operator GUI",
-      "Set up the camera and the lidar approximation",
-      "Forest world pipeline using terrain meshes and generated tree layouts",
-      "December 2026: calmer autonomy and a detection fix, done with an AI coding assistant"
+      "Built the PySide6 interface for driving the Husky, setting waypoints and checking the tree log",
+      "Set up the simulated cameras and LiDAR and combined their detections",
+      "Worked on the forest generator and adjusted tree spacing and trunk diameters",
+      "Reworked the inspection sequence and fixed the trunk detector in December 2026 with an AI coding assistant"
     ],
     "tools": [
       "ROS 2 Humble",
@@ -2354,17 +2354,17 @@ export const allProjects = [
       }
     ],
     "lessonsLearned": [
-      "One launch file is worth the effort. It is the difference between a demo and a long apology.",
-      "Make the debug views early. The HSV tuning and the map tabs saved more time than they cost.",
-      "Generating the world with a script beat placing things by hand every time.",
-      "The state machine only came together the night before the demo, and it showed.",
-      "If I started again I would begin with the Husky rather than a drone. Getting a drone URDF working cost time we did not have."
+      "I’d start with one tree and drive past it twice. That would have given me a simple way to check the map, the count and the camera together before I added more trees.",
+      "Putting the camera image next to the HSV mask saved me a lot of guessing. I could check the threshold while I was still looking at the tree.",
+      "Changing the trunk diameter in the world changed how many LiDAR points I had to work with. I should have explained that dependency to the team earlier.",
+      "I left too little time to watch the state machine run through a whole mission before the demo.",
+      "If I did the subject again, I’d start with the Husky."
     ],
     "futureWork": [
-      "The two tree mappers both publish trees, so there are duplicates. One should own the list.",
-      "The camera code assumes a narrower lens than the robot has and may be reading left and right mirrored. I need to test and fix that.",
-      "The side cameras are partly blocked by the robot's own frame.",
-      "It has only ever run in simulation."
+      "Give one node responsibility for the tree list. Each mapper can check its own detections and we can still end up with duplicates when both publish.",
+      "Check the camera model against the 120° field of view. The code assumes a narrower lens and I still need to check whether left and right are reversed.",
+      "Move the side cameras clear of the frame.",
+      "Try a short, repeatable mapping run with a real LiDAR. So far I’ve only tested this in simulation."
     ],
     "relatedProjects": [
       "test-bench-vehicle"
@@ -2377,8 +2377,8 @@ export const allProjects = [
           {
             "title": "One launch file",
             "text": [
-              "The whole thing starts from one command: the simulator, the robot model, the sensor bridge, the EKF, SLAM, Nav2, the joystick, the UI, both tree mappers, the colour check, the battery sim and the autonomy. With that many nodes, launching them by hand was never going to work on demo day.",
-              "Roughly: the simulator feeds SLAM and the tree detection, the behaviour picks a tree, Nav2 drives there, and the UI or joystick can take over at any point."
+              "Early on I spent a lot of time getting the order of things right. The robot had to be in Gazebo, the sensor data had to be getting through to ROS 2 and Nav2 had to be active before I could send it anywhere. We could start the whole system from one launch file.",
+              "Once it’s running, the behaviour node selects a tree and sends a goal to Nav2. I can take over from the interface or the joystick if I want to check something myself."
             ],
             "figures": [
               "assets/images/projects/forestguard/report/system.svg"
@@ -2471,16 +2471,16 @@ export const allProjects = [
           {
             "title": "LiDAR finds the trunk",
             "text": [
-              "The scan gets split into clusters wherever there is a jump in distance. A cluster only counts as a trunk if it has enough points, is not too wide, has a plausible radius and is not a straight line (that is usually a hillside). Then it is moved into the map frame and ignored if a tree is already there.",
-              "With beams a degree apart a thin trunk only gets a handful of points, so the robot has to be fairly close before it counts."
+              "If two adjacent beams give very different distances, I split the scan there. I then check the number of points, the width and the radius of each group. A straight line is usually the side of a hill. A trunk gives me a shallow arc.",
+              "I use the midpoint of the arc to estimate the trunk position and transform it into map coordinates. That way I can compare it with the last scan even after the Husky has moved. With only one beam per degree I get very few points on a thin trunk at a distance."
             ],
             "figures": []
           },
           {
             "title": "Camera decides the colour",
             "text": [
-              "For each tree the LiDAR found, the camera looks at a narrow strip in that direction and counts green and red pixels. Whichever has more wins, and once a tree is red it stays red.",
-              "It works in HSV rather than RGB so shadows matter less. I made a small calibration tool with sliders to find the ranges: original image, mask and result side by side."
+              "Once I know the direction of the trunk, I only need to look at a narrow strip of the camera image. I count the green and red pixels in that strip. Whichever colour has more pixels wins. Once a tree is marked red, it stays red.",
+              "I tried bounding boxes in OpenCV and experimented with YOLO. We were still changing the appearance of the trees, and with only two colours to check I found it easier to adjust the hue, saturation and value (HSV) ranges myself."
             ],
             "figures": [
               "assets/images/projects/forestguard/repo/images/06_hsv_calibration_ui_tree_silhouettes.png",
@@ -2488,9 +2488,9 @@ export const allProjects = [
             ]
           },
           {
-            "title": "The red one caught me",
+            "title": "Why the red tree disappeared",
             "text": [
-              "Red sits at both ends of the hue scale. With only the top end selected the red tree does not show up at all, so red needs two ranges joined together."
+              "I could see a red tree in the camera feed and absolutely nothing in the mask. Red wraps around both ends of the hue scale and I’d only selected the upper end. I combined two ranges and put the image, mask and result side by side so I could see what I was filtering out."
             ],
             "figures": [
               "assets/images/projects/forestguard/repo/images/09_hsv_calibration_ui_partial_mask_issue.png"
@@ -2566,23 +2566,23 @@ export const allProjects = [
           {
             "title": "What we demoed",
             "text": [
-              "The original behaviour waited, scanned, picked up to four trees, furthest first, and fired them at Nav2's waypoint follower. It came together the night before the demo. It worked, but it zoomed around the forest and it was not how I pictured it at all."
+              "I got the state machine together the night before the demo. It stopped to scan, chose up to four trees and sent them to Nav2 in order from furthest to nearest. It worked, although sending the Husky to the furthest tree first meant it spent a fair bit of time racing around the forest."
             ],
             "figures": []
           },
           {
             "title": "Going back to it",
             "text": [
-              "In December 2026 I went back with an AI coding assistant. The new one is simple: look, pick the nearest unchecked tree, drive to 1.5 m short of it facing it, stop and look, repeat, then go home. If Nav2 cannot reach a tree it gets skipped. Top speed went from 1.0 to 0.5 m/s with much gentler acceleration."
+              "In December 2026 I revisited the behaviour with an AI coding assistant. The Husky now picks the nearest unchecked tree, stops 1.5 m short of it, faces it and checks the colour. If Nav2 can’t reach it, the Husky skips that tree. Once it’s finished, it heads home. I also halved the top speed from 1.0 to 0.5 m/s and reduced the acceleration."
             ],
             "figures": [
               "assets/images/projects/forestguard/report/behaviour.svg"
             ]
           },
           {
-            "title": "It running",
+            "title": "Why the mapper rejected every trunk",
             "text": [
-              "One recorded run did 17 inspections in about four minutes of simulated time. To get there the LiDAR mapper had to be fixed: it wanted fairly round shapes, but you only ever see the front of a trunk, which is a shallow arc, so it was rejecting every one."
+              "I’d been checking how round each group of points was. A trunk is round, but from one side the LiDAR only sees a small part of the circumference. The check was rejecting every trunk. Once I fixed that, I recorded a run with 17 inspections in about four minutes of simulated time."
             ],
             "figures": [
               "assets/images/projects/forestguard/report/forest-mission-loop.webp",
@@ -2621,7 +2621,7 @@ export const allProjects = [
     ],
     featured: true,
     title: "STM32 Desk Cube",
-    subtitle: "A small battery-powered clock, timer and desk toy, with my own circuit board and case.",
+    subtitle: "I started off making a Pomodoro timer for my desk. By the second board revision I was trying to fit a display, battery, buzzer and vibration motor into a cube.",
     year: "2026",
     status: "Board made, waiting on the right parts",
     projectType: "Solo",
@@ -2641,12 +2641,12 @@ export const allProjects = [
     ],
     summary: "It started as a Pomodoro timer and grew into a clock, timer and desk toy in one. I designed the circuit board in Altium and the case in SolidWorks.",
     overview: [
-      "A small desk gadget with a screen, buttons, a buzzer and a vibration motor. It runs from a battery, charges over USB-C and can tell which way up it is.",
-      "I designed the circuit board around an STM32L476 microcontroller, and the case that goes around it. The first order arrived with the wrong parts, so it has not been powered up yet."
+      "I designed the Desk Cube around an STM32L476. The idea is to use it as a clock and timer, with three buttons and a motion sensor so I can change what it does by turning it over.",
+      "I’ve made the board and printed three versions of the case. The wrong parts arrived with the first order, so I haven’t powered it up yet."
     ],
     problem: [
-      "I wanted a calm Pomodoro timer for my desk. Then I kept adding to it.",
-      "It was also a good excuse to design a whole product myself: power, board, case and all."
+      "I wanted to design the electronics and the enclosure together. Where I put a button in Altium determines where I need a hole in the case, and moving it later means changing both.",
+      "I thought I’d spend most of my time routing around the microcontroller. I actually spent more time working out where to put everything else."
     ],
     role: [
       "Came up with the idea and features",
@@ -2663,17 +2663,17 @@ export const allProjects = [
       },
       {
         title: "Power",
-        body: "USB-C comes in, charges a single lithium battery, and a regulator makes the 3.3 V everything else runs on.",
+        body: "I used USB-C for the input, a charging circuit for the single LiPo cell and a regulator to supply 3.3 V to the logic.",
         figure: "assets/images/projects/john-stm/altium/schematic-power.png"
       },
       {
         title: "First board",
-        body: "The first layout was wide, with the buttons down one side. ",
+        body: "I laid the first board out with the buttons down one side. It made the board wider than the screen.",
         figure: "assets/images/projects/john-stm/repo/docs/screenshots/PCB1 Front.png"
       },
       {
         title: "Second board",
-        body: "The second is the same shape as the screen, so the screen, board and battery stack on top of each other.",
+        body: "On the second revision I matched the outline of the board to the display. I could then stack the screen, PCB and battery inside the case.",
         figure: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Mockup A.png"
       },
       {
@@ -2695,7 +2695,7 @@ export const allProjects = [
       },
       {
         title: "A proper ground",
-        body: "One inner layer is all ground, with vias tying the other layers to it. That gives every signal a short way back.",
+        body: "One of the inner layers is a ground plane. I still have to think about where each ground pad connects to it. A pour on the top layer only helps if there’s a via in a useful spot.",
         figure: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Ground Layer.png"
       },
       {
@@ -2825,9 +2825,9 @@ export const allProjects = [
       }
     ],
     lessonsLearned: [
-      "Routing around the microcontroller was straightforward. Arranging the blocks so they sit well together was the harder problem.",
-      "The hardest things to learn were via-in-pad, power design and placement.",
-      "Pouring ground on the top layer does not replace putting vias in the right places.",
+      "I’d settle on the position of the screen, buttons and connectors before routing the next board. They’re the parts that also affect the case.",
+      "Via-in-pad and the power circuit took me the longest to get my head around.",
+      "The outline issue JLCPCB picked up gave me a reason to check the exported Gerbers separately from the board in Altium.",
       "Check the parts list as carefully as the board. The first order came with the wrong parts."
     ],
     futureWork: [
@@ -2874,8 +2874,8 @@ export const allProjects = [
       "It has five modes: sleep, walking, calibration, self-test and battery. Walking and running steps are counted separately, and the total is saved after every step so it survives a restart."
     ],
     problem: [
-      "The brief was a step tracker that knows whether you are still, walking or running, counts your steps, and is comfortable and simple to use.",
-      "That meant getting a clean signal, a small board, reliable step counting and a simple menu all working in one case."
+      "The step count was only part of the brief. We also had to tell whether the person wearing it was standing still, walking or running.",
+      "I wrote the routine that classified their pace. The interesting part for me was what happened over the few steps where someone changed from a walk to a run."
     ],
     role: [
       "Integration lead in a four-person team",
@@ -2896,7 +2896,7 @@ export const allProjects = [
       },
       {
         title: "Design 3: fixing it",
-        body: "Corrected pins, a buffered filter, and a working screen, buttons and lights.",
+        body: "We corrected the accelerometer connections, added a buffer to the filter and got the screen, buttons and indicator LEDs working together.",
         figure: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-pcb-powered-test-setup-01.webp"
       },
       {
@@ -2906,7 +2906,7 @@ export const allProjects = [
       },
       {
         title: "Testing",
-        body: "We checked the signals with an oscilloscope, then went for one-minute walks and runs and compared the device with steps counted by hand.",
+        body: "We checked the accelerometer signals on an oscilloscope, then took the assembled tracker for one-minute walks and runs. The person wearing it counted their own steps so we had something to compare the display against.",
         figure: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-device-worn-on-shirt.jpg"
       }
     ],
@@ -2933,7 +2933,7 @@ export const allProjects = [
       },
       {
         title: "Battery level",
-        body: "The battery is only measured while Battery mode is open, so checking it does not drain it. It reads 6 to 9 V to within 0.2 V.",
+        body: "I designed the battery monitoring circuit so we only take a reading when the battery menu is open. Between 6 V and 9 V the reading was within 0.2 V of the measured voltage.",
         figure: "assets/images/projects/solid-connections/altium/schematic-ui-interface.png"
       }
     ],
@@ -3071,11 +3071,11 @@ export const allProjects = [
       }
     ],
     lessonsLearned: [
-      "Step counts were within 5% of hand-counted steps on one-minute walks and runs.",
-      "Changing between walking and running was weaker, at up to 15% off.",
+      "On the one-minute walks and runs our count was within 5% of the steps we counted by hand.",
+      "When we changed pace the error reached 15%. I’d spend more time testing those transitions before adjusting the thresholds again.",
       "Calibration got within 10% of the datasheet once we took 100 readings over 5 seconds.",
       "The count survived 10 restarts, and the buttons survived more than 50 quick presses.",
-      "We never solved one bug: self-test fails when Z points up. The same code passes on other step trackers and a new sensor did not help, so it is probably the circuit."
+      "The self-test still fails with the Z axis pointing up. The same code passes on the other trackers and replacing the sensor didn’t fix ours. I suspect the circuit, but I haven’t isolated the fault yet."
     ],
     futureWork: [
       "Find the cause of the Z-axis self-test failure.",
