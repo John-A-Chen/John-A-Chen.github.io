@@ -1,11 +1,16 @@
-import { getProjectBySlug } from "../../data/projects.js?v=202612231056";
-import { repoImages } from "../../data/repo-images.js?v=202612231056";
-import { asset, followScroll, initFolds, pictureFor, siteProfile, teamLabel, tintFor } from "./site.js?v=202612231056";
+import { getProjectBySlug } from "../../data/projects.js?v=202612231120";
+import { repoImages } from "../../data/repo-images.js?v=202612231120";
+import { asset, followScroll, initFolds, pictureFor, siteProfile, teamLabel, tintFor } from "./site.js?v=202612231120";
 
 const project = getProjectBySlug(document.body.dataset.projectSlug);
 const page = document.getElementById("main-content");
 const images = project ? collectImages() : [];
 const videoId = (src) => src.match(/img\.youtube\.com\/vi\/([^/]+)/)?.[1];
+// `names` in backticks become code.
+const code = (text) => String(text || "").replace(/`([^`]+)`/g, "<code>$1</code>");
+
+// Longer image lists start folded to this many.
+const previewCount = 12;
 const plain = (text) => String(text || "").replace(/"/g, "&quot;");
 
 if (project) {
@@ -23,13 +28,18 @@ function collectImages() {
     ...(project.gallery || []),
     ...(repoImages[project.slug] || []).filter((item) => item?.src && !hidden.some((part) => item.src.includes(part)))
   ].filter((item) => item?.src);
-  return all.filter((item, i) => i === all.findIndex((other) => other.src === item.src));
+  // The main pictures only have the project title, so use the written caption when there is one.
+  return all
+    .filter((item, i) => i === all.findIndex((other) => other.src === item.src))
+    .map((item) => all.find((other) => other.src === item.src && other.caption !== project.title) || item);
 }
 
+// Only names imported from a repository need tidying. Written captions are used as they are.
 function captionOf(item) {
-  const text = String(item.caption || item.alt || "")
+  const written = String(item.caption || item.alt || "");
+  if (!/^Imported from repository:/i.test(written)) return written;
+  const text = written
     .replace(/^Imported from repository:\s*/i, "")
-    .replace(/^[\w-]+\s+repo image:\s*/i, "")
     .replace(/[_-]+/g, " ")
     .replace(/\.(png|jpe?g|gif|webp)$/i, "")
     .replace(/\s+/g, " ")
@@ -42,7 +52,8 @@ function words(text) {
 }
 
 // Give each step the image whose caption shares the most words with it. An
-// image is used once. A `figure` path in data/projects.js always wins.
+// image is used once. A `figure` path in data/projects.js always wins, and
+// `figure: null` leaves a step without a picture.
 function matchFigures(steps) {
   const chosen = new Map();
   const used = new Set([0]);
@@ -54,7 +65,7 @@ function matchFigures(steps) {
     }
   });
   const scores = [];
-  steps.filter((step) => !chosen.has(step)).forEach((step) => {
+  steps.filter((step) => step.figure === undefined).forEach((step) => {
     const title = new Set(words(step.title));
     const body = new Set(words(step.body));
     images.forEach((item, index) => {
@@ -100,12 +111,12 @@ function render() {
   const highlights = project.technicalHighlights || [];
   const figures = matchFigures([...process, ...highlights]);
   const steps = (items) => `<div class="steps">${items
-    .map((step) => `<div class="step">${
+    .map((step) => `<div class="step"><h3>${step.title}</h3><p>${code(step.body)}</p>${
       figures.has(step) ? `<figure>${zoom(figures.get(step))}<figcaption>${captionOf(images[figures.get(step)])}</figcaption></figure>` : ""
-    }<h3>${step.title}</h3><p>${step.body}</p></div>`)
+    }</div>`)
     .join("")}</div>`;
-  const prose = (items = []) => items.map((text) => `<p>${text}</p>`).join("");
-  const list = (items = []) => `<ul class="lines">${items.map((text) => `<li>${text}</li>`).join("")}</ul>`;
+  const prose = (items = []) => items.map((text) => `<p>${code(text)}</p>`).join("");
+  const list = (items = []) => `<ul class="lines">${items.map((text) => `<li>${code(text)}</li>`).join("")}</ul>`;
   const picture = pictureFor(project);
 
   const part = (title, body) => `<div><h3>${title}</h3>${body}</div>`;
@@ -134,7 +145,8 @@ function render() {
         project.lessonsLearned?.length ? part("What I learned", list(project.lessonsLearned)) : ""}${
         project.futureWork?.length ? part("What comes next", list(project.futureWork)) : ""}</div>`
     },
-    { id: "images", label: "Images", has: project.chapters ? [] : images, body: `<ul class="grid">${images.map((_, i) => `<li>${zoom(i)}</li>`).join("")}</ul>` }
+    { id: "images", label: "Images", has: project.chapters ? [] : images, body: `<ul class="grid" id="all-images">${images.map((_, i) => `<li${i >= previewCount && images.length > previewCount + 3 ? " hidden" : ""}>${zoom(i)}</li>`).join("")}</ul>${
+      images.length > previewCount + 3 ? `<button type="button" class="more" aria-controls="all-images">Show all ${images.length} images</button>` : ""}` }
   ].filter((section) => section.has?.length);
 
   page.style.setProperty("--tint", tintFor(project.slug));
@@ -166,6 +178,13 @@ function render() {
     };
     if (img.complete && img.naturalWidth) fit();
     else img.addEventListener("load", fit, { once: true });
+  });
+
+  page.querySelector(".more")?.addEventListener("click", (event) => {
+    const waiting = [...page.querySelectorAll("#all-images [hidden]")];
+    waiting.forEach((item) => { item.hidden = false; });
+    event.currentTarget.remove();
+    waiting[0].querySelector("button").focus({ preventScroll: true });
   });
 
   page.addEventListener("click", (event) => {

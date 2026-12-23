@@ -2,7 +2,6 @@
 export const allProjects = [
   {
     slug: "warman-attempts",
-    // Hidden from the site lists; the page still works if you open it directly.
     hidden: true,
     hiddenImages: [
       "/render/2024/Chassis 0 CAD.png",
@@ -18,22 +17,28 @@ export const allProjects = [
     course: "41059 Mechanical Design Fundamentals Studio 1",
     featured: true,
     title: "Warman Challenge Robots",
-    subtitle: "Two goes at the Warman design-and-build challenge: the original robot for Mechanical Design Fundamentals Studio 1, and my own redesign the following year, built mainly from plywood.",
+    subtitle: "Two goes at the Warman design-and-build challenge: one for a subject, one for myself.",
     year: "2023-2025",
-    status: "Ongoing archive",
+    status: "Two robots built",
     projectType: "Solo",
-    tags: ["Robotics", "Competition", "CAD", "Iteration", "Documentation"],
-    thumbnail: "assets/images/projects/warman-attempts/cad/2025-prototype-1-iso.png",
-    heroImage: "assets/images/projects/warman-attempts/cad/2025-prototype-1-iso.png",
+    tags: [
+      "Robotics",
+      "Competition",
+      "CAD",
+      "Iteration",
+      "Documentation"
+    ],
+    thumbnail: "assets/images/projects/warman-attempts/cad/2025-prototype-1-iso.webp",
+    heroImage: "assets/images/projects/warman-attempts/cad/2025-prototype-1-iso.webp",
     cardImages: [
-      "assets/images/projects/warman-attempts/cad/2025-prototype-1-iso.png",
+      "assets/images/projects/warman-attempts/cad/2025-prototype-1-iso.webp",
       "assets/images/projects/warman-attempts/cad/2024-chassis-0-iso.png",
       "assets/images/projects/warman-attempts/cad/2024-chassis-1-iso.png",
-      "assets/images/projects/warman-attempts/cad/2024-chassis-2-iso.png",
-      "assets/images/projects/warman-attempts/cad/2024-full-assembly-iso.png",
+      "assets/images/projects/warman-attempts/cad/2024-chassis-2-iso.webp",
+      "assets/images/projects/warman-attempts/cad/2024-full-assembly-iso.webp",
       "assets/images/projects/warman-attempts/cad/2025-electronics-package-iso.png",
       "assets/images/projects/warman-attempts/cad/2025-packaging-mockup-iso.png",
-      "assets/images/projects/warman-attempts/cad/2025-scooper-iso.png",
+      "assets/images/projects/warman-attempts/cad/2025-scooper-iso.webp",
       "assets/images/projects/warman-attempts/cad/2025-wheel-iso.png"
     ],
     summary: "The first robot ran out of time. The second was a redesign I did for myself after spending a holiday improving my mechanical design.",
@@ -42,60 +47,54 @@ export const allProjects = [
       "I spent the following holidays working on my mechanical design, mainly through the Test-Bench Vehicle project. The year after, I designed a Warman robot again on my own, this time built mostly from plywood with much less 3D printing."
     ],
     problem: [
-      "The Warman challenge packs concept, fabrication, programming and testing into a short, high-pressure cycle, and the first attempt showed where I fell short.",
-      "The second robot was not for marks. The aim was to redo the design properly with what I had learned since."
+      "Warman squeezes concept, building, programming and testing into a short, busy stretch. The first attempt showed me where I fell short.",
+      "The second robot was not for marks. I wanted to redo it properly with what I had learned."
     ],
     role: [
-      "Mechanical concept generation and CAD packaging",
-      "Rapid prototyping and assembly planning",
-      "Subsystem debugging and post-build review",
-      "Documentation of design decisions, failures, and next-step improvements"
+      "Sketched and compared concepts",
+      "Designed the robots in SolidWorks",
+      "Built and debugged the prototypes",
+      "Wrote down what failed and what to change"
     ],
     process: [
       {
-        title: "Concept selection under uncertainty",
-        body:
-          "Multiple concepts were sketched and compared before any detailed CAD work. The main tradeoff was between ambitious scoring mechanisms and a chassis/layout that could be built, tuned, and repaired quickly."
+        title: "Picking a concept",
+        body: "I sketched and compared several ideas before any CAD. The choice was between a clever scoring mechanism and something simple enough to finish.",
+        figure: "assets/images/projects/warman-attempts/repo/render/2024/Morphological Table.png"
       },
       {
-        title: "CAD-first packaging and subsystem isolation",
-        body:
-          "Assemblies were broken into smaller design blocks so mounting, belt paths, roller locations, and access for maintenance could be evaluated before fabrication. This reduced guesswork, but it also exposed where overcomplication was creeping in."
+        title: "Chassis after chassis",
+        body: "The first robot went through three chassis. Laying out the motors, wheels and electronics in CAD saved some guesswork, but also let me overcomplicate it.",
+        figure: "assets/images/projects/warman-attempts/cad/2024-chassis-2-iso.webp"
       },
       {
-        title: "Prototype-driven debugging",
-        body:
-          "Printed parts and quick fixtures were used to validate geometry and reveal assembly issues early. Several ideas were abandoned after hands-on testing showed poor stiffness, awkward serviceability, or more alignment sensitivity than expected."
+        title: "Building it",
+        body: "Several ideas were dropped once they were in my hands: not stiff enough, too hard to get at, or too fussy to line up.",
+        figure: "assets/images/projects/warman-attempts/repo/render/2024/Chassis 2 did not work.png"
       },
       {
-        title: "Post-attempt review",
-        body:
-          "After each attempt, the project archive was updated with specific lessons rather than vague reflections. The emphasis was on what would actually change next time: packaging, simplicity, tolerance strategy, control robustness, and documentation quality."
+        title: "The second go",
+        body: "The next robot is mostly plywood, with much less 3D printing.",
+        figure: "assets/images/projects/warman-attempts/cad/2025-prototype-1-iso.webp"
       }
     ],
     technicalHighlights: [
       {
-        title: "Design decisions tied back to serviceability",
-        body:
-          "A consistent theme across attempts was that mechanisms that looked efficient in CAD often became difficult to access, tune, or replace in the real build. Service access became a technical requirement rather than an afterthought."
+        title: "Leave room for your hands",
+        body: "Parts that looked neat in CAD were hard to reach, tune or replace in the real thing. Getting at things became a requirement.",
+        figure: "assets/images/projects/warman-attempts/repo/render/2024/Chassis 2 assembly.jpg"
       },
       {
-        title: "Failure analysis as design input",
-        body:
-          "Instead of treating failed prints, loose fits, or unstable mechanisms as isolated mistakes, the archive uses them as concrete evidence for changing geometry, stack-ups, fastener strategy, and assembly sequence."
-      },
-      {
-        title: "Documentation structure improved with each cycle",
-        body:
-          "Folders, screenshots, drawings, and commit history were progressively organised so future attempts could start from a clearer baseline rather than rebuilding context from memory."
+        title: "Failures are useful",
+        body: "Bad prints, loose fits and wobbly mechanisms each changed something in the next version: the shape, the fasteners or the order it goes together.",
+        figure: "assets/images/projects/warman-attempts/repo/render/2024/Laser cut stepper mount (poor tolerance).png"
       }
     ],
     tools: [
       "SolidWorks",
-      "Onshape",
-      "GitHub",
+      "Laser cutting",
       "3D printing",
-      "Hand tools and workshop fabrication"
+      "Workshop tools"
     ],
     links: {
       repo: "https://github.com/John-A-Chen/Warman-Attempts",
@@ -107,21 +106,21 @@ export const allProjects = [
     },
     gallery: [
       {
-        src: "assets/images/projects/warman-attempts/cad/2025-prototype-1-iso.png",
+        src: "assets/images/projects/warman-attempts/cad/2025-prototype-1-iso.webp",
         alt: "2025 prototype 1, isometric view",
         caption: "2025 prototype 1, isometric view.",
         group: "CAD views",
         source: "cad-render"
       },
       {
-        src: "assets/images/projects/warman-attempts/cad/2025-prototype-1-front.png",
+        src: "assets/images/projects/warman-attempts/cad/2025-prototype-1-front.webp",
         alt: "2025 prototype 1, front view",
         caption: "2025 prototype 1, front view.",
         group: "CAD views",
         source: "cad-render"
       },
       {
-        src: "assets/images/projects/warman-attempts/cad/2025-prototype-1-top.png",
+        src: "assets/images/projects/warman-attempts/cad/2025-prototype-1-top.webp",
         alt: "2025 prototype 1, top view",
         caption: "2025 prototype 1, top view.",
         group: "CAD views",
@@ -142,21 +141,21 @@ export const allProjects = [
         source: "cad-render"
       },
       {
-        src: "assets/images/projects/warman-attempts/cad/2024-chassis-2-iso.png",
+        src: "assets/images/projects/warman-attempts/cad/2024-chassis-2-iso.webp",
         alt: "2024 chassis 2, isometric view",
         caption: "2024 chassis 2, isometric view.",
         group: "Sub-assemblies and parts",
         source: "cad-render"
       },
       {
-        src: "assets/images/projects/warman-attempts/cad/2024-full-assembly-iso.png",
+        src: "assets/images/projects/warman-attempts/cad/2024-full-assembly-iso.webp",
         alt: "2024 full assembly, isometric view",
         caption: "2024 full assembly, isometric view.",
         group: "Sub-assemblies and parts",
         source: "cad-render"
       },
       {
-        src: "assets/images/projects/warman-attempts/cad/2024-full-assembly-top.png",
+        src: "assets/images/projects/warman-attempts/cad/2024-full-assembly-top.webp",
         alt: "2024 full assembly, top view",
         caption: "2024 full assembly, top view.",
         group: "Sub-assemblies and parts",
@@ -177,7 +176,7 @@ export const allProjects = [
         source: "cad-render"
       },
       {
-        src: "assets/images/projects/warman-attempts/cad/2025-scooper-iso.png",
+        src: "assets/images/projects/warman-attempts/cad/2025-scooper-iso.webp",
         alt: "2025 scooper, isometric view",
         caption: "2025 scooper, isometric view.",
         group: "Sub-assemblies and parts",
@@ -192,28 +191,30 @@ export const allProjects = [
       },
       {
         src: "assets/images/projects/warman-attempts/repo/render/2024/Chassis 2 assembly.jpg",
-        alt: "Assembly and packaging view for Warman Challenge Robots",
-        caption: "Assembly-focused view emphasising packaging, access, and prototype fit-up."
+        alt: "Stepper motors on the plywood base.",
+        caption: "Stepper motors on the plywood base."
       },
       {
         src: "assets/images/projects/warman-attempts/repo/render/2024/Chassis 2 did not work.png",
-        alt: "Diagnostics and lessons-learned layout for Warman Challenge Robots",
-        caption: "Failure review board documenting geometry problems, maintenance pain points, and iteration notes."
+        alt: "The third chassis, which did not work.",
+        caption: "The third chassis, which did not work."
       }
     ],
     lessonsLearned: [
-      "The 2023 entry did not work at all, because its subsystems came together far too late.",
-      "The main lesson was project management: bring the subsystems together early instead of finishing each one in isolation.",
-      "The first attempt showed that my design skills, not only my time, were the limit. That is why I took on the Test-Bench Vehicle before trying again.",
-      "Building mainly from plywood, with less 3D printing, worked in my favour at uni.",
-      "CAD confidence is not the same as prototype confidence. Real assembly revealed fastening, stiffness and access problems that were easy to miss on screen."
+      "The first robot did not work at all, because its parts came together far too late.",
+      "Bring everything together early instead of finishing each piece on its own.",
+      "My design skills were the limit, not only my time. That is why I built the Test-Bench Vehicle before trying again.",
+      "Plywood with less 3D printing worked in my favour at uni.",
+      "A part that works in CAD is not a part that works. Assembly showed fastening, stiffness and access problems I had missed."
     ],
     futureWork: [
-      "Convert the archive into a more formal year-by-year attempt log with clearer subsystem comparisons.",
-      "Add measured test notes and controlled performance comparisons for future mechanisms.",
-      "Develop a stronger reusable architecture for chassis mounting, wiring, and service access."
+      "Compare the attempts year by year.",
+      "Test the next mechanism properly and write the numbers down."
     ],
-    relatedProjects: ["test-bench-vehicle", "robo-arm"]
+    relatedProjects: [
+      "test-bench-vehicle",
+      "robo-arm"
+    ]
   },
   {
     slug: "mecanum-wheel-study",
@@ -223,12 +224,17 @@ export const allProjects = [
     ],
     featured: true,
     title: "Mecanum Wheel Study",
-    subtitle:
-      "An open-source exploration of low-cost, 3D-printable mecanum wheels designed to make holonomic robotics more accessible to students, hobbyists, and educators.",
+    subtitle: "A mecanum wheel you can print yourself, for the cost of filament and a bag of M3 screws.",
     year: "2025-2026",
-    status: "Open study, first print of the rebuild done",
+    status: "Hub printed, rollers need a reprint",
     projectType: "Solo",
-    tags: ["Robotics", "3D Printing", "Mechanisms", "Open Source", "CAD"],
+    tags: [
+      "Robotics",
+      "3D Printing",
+      "Mechanisms",
+      "Open Source",
+      "CAD"
+    ],
     thumbnail: "assets/images/projects/mecanum-wheel-study/cad/wheel-assembly-latest-iso.png",
     heroImage: "assets/images/projects/mecanum-wheel-study/cad/wheel-assembly-latest-iso.png",
     cardImages: [
@@ -238,84 +244,65 @@ export const allProjects = [
       "assets/images/projects/mecanum-wheel-study/cad/part-hi5-iso.png",
       "assets/images/projects/mecanum-wheel-study/cad/wheel-assembly-earlier-iso.png"
     ],
-    summary:
-      "An iterative, tolerance-aware mecanum wheel project focused on affordability, reproducibility, and educational value using printable components and open documentation.",
+    summary: "I could not afford the $90 set my class was buying, so I designed a mostly printable wheel that students can make themselves.",
     overview: [
-      "When I took the subject that used mecanum wheels, I could not afford a set, while most of the class bought theirs for about $90 AUD for four. This study is my answer to that: a mostly printable wheel that a student can make for the cost of filament and a bag of M3 screws.",
-      "The work focuses on the geometry and manufacturing realities that matter for small-scale access: roller alignment, bearing support, print orientation, part count, assembly repeatability, and how much tolerance variation the design can tolerate before performance degrades noticeably."
+      "When I took the subject that used mecanum wheels, I could not afford a set. Most of the class bought theirs for about $90 AUD for four. This is my answer to that: a mostly printable wheel, with the files open for anyone to use.",
+      "One wheel is two hub plates and eight rollers. All ten parts fit on a single print plate."
     ],
     problem: [
-      "Holonomic drivetrains are attractive for robotics education because they create immediately interesting motion behaviour, but the hardware cost often becomes the barrier. I was on the wrong side of that barrier when I did the subject.",
-      "The challenge was to design a wheel that is open, printable, and realistic to build with common student-level tools while still making the engineering tradeoffs visible and worth learning from."
+      "Mecanum wheels let a robot drive sideways, which makes them a great thing to learn with, but the price keeps students out.",
+      "I wanted a wheel that prints on a normal student printer and goes together with ordinary tools."
     ],
     role: [
-      "CAD design of wheel architecture and roller geometry",
-      "Tolerance strategy for printable parts and fastened assemblies",
-      "Open-source documentation structure and file organisation",
-      "Test planning for future validation rounds"
+      "Designed the wheel, hub and rollers in SolidWorks",
+      "Worked out the roller shape and clearances for printed parts",
+      "Printed and checked the first set",
+      "Put the files, notes and a geometry calculator online"
     ],
     process: [
       {
-        title: "Geometry study",
-        body:
-          "The wheel started as a geometry problem: roller angle, hub packaging, bearing support, and how to preserve consistent contact while keeping the design printable in smaller machines."
+        title: "Working out the geometry",
+        body: "It started as a geometry problem: the roller angle, how the rollers are held, and keeping one roller in contact with the floor as the next takes over. The <a href=\"mecanum-geometry.html\">calculator</a> lets you try your own sizes.",
+        figure: "assets/images/projects/mecanum-wheel-study/repo/images/roller-profile-45deg-geometry.png"
       },
       {
-        title: "Tolerance-aware redesign",
-        body:
-          "Early assumptions around nominal dimensions were revised to account for print variability, fastener clearances, and assembly friction. The design intentionally moved toward features that were more forgiving in student-level printing conditions."
-      },
-      {
-        title: "Educational packaging",
-        body:
-          "The repository structure and case-study framing were treated as part of the project. The goal was not only to publish files, but to make the wheel understandable and reproducible for others."
+        title: "Making it printable",
+        body: "Printed parts never come out at exactly the size you drew. I loosened the fits that did not matter and kept the ones that hold the rollers in line.",
+        figure: "assets/images/projects/mecanum-wheel-study/repo/images/roller-mount-clearance-measurement.png"
       },
       {
         title: "November 2026 rebuild",
-        body:
-          "The wheel was remodelled in SolidWorks with a cleaner design tree, so the roller, hub and mounting features are easier to change. The newest assembly in the repository is this iteration.",
-        figure: "assets/images/projects/mecanum-wheel-study/cad/wheel-assembly-latest-iso.png"
+        body: "I remodelled the wheel in SolidWorks with fewer operations, so the roller, hub and mounts are easier to change.",
+        figure: "assets/images/projects/mecanum-wheel-study/cad/wheel-assembly-latest-front.png"
       },
       {
-        title: "Bolted hub and first print of the rebuild",
-        body:
-          "The hub plate gained four raised bosses around the square drive bore, and four bolts through them now hold the two plates together. One wheel is two hub plates and eight rollers, and all ten parts fit on a single print plate.",
-        figure: "assets/images/projects/mecanum-wheel-study/print/bambu-plate-hub-plates-and-rollers.png"
+        title: "Bolting it together",
+        body: "The hub plate gained four raised bosses around the square drive bore. Four bolts through them hold the two plates together.",
+        figure: "assets/images/projects/mecanum-wheel-study/cad/part-hi4-front.png"
       },
       {
-        title: "First print result",
-        body:
-          "The first plate finished on 20 November 2026. Both hub plates printed, with the bosses, tabs and square bore all formed. The rollers failed: they were printed standing on end, and came out stringy with uneven ends, so they are not usable yet. The rollers need a different print setup before the wheel can be assembled.",
-        figure: "assets/images/projects/mecanum-wheel-study/print/first-print-hub-plates-and-rollers.jpg"
+        title: "First print",
+        body: "The first plate finished on 20 November 2026. Both hub plates came out well. The rollers failed: they were printed standing on end and came out stringy with uneven ends, so I need a different print setup before I can assemble the wheel.",
+        figure: "assets/images/projects/mecanum-wheel-study/print/first-print-hub-plates-and-rollers.webp"
       }
     ],
     technicalHighlights: [
       {
-        title: "Roller and hub tolerancing",
-        body:
-          "A core focus was identifying where dimensional looseness was acceptable and where it would directly affect roller motion or wheel tracking. That led to a more deliberate split between cosmetic geometry and critical alignment features."
+        title: "Where the fit matters",
+        body: "Roller clearance and alignment decide whether the wheel rolls properly, so those dimensions are tight. Everything cosmetic is allowed to vary.",
+        figure: "assets/images/projects/mecanum-wheel-study/cad/wheel-assembly-latest-right.png"
       },
       {
-        title: "Affordability through part strategy",
-        body:
-          "The design tries to reduce specialised components and keep fabrication approachable. Lower cost only matters if the assembly remains teachable and realistically buildable."
-      },
-      {
-        title: "Grip on printed rollers",
-        body:
-          "Hard printed rollers slip on smooth floors. The rollers are meant to be covered in heat-shrink tubing, or a similar sleeve, to give them grip. Anyone who would rather not sleeve them can texture the roller surface in the print instead."
-      },
-      {
-        title: "Open-source value",
-        body:
-          "The wheel is framed as an engineering learning tool. The archive shows the reasoning behind design changes so future contributors can improve it rather than simply downloading an STL and guessing how it evolved."
+        title: "Grip",
+        body: "Hard printed rollers slip on smooth floors. The plan is to cover them in heat-shrink tubing, or print a texture into the surface instead.",
+        figure: "assets/images/projects/mecanum-wheel-study/cad/wheel-part-iso.png"
       }
     ],
     tools: [
       "SolidWorks",
-      "GitHub",
       "FDM 3D printing",
-      "Calipers and fit-check testing"
+      "Calipers",
+      "GitHub"
     ],
     links: {
       repo: "https://github.com/John-A-Chen/MechanumWheelStudy",
@@ -324,7 +311,10 @@ export const allProjects = [
       print: "https://github.com/John-A-Chen/MechanumWheelStudy/tree/main/print",
       docs: "https://github.com/John-A-Chen/MechanumWheelStudy#readme",
       media: "https://github.com/John-A-Chen/MechanumWheelStudy/tree/main/images",
-      tool: { href: "mecanum-geometry.html", label: "Open Geometry Calculator" }
+      tool: {
+        href: "mecanum-geometry.html",
+        label: "Open Geometry Calculator"
+      }
     },
     gallery: [
       {
@@ -384,7 +374,7 @@ export const allProjects = [
         source: "screenshot"
       },
       {
-        src: "assets/images/projects/mecanum-wheel-study/print/first-print-hub-plates-and-rollers.jpg",
+        src: "assets/images/projects/mecanum-wheel-study/print/first-print-hub-plates-and-rollers.webp",
         alt: "First print of the rebuilt wheel: two hub plates and eight rollers on a desk mat",
         caption: "First print of the rebuild. The two hub plates printed; the rollers came out stringy and uneven and need reprinting.",
         group: "Printing",
@@ -406,19 +396,21 @@ export const allProjects = [
       }
     ],
     lessonsLearned: [
-      "I recently remodelled the wheel with fewer CAD operations. The new part is cleaner and easier to make.",
-      "The hardest parts were roller clearance and finding fasteners long enough for the assembly."
+      "Fewer CAD operations made a cleaner part that is easier to change.",
+      "The hardest parts were roller clearance and finding fasteners long enough for the assembly.",
+      "Printing a roller on its end does not work, at least not with my setup."
     ],
     futureWork: [
-      "Reprint the rollers with a setup that holds them down, such as a brim or a different orientation, since the first set failed.",
-      "Assemble the wheel and run a roll test. The profile is now circular, so it should roll smoothly.",
-      "Add photos of the assembled wheel.",
-      "Propose that the university sells printed sets cheaply from its printer farm, so students who cannot print their own are not priced out. The files stay open for anyone who can.",
-      "Complete repeated print-and-test cycles using multiple printers and materials to validate the tolerance assumptions.",
-      "Measure practical drivetrain behaviour under load to compare the printable design against commercial wheels.",
-      "Add assembly documentation and troubleshooting notes targeted at first-time student builders."
+      "Reprint the rollers with a brim or lying down.",
+      "Assemble the wheel, take photos and run a roll test.",
+      "Compare it with a commercial wheel under load.",
+      "Write an assembly guide for first-time builders.",
+      "Ask the university about selling printed sets cheaply from its printer farm, for students who cannot print their own."
     ],
-    relatedProjects: ["test-bench-vehicle", "robo-arm"]
+    relatedProjects: [
+      "test-bench-vehicle",
+      "robo-arm"
+    ]
   },
   {
     slug: "robo-arm",
@@ -485,7 +477,7 @@ export const allProjects = [
       {
         title: "One actuator, three joints",
         body: "Two crossed four-bars carry the knuckle's movement to the other joints. <a href=\"robo-arm/design.html#mechanism\">See how it moves</a>, or <a href=\"four-bar.html\">tune each link in the calculator</a>.",
-        figure: "assets/images/projects/robo-arm/analysis/finger-section.gif"
+        figure: "assets/images/projects/robo-arm/analysis/finger-section-loop.webp"
       },
       {
         title: "The pins break first",
@@ -512,8 +504,14 @@ export const allProjects = [
       print: "https://github.com/John-A-Chen/Robo-Arm/tree/main/stl",
       docs: "https://github.com/John-A-Chen/Robo-Arm/tree/main/docs",
       media: null,
-      tool: { href: "robo-arm/design.html", label: "Read the design write-up" },
-      calculator: { href: "four-bar.html", label: "Tune the finger yourself" }
+      tool: {
+        href: "robo-arm/design.html",
+        label: "Read the design write-up"
+      },
+      calculator: {
+        href: "four-bar.html",
+        label: "Tune the finger yourself"
+      }
     },
     gallery: [
       {
@@ -531,7 +529,7 @@ export const allProjects = [
         source: "render"
       },
       {
-        src: "assets/images/projects/robo-arm/analysis/finger-section.gif",
+        src: "assets/images/projects/robo-arm/analysis/finger-section-loop.webp",
         alt: "Half-section of the finger opening and closing",
         caption: "Half section of the index finger, drawn from the CAD meshes and the linkage solution.",
         group: "Analysis",
@@ -657,19 +655,19 @@ export const allProjects = [
         source: "cad-render"
       },
       {
-        src: "assets/images/projects/robo-arm/repo/docs/GEN1 compare GEN2.jpg",
-        alt: "Four-Bar Robot Hand assembly render",
-        caption: "Generation overview render showing the lightweight arm architecture and linkage placement."
+        src: "assets/images/projects/robo-arm/repo/docs/GEN1 compare GEN2.webp",
+        alt: "First and second printed fingers, with the four-bar marked.",
+        caption: "First and second printed fingers, with the four-bar marked."
       },
       {
-        src: "assets/images/projects/robo-arm/repo/docs/GEN2 Extended.jpg",
-        alt: "Four-bar linkage geometry study for the robot hand",
-        caption: "Mechanism study focused on leverage management and actuator efficiency through the motion range."
+        src: "assets/images/projects/robo-arm/repo/docs/GEN2 Extended.webp",
+        alt: "Second printed finger, straight.",
+        caption: "Second printed finger, straight."
       },
       {
         src: "assets/images/projects/robo-arm/repo/docs/progress check.png",
-        alt: "Comparison between Gen 1 and Gen 2 hand designs",
-        caption: "Side-by-side comparison used to evaluate whether the revised geometry improved the design goals."
+        alt: "Sketch comparing cable routing and motor count with another hand.",
+        caption: "Sketch comparing cable routing and motor count with another hand."
       }
     ],
     lessonsLearned: [
@@ -683,18 +681,26 @@ export const allProjects = [
       "Print the hand and measure its joint angles and fingertip load against the paper.",
       "Wire the actuators to an ESP32 with fingertip switches so each finger stops on contact."
     ],
-    relatedProjects: ["mecanum-wheel-study", "warman-attempts"]
+    relatedProjects: [
+      "mecanum-wheel-study",
+      "warman-attempts"
+    ]
   },
   {
     slug: "test-bench-vehicle",
     featured: false,
     title: "Test-Bench Vehicle",
-    subtitle:
-      "A compact experimental vehicle platform built for autonomous systems testing, modular sensor mounting, and rapid demonstration work.",
+    subtitle: "A small car for testing self-driving sensors, designed in four days and built in two and a half.",
     year: "2024",
-    status: "Prototype platform",
+    status: "Shown at UTS Tech Fest 2024",
     projectType: "Project",
-    tags: ["Autonomy", "Robotics", "Rapid Prototyping", "Testing", "Team Project"],
+    tags: [
+      "Autonomy",
+      "Robotics",
+      "Rapid Prototyping",
+      "Testing",
+      "Team Project"
+    ],
     thumbnail: "assets/images/projects/test-bench-vehicle/cad/chassis-7-iso.png",
     heroImage: "assets/images/projects/test-bench-vehicle/cad/chassis-7-iso.png",
     cardImages: [
@@ -705,61 +711,55 @@ export const allProjects = [
       "assets/images/projects/test-bench-vehicle/cad/steering-linkage-iso.png",
       "assets/images/projects/test-bench-vehicle/cad/wheel-mount-iso.png"
     ],
-    summary: "Designed in four days and built in two and a half for UTS Tech Fest 2024, as a platform to carry the autonomous sensor suite before the team had a software stack to run on it.",
+    summary: "A small car to carry the team's autonomous sensors. I designed it in four days and we built it in two and a half, in time for UTS Tech Fest 2024.",
     overview: [
-      "The Test-Bench Vehicle was developed as a compact platform for early autonomous systems work and TechFest-style demonstration use. The emphasis was on rapid integration and iteration rather than a final polished vehicle architecture.",
-      "That made packaging and modularity more important than cosmetic finish. The platform needed to accept sensors, tolerate rework, and provide a reasonable mechanical base for experimentation without becoming a long, fragile custom build."
+      "A small four-wheeled car made to carry the sensors for UTS Motorsports Autonomous. It has a square-tube frame on a plywood base, with steering and a tall mount for the sensors.",
+      "It was finished before the team had software to run on it, so its first job was the Tech Fest stand."
     ],
     problem: [
-      "Early autonomy experiments often stall because there is no practical hardware platform that is simple enough to build quickly but flexible enough to support changing sensors and electronics.",
-      "This project addressed that gap by creating a vehicle that could be assembled fast, demonstrated publicly, and then reused for future integration work rather than treated as a one-off demo object."
+      "The team needed something small to try sensors and electronics on before risking a full-size car.",
+      "Tech Fest was about a week away, so it had to be quick to build and easy to change."
     ],
     role: [
-      "Vehicle architecture and modular platform thinking",
-      "Mechanical packaging and mount planning",
-      "Build notes and rapid integration support",
-      "Documentation of prototype constraints and team-facing next steps"
+      "Designed the vehicle in SolidWorks",
+      "Planned how each part mounts to the base",
+      "Helped the team build it",
+      "Wrote up the build and what to change"
     ],
     process: [
       {
-        title: "Platform scoping for speed",
-        body:
-          "The project started by defining what had to be possible immediately: fast assembly, sensor mounting, stable demonstration behaviour, and room to iterate. That kept the first build intentionally compact and practical."
+        title: "Four days of CAD",
+        body: "I kept it to what had to work on the day: a frame that goes together fast, steering, and somewhere to put the sensors.",
+        figure: "assets/images/projects/test-bench-vehicle/cad/chassis-7-front.png"
       },
       {
-        title: "Mounting and access planning",
-        body:
-          "Sensor locations, electronics access, and structural attachment points were treated as first-order concerns. The platform needed to support change without forcing a full mechanical redesign every time a subsystem moved."
+        title: "Steering",
+        body: "A simple linkage in the middle connects to both steered wheels.",
+        figure: "assets/images/projects/test-bench-vehicle/cad/steering-linkage-iso.png"
       },
       {
-        title: "Prototype-first team context",
-        body:
-          "Because the vehicle existed in a broader team and demonstration context, the build notes focused on handoff value as much as design value. Clear mounts, clear access, and clear documentation mattered."
+        title: "Two and a half days of building",
+        body: "We built it as a team on the workshop floor. The order things went together was the hardest part to get right.",
+        figure: "assets/images/projects/test-bench-vehicle/repo/1719583870771.jpg"
       }
     ],
     technicalHighlights: [
       {
-        title: "Rapid platform architecture",
-        body:
-          "The chassis was designed as a test platform first. That meant accepting tradeoffs in finish and refinement so integration speed, modularity, and field-service practicality stayed high."
+        title: "Everything bolts to the base",
+        body: "Most of the design was deciding how each part mounts to the base board, and whether it should be plywood or acrylic. Parts can be moved without redesigning the car.",
+        figure: "assets/images/projects/test-bench-vehicle/cad/chassis-7-top.png"
       },
       {
-        title: "Sensor mounting as a design driver",
-        body:
-          "Rather than adding sensors at the end, their mechanical needs shaped the platform layout. This improved test readiness and made future autonomous work easier to stage."
-      },
-      {
-        title: "Reusable prototype value",
-        body:
-          "A good test platform is useful even after the demo. The project was framed to keep the vehicle relevant for follow-on experiments rather than locking it to one event scenario."
+        title: "Sensors first",
+        body: "The sensors set the layout instead of being added at the end. That is why there is a tall mount at one end.",
+        figure: "assets/images/projects/test-bench-vehicle/cad/chassis-7-right.png"
       }
     ],
     tools: [
       "SolidWorks",
-      "GitHub",
-      "Rapid prototyping",
-      "Workshop fabrication",
-      "System integration testing"
+      "Laser cutting",
+      "3D printing",
+      "Workshop tools"
     ],
     links: {
       repo: "https://github.com/John-A-Chen/Test-Bench-Vehicle",
@@ -771,97 +771,107 @@ export const allProjects = [
     },
     gallery: [
       {
+        src: "assets/images/projects/test-bench-vehicle/repo/1719583870771.jpg",
+        alt: "Building it with the team.",
+        caption: "Building it with the team."
+      },
+      {
+        src: "assets/images/projects/test-bench-vehicle/repo/1719122140949.jpg",
+        alt: "Wiring it up.",
+        caption: "Wiring it up."
+      },
+      {
         src: "assets/images/projects/test-bench-vehicle/cad/chassis-7-iso.png",
-        alt: "Chassis 7, isometric view",
-        caption: "Chassis 7, isometric view.",
+        alt: "The final chassis.",
+        caption: "The final chassis.",
         group: "CAD views",
         source: "cad-render"
       },
       {
         src: "assets/images/projects/test-bench-vehicle/cad/chassis-7-front.png",
-        alt: "Chassis 7, front view",
-        caption: "Chassis 7, front view.",
+        alt: "Front, with the sensor mount on top.",
+        caption: "Front, with the sensor mount on top.",
         group: "CAD views",
         source: "cad-render"
       },
       {
         src: "assets/images/projects/test-bench-vehicle/cad/chassis-7-top.png",
-        alt: "Chassis 7, top view",
-        caption: "Chassis 7, top view.",
+        alt: "From above.",
+        caption: "From above.",
         group: "CAD views",
         source: "cad-render"
       },
       {
         src: "assets/images/projects/test-bench-vehicle/cad/chassis-7-right.png",
-        alt: "Chassis 7, right view",
-        caption: "Chassis 7, right view.",
+        alt: "From the side.",
+        caption: "From the side.",
         group: "CAD views",
         source: "cad-render"
       },
       {
         src: "assets/images/projects/test-bench-vehicle/cad/frame-iso.png",
-        alt: "Frame, isometric view",
-        caption: "Frame, isometric view.",
+        alt: "The frame.",
+        caption: "The frame.",
         group: "Sub-assemblies and parts",
         source: "cad-render"
       },
       {
         src: "assets/images/projects/test-bench-vehicle/cad/frontside-iso.png",
-        alt: "Frontside, isometric view",
-        caption: "Frontside, isometric view.",
+        alt: "Front wheels and their mounts.",
+        caption: "Front wheels and their mounts.",
         group: "Sub-assemblies and parts",
         source: "cad-render"
       },
       {
         src: "assets/images/projects/test-bench-vehicle/cad/rear-assembly-iso.png",
-        alt: "Rear assembly, isometric view",
-        caption: "Rear assembly, isometric view.",
+        alt: "Rear plywood assembly.",
+        caption: "Rear plywood assembly.",
         group: "Sub-assemblies and parts",
         source: "cad-render"
       },
       {
         src: "assets/images/projects/test-bench-vehicle/cad/steering-linkage-iso.png",
-        alt: "Steering linkage, isometric view",
-        caption: "Steering linkage, isometric view.",
+        alt: "Steering linkage.",
+        caption: "Steering linkage.",
         group: "Sub-assemblies and parts",
         source: "cad-render"
       },
       {
         src: "assets/images/projects/test-bench-vehicle/cad/wheel-mount-iso.png",
-        alt: "Wheel mount, isometric view",
-        caption: "Wheel mount, isometric view.",
+        alt: "Wheel mount.",
+        caption: "Wheel mount.",
         group: "Sub-assemblies and parts",
         source: "cad-render"
       },
       {
         src: "assets/images/projects/test-bench-vehicle/repo/1719583874326.jpg",
-        alt: "Compact test-bench vehicle chassis view",
-        caption: "Chassis view showing the vehicle as a modular autonomous systems test platform."
+        alt: "At the Tech Fest stand.",
+        caption: "At the Tech Fest stand."
       },
       {
         src: "assets/images/projects/test-bench-vehicle/repo/STEERING.webp",
-        alt: "Sensor mounting study for test-bench vehicle",
-        caption: "Sensor mounting and electronics access study for fast iteration and public demonstration readiness."
+        alt: "Steering moving in SolidWorks.",
+        caption: "Steering moving in SolidWorks."
       },
       {
         src: "assets/images/projects/test-bench-vehicle/repo/image (2).jpg",
-        alt: "Build notes and prototype workflow for test-bench vehicle",
-        caption: "Build narrative board showing rapid development, team context, and likely future integration paths."
+        alt: "Frame and steering in CAD.",
+        caption: "Frame and steering in CAD."
       }
     ],
     lessonsLearned: [
-      "I designed the whole vehicle in four days and it was built in two and a half, in time for Tech Fest 2024.",
-      "Everything was mounted, but the platform was built before the team had a software stack to run on it.",
-      "With under a week from start to finish, assembly order was the hardest thing to get right.",
-      "Most of the design decisions were about how parts mount to the base board and which material to use for each, plywood or acrylic."
+      "With under a week from start to finish, assembly order matters more than any single part.",
+      "Everything was mounted, but the car was ready before the team had software for it."
     ],
     futureWork: [
       "Rebuild it almost entirely from 3D-printed parts.",
-      "Expand the sensor stack and improve wiring/electronics integration for repeated autonomous experiments.",
-      "Refine the platform into a more durable second-generation chassis while preserving mounting flexibility.",
-      "Develop a cleaner validation workflow for perception, control, and field testing on the vehicle."
+      "Tidy the wiring and add more sensors.",
+      "Make the chassis stiffer but keep the mounts movable."
     ],
-    relatedProjects: ["mecanum-wheel-study", "warman-attempts"]
+    relatedProjects: [
+      "mecanum-wheel-study",
+      "warman-attempts"
+    ]
   },
   {
     slug: "helical-heat-exchanger",
@@ -1038,8 +1048,8 @@ export const allProjects = [
     status: "Active mechanical study",
     projectType: "Solo",
     tags: ["Mechanisms", "CAD", "Iris Design", "Prototyping", "Documentation"],
-    thumbnail: "assets/images/projects/camera-study/repo/docs/lens.png",
-    heroImage: "assets/images/projects/camera-study/repo/docs/lens2.png",
+    thumbnail: "assets/images/projects/camera-study/repo/docs/lens.webp",
+    heroImage: "assets/images/projects/camera-study/repo/docs/lens2.webp",
     summary:
       "An open study documenting blade geometry, pivot placement, friction considerations, and actuation behaviour in mechanical iris systems inspired by film camera internals.",
     overview: [
@@ -1106,12 +1116,12 @@ export const allProjects = [
     },
     gallery: [
       {
-        src: "assets/images/projects/camera-study/repo/docs/lens.png",
+        src: "assets/images/projects/camera-study/repo/docs/lens.webp",
         alt: "Camera Study mechanical overview board",
         caption: "Mechanism breakdown of iris blades, pivots, and ring actuation architecture."
       },
       {
-        src: "assets/images/projects/camera-study/repo/docs/lens2.png",
+        src: "assets/images/projects/camera-study/repo/docs/lens2.webp",
         alt: "Camera Study assembly and motion layout",
         caption: "Assembly-focused view highlighting blade interactions, sequence, and aperture behaviour."
       },
@@ -1335,10 +1345,9 @@ export const allProjects = [
     course: "41013 Industrial Robotics",
     featured: true,
     title: "MATLAB Welding Robot",
-    subtitle:
-      "A MATLAB-based dual-robot welding cell simulation developed for 41013 Industrial Robotics and extended for 41014 Sensors and Controls with camera-guided control studies.",
+    subtitle: "Two simulated robot arms welding together: one holds the heavy part, the other welds it.",
     year: "2024",
-    status: "Course project archive",
+    status: "Finished, simulation only",
     projectType: "Project",
     tags: [
       "MATLAB",
@@ -1349,15 +1358,14 @@ export const allProjects = [
     ],
     thumbnail: "https://img.youtube.com/vi/RnitCm5TBhw/hqdefault.jpg",
     heroImage: "https://img.youtube.com/vi/qjHxWVd3D6w/hqdefault.jpg",
-    summary:
-      "A team-built simulation coordinating a heavy-workpiece manipulator and a UR3e welding arm with IK, RMRC + damped least squares, UI-driven operation modes, and ellipsoid-based collision checks.",
+    summary: "A team simulation of a welding cell in MATLAB. A large KUKA arm holds the work while a UR3e welds it, with collision checks and a manual mode.",
     overview: [
-      "The repository contains iterative MATLAB development for a heavy-workpiece and welding-cell simulation using Robotics Toolbox style models. Core classes (`A2.m`, `A230.m`, `A2J2.m`) orchestrate scene setup, robot instantiation, free-joint control, and automated motion sequences.",
-      "The work spans two courses. In 41013 Industrial Robotics, the focus is coordinated welding trajectories, inverse kinematics, and robot motion control. In 41014 Sensors and Controls for Mechatronic Systems, the repo extends into camera-centric experiments such as `VideoServoingLab8.m` using a central-camera model and image-based visual servoing workflow. Demo videos used in this archive: https://youtu.be/RnitCm5TBhw, https://youtu.be/qjHxWVd3D6w, and https://youtu.be/nlIlINuIPB4."
+      "A simulated welding cell for 41013 Industrial Robotics. A large KUKA arm holds a heavy workpiece and a smaller UR3e follows the weld line. You can watch the <a href=\"https://youtu.be/RnitCm5TBhw\" target=\"_blank\" rel=\"noopener\">final video</a> or the <a href=\"https://youtu.be/qjHxWVd3D6w\" target=\"_blank\" rel=\"noopener\">team video</a>.",
+      "I came back to it for 41014 Sensors and Controls, where we used a camera to guide a Dobot Magician arm."
     ],
     problem: [
-      "Manual welding of large components is safety-critical and physically demanding, especially around heat, fumes, and line-of-sight constraints. The project explored how a coordinated robot pair can reduce operator exposure while preserving path quality.",
-      "From a controls perspective, the challenge was to generate smooth tool trajectories while avoiding poor Jacobian conditioning and handling obstacle-aware operation in the same workspace."
+      "Welding large parts by hand is hot, heavy and dangerous. We wanted to see how two robots could share the job and keep people away from it.",
+      "The hard part was moving both arms smoothly in the same space without hitting anything."
     ],
     role: [
       "Built the simulation environment and the mesh models",
@@ -1367,54 +1375,48 @@ export const allProjects = [
     ],
     process: [
       {
-        title: "Model and scene integration",
-        body:
-          "Robot models (`UR3e.m`, `KukaTitan.m`, `NachiMZ04.m`, `LinearNachiMZ04.m`) were assembled into a common scene with textured floor/walls and PLY assets for environment and tooling."
+        title: "Building the cell",
+        body: "I modelled the room, bench and tools as meshes, and set up each robot from its joint dimensions (DH parameters).",
+        figure: null
       },
       {
-        title: "Control pipeline refinement",
-        body:
-          "Early standalone scripts (`A1mess*`, `RMRC*`) were consolidated into class-based flows (`A2*`) that support repeatable UI entry points for free-joint control, scripted welding sequence, and controller-based Cartesian jogging."
+        title: "Moving the arms",
+        body: "Both arms follow planned paths using resolved motion rate control: work out how fast the tool should move, then how fast each joint has to turn to do it.",
+        figure: null
       },
       {
-        title: "Trajectory and singularity handling",
-        body:
-          "RMRC loops were implemented for both robot arms with manipulability checks and damped least-squares inverse Jacobians to reduce instability near singular configurations."
+        title: "From scripts to one program",
+        body: "It started as a pile of separate scripts. We pulled them into a few classes, so one window can run the weld, move the joints by hand or stop everything.",
+        figure: null
       },
       {
-        title: "Collision and sensing extensions",
-        body:
-          "Obstacle interaction was approximated by transforming link point-cloud segments through each joint frame and testing algebraic distance against ellipsoids. Separate visual-servoing scripts explored camera feedback control for sensor-focused coursework."
+        title: "Adding a camera",
+        body: "For Sensors and Controls, we worked out where the camera sits relative to the tool on a Dobot Magician (hand-eye calibration), then tracked a pattern to guide the arm. There is <a href=\"https://youtu.be/nlIlINuIPB4\" target=\"_blank\" rel=\"noopener\">a video of it working</a>.",
+        figure: "https://img.youtube.com/vi/nlIlINuIPB4/hqdefault.jpg"
       }
     ],
     technicalHighlights: [
       {
-        title: "Dual-arm RMRC workflow",
-        body:
-          "`A2.m` and `A230.m` compute end-effector trajectories, solve initial IK with `ikcon`, and step joint states via Jacobian-based velocity mapping for both UR3e and KUKA branches."
+        title: "Staying out of trouble",
+        body: "Near some poses, a small tool movement needs a huge joint speed. The code watches for these and damps the motion (damped least squares) so the arm slows down instead of jumping.",
+        figure: null
       },
       {
-        title: "Manual and joystick control interfaces",
-        body:
-          "The project exposes uicontrol sliders for direct joint manipulation and includes joystick-based Cartesian updates (`vrjoystick`) for interactive testing and demonstration."
+        title: "Collision checks",
+        body: "Each link is turned into a cloud of points and checked against ellipsoids around the obstacles. Any point inside one counts as a hit.",
+        figure: null
       },
       {
-        title: "Collision approximation with ellipsoids",
-        body:
-          "Link geometry is sampled/updated per transform, then checked against obstacle ellipsoids using algebraic distance tests to flag points inside exclusion volumes."
-      },
-      {
-        title: "Sensor-and-controls crossover",
-        body:
-          "`VideoServoingLab8.m` adds an image-based visual-servoing path using a central camera model, visual Jacobian (`visjac_p`), and robot Jacobian inversion for camera-to-joint control."
+        title: "Driving it by hand",
+        body: "Sliders move each joint, and a game controller moves the tool directly. There is also an E-stop.",
+        figure: null
       }
     ],
     tools: [
       "MATLAB",
-      "Peter Corke Robotics Toolbox ecosystem",
-      "SerialLink / Link kinematics",
-      "PLY-based geometry assets",
-      "MATLAB UI controls and joystick input"
+      "Robotics Toolbox (Peter Corke)",
+      "Game controller input",
+      "Dobot Magician"
     ],
     links: {
       repo: "https://github.com/John-A-Chen/MATLAB-Welding-Robot",
@@ -1427,107 +1429,111 @@ export const allProjects = [
     gallery: [
       {
         src: "https://img.youtube.com/vi/RnitCm5TBhw/hqdefault.jpg",
-        alt: "MATLAB Welding Robot 41013 final video thumbnail",
-        caption: "41013 final video thumbnail."
+        alt: "Still from the video.",
+        caption: "Still from the video."
       },
       {
         src: "https://img.youtube.com/vi/qjHxWVd3D6w/hqdefault.jpg",
-        alt: "MATLAB Welding Robot team video thumbnail",
-        caption: "Team welding video thumbnail (Chris, Guy, John)."
+        alt: "Still from the video.",
+        caption: "Still from the video."
       },
       {
         src: "https://img.youtube.com/vi/nlIlINuIPB4/hqdefault.jpg",
-        alt: "MATLAB Welding Robot sensors and controls video thumbnail",
-        caption: "41014 hand-eye calibration and visual-servoing video thumbnail."
+        alt: "Still from the video.",
+        caption: "Still from the video."
       }
     ],
     lessonsLearned: [
-      "Class-based orchestration made the large collection of scripts much easier to run and extend than ad-hoc one-off files.",
-      "Damped least squares and manipulability checks are essential for robust RMRC in mixed-geometry robot setups.",
-      "Clear UI pathways (free control, sequence, E-stop, controller mode) materially improved demo reliability under assignment time pressure.",
-      "The welding cell ran in simulation only.",
-      "The Sensors and Controls extension was about hand-eye calibration: establishing the spatial relationship between a camera and the end effector of a Dobot Magician, then tracking a pattern to guide the robot.",
+      "Pulling the scripts into classes made everything easier to run and change.",
+      "Damping near awkward poses is not optional once two different arms share a cell.",
+      "A clear set of buttons made the demo much more reliable under time pressure.",
       "Hand-eye calibration was the hardest part to get working."
     ],
     futureWork: [
-      "Complete the repository rename and add a top-level README that maps primary entry scripts and dependencies.",
-      "Consolidate legacy script variants into a cleaner folder hierarchy (`models`, `controllers`, `demos`, `experiments`).",
-      "Add repeatable validation plots for path error, joint limits, and collision-margin metrics."
+      "Plot path error, joint limits and collision margins, so the results can be checked.",
+      "It ran in simulation only. I would like to try the same paths on a real arm."
     ],
-    relatedProjects: ["robo-arm", "solid-connections", "forestguard"]
+    relatedProjects: [
+      "robo-arm",
+      "solid-connections",
+      "forestguard"
+    ]
   },
   {
     slug: "holoassist",
     course: "41069 Robotics Studio 2",
     featured: true,
     title: "HoloAssist",
-    subtitle:
-      "An XR-based human-robot collaboration framework connecting Quest teleoperation, ROS 2 perception, RealSense AprilTag cube tracking, UR3e/RG2 control, MoveIt, and dashboard monitoring.",
+    subtitle: "Control a real robot arm from a Quest headset, while a camera tracks the cubes it picks up.",
     year: "2025-2026",
-    status: "RS2 final project archive",
+    status: "Demoed at UTS Tech Fest",
     projectType: "Project",
-    tags: ["ROS 2", "XR", "Perception", "MoveIt", "Team Project"],
-    thumbnail: "https://john-a-chen.github.io/HoloAssist/screenshots/rviz_cubes.png",
-    heroImage: "https://john-a-chen.github.io/HoloAssist/screenshots/quest_ar_overlay.png",
-    summary:
-      "A team-built HRI platform where my strongest contribution was perception and integration: narrowing a broad RGB-D workspace concept into a reliable AprilTag cube-pose pipeline, then documenting the interfaces needed for Unity, RViz, MoveIt, calibration, and handover.",
+    tags: [
+      "ROS 2",
+      "XR",
+      "Perception",
+      "MoveIt",
+      "Team Project"
+    ],
+    thumbnail: "assets/images/projects/holoassist/rviz_cubes.webp",
+    heroImage: "assets/images/projects/holoassist/quest_ar_overlay.webp",
+    summary: "A team project that links a Quest headset to a real UR3e arm. My part was the camera side: finding each cube accurately enough for the robot to pick it up.",
     overview: [
-      "HoloAssist was developed for Robotics Studio 2 as a human-robot collaboration system combining XR teleoperation, ROS 2 control, robot perception, robot visualisation, and semi-autonomous task execution. The system connects a Meta Quest headset and Unity interface to a physical UR3e robot with an OnRobot RG2 gripper while using perception to locate cubes and support pick-and-place style tasks.",
-      "My final reflection reframed the project around two main engineering stories: perception integration and handover readiness. The perception subsystem moved from broad RGB-D workspace understanding toward a constrained AprilTag cube-tracking interface because stable cube poses were more useful for Unity, RViz, MoveIt, and the final demo than a broader but less reliable point-cloud concept."
+      "HoloAssist lets you see and control a UR3e robot arm through a Meta Quest headset. You can drive it yourself, or let it pick up cubes that a camera has found.",
+      "It was a Robotics Studio 2 team project. Unity runs the headset, ROS 2 runs the robot, and a dashboard shows what is going on for everyone without a headset."
     ],
     problem: [
-      "Collaborative robot tasks require operators to understand robot state, object pose, workspace constraints, calibration, and safety limits across several tools at once. Without stable interfaces, camera detections can look correct but still be unusable by robot motion or XR visualisation.",
-      "The main challenge was not only building features, but making perception, calibration, Unity, RViz, dashboard monitoring, and MoveIt agree on topic names, TF frames, launch modes, and handover assumptions."
+      "To work next to a robot you need to know where it is, where the objects are and what it is about to do. That information is usually spread across several screens.",
+      "The hard part was making it all agree. A cube can look right on the camera and still be in the wrong place for the robot."
     ],
     role: [
-      "Perception subsystem design, integration, and documentation",
-      "AprilTag cube-tracking pipeline with tag groups, cube geometry, stale detection handling, and debug overlays",
-      "Calibration and TF handover work connecting camera observations to robot-base poses",
-      "Interface documentation for RViz, Unity relay topics, MoveIt pick-and-place inputs, and troubleshooting checks",
-      "Repository cleanup and handover analysis covering branch mismatch, stale paths, submodules, Unity local packages, and fresh-clone risks"
+      "Designed and built the camera tracking for the cubes",
+      "Calibrated the camera to the robot",
+      "Documented how the camera, Unity, RViz and MoveIt sides connect",
+      "Cleaned up the repository so someone else can run it"
     ],
     process: [
       {
-        title: "Broad RGB-D concept",
-        body:
-          "The initial direction explored RealSense RGB-D input, point-cloud workspace modelling, object detection, dynamic obstacle detection, and no-go-zone visualisation. That matched the XR collaboration goal, but it was too broad and noise-sensitive for a reliable final integrated demo."
+        title: "Starting too big",
+        body: "The first idea was to understand the whole workspace from a depth camera: every object, moving obstacles and no-go zones. It was too noisy to rely on for a demo.",
+        figure: "assets/images/projects/holoassist/camera_setup.webp"
       },
       {
-        title: "AprilTag cube interface",
-        body:
-          "The perception scope narrowed to AprilTags on cubes using known tag IDs, tag size, cube edge length, and face-to-centre offsets. This created clear per-cube pose topics that downstream systems could test and consume."
+        title: "Tags on cubes",
+        body: "So I narrowed it down. Every cube gets AprilTags on its faces, which a camera can read very reliably, and each cube reports one clear position.",
+        figure: "assets/images/projects/holoassist/printingaprilcubes.webp"
       },
       {
-        title: "Integrated perception package",
-        body:
-          "The final perception work became a proper `HoloAssist_Perception` ROS package with launch files, camera bringup, AprilTag config, cube geometry config, debug image overlays, RViz markers, service integration, fallback webcam support, and MoveIt target adapters."
+        title: "Several cubes at once",
+        body: "Each cube has six tags, one per face. Whichever faces are visible vote on where the centre is, and old sightings are dropped.",
+        figure: "assets/images/projects/holoassist/multicubetracking.webp"
       },
       {
-        title: "Handover and reproducibility",
-        body:
-          "The final work also audited repository structure, submodule paths, Unity package paths, launch assumptions, branch drift, stale paths, and setup documentation because the project needed to be understandable and launchable by someone other than the original developers."
+        title: "Handing it over",
+        body: "The subject plans to run the project again, so I went through the setup as if I had never seen it, and fixed or wrote down the broken paths and missing steps.",
+        figure: "assets/images/projects/holoassist/dashboard.webp"
       }
     ],
     technicalHighlights: [
       {
-        title: "RealSense to cube-pose pipeline",
-        body:
-          "The pipeline runs from RealSense colour input through `apriltag_ros` detections, cube pose fusion, per-cube `PoseStamped` topics, RViz markers, Unity relay topics, and MoveIt pick-place inputs."
+        title: "From camera to robot",
+        body: "The camera sees tags, the tags become a cube position, and that position goes to RViz, Unity and the robot's motion planner.",
+        figure: "assets/images/projects/holoassist/rviz_cubes.webp"
       },
       {
-        title: "Multi-face cube pose fusion",
-        body:
-          "Each cube maps to a six-tag group, allowing visible faces to generate candidate cube centres. Parameters such as tag size, cube edge size, face offset, detection timeout, publish rate, and consensus threshold became practical debugging handles."
+        title: "Calibration",
+        body: "The camera has to know exactly where it is relative to the robot's base. Without that, a cube that looks right on screen is no use to the arm.",
+        figure: "assets/images/projects/holoassist/calibration.webp"
       },
       {
-        title: "Debug overlay as an evaluation tool",
-        body:
-          "The `aprilcube_tracker_node.py` debug image made perception observable by showing tag outlines, cube wireframes, detection age, FPS-style runtime feedback, and whether the camera/tag/cube pipeline was actually behaving."
+        title: "Seeing what it sees",
+        body: "The debug view draws the tags, the cube outline and how old each sighting is. That made it obvious whether a problem was the camera, the tags or the code.",
+        figure: "assets/images/projects/holoassist/cubebintracking.webp"
       },
       {
-        title: "Calibration and TF integration",
-        body:
-          "The easy_handeye2 workflow documents an eye-on-base transform from `base_link` to `camera_link`, making camera detections usable by the robot planning frame instead of remaining isolated image observations."
+        title: "Picking up a cube",
+        body: "The arm can be driven from the headset or left to pick on its own while someone watches.",
+        figure: "assets/images/projects/holoassist/teleoperation-loop.webp"
       }
     ],
     tools: [
@@ -1552,147 +1558,146 @@ export const allProjects = [
       docs: "https://john-a-chen.github.io/HoloAssist/docs/",
       media: "https://john-a-chen.github.io/HoloAssist/#gallery"
     },
-    galleryPreviewLimit: 18,
     gallery: [
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/quest_ar_overlay.png",
-        alt: "HoloAssist Quest mixed-reality overlay",
-        caption: "Quest mixed-reality overlay showing robot and task context in the operator view."
+        src: "assets/images/projects/holoassist/quest_ar_overlay.webp",
+        alt: "The robot and its menu, seen through the headset.",
+        caption: "The robot and its menu, seen through the headset."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/rviz_cubes.png",
-        alt: "HoloAssist AprilTag cube tracking in RViz",
-        caption: "RViz perception view showing tracked cubes and coordinate-frame context."
+        src: "assets/images/projects/holoassist/rviz_cubes.webp",
+        alt: "Four cubes tracked on the table, seen from the robot's side.",
+        caption: "Four cubes tracked on the table, seen from the robot's side."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/dashboard.png",
-        alt: "HoloAssist dashboard",
-        caption: "Dashboard view used to inspect runtime state outside the XR headset."
+        src: "assets/images/projects/holoassist/dashboard.webp",
+        alt: "The dashboard: joints, log and a very large stop button.",
+        caption: "The dashboard: joints, log and a very large stop button."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/perception.png",
-        alt: "HoloAssist AprilTag perception pipeline",
-        caption: "AprilTag perception view showing cube tracking and robot-frame context."
+        src: "assets/images/projects/holoassist/perception-loop.webp",
+        alt: "Live cube tracking next to the coordinate frames.",
+        caption: "Live cube tracking next to the coordinate frames."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/perception.gif",
-        alt: "HoloAssist live perception tracking",
-        caption: "Animated perception capture showing live cube tracking during runtime."
+        src: "assets/images/projects/holoassist/multicubetracking.webp",
+        alt: "Several cubes tracked at once.",
+        caption: "Several cubes tracked at once."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/multicubetracking.png",
-        alt: "HoloAssist multi-cube tracking in RViz",
-        caption: "Multi-cube tracking result used to validate the AprilTag cube workflow."
+        src: "assets/images/projects/holoassist/cubebintracking.webp",
+        alt: "Cubes and the bin tracked together.",
+        caption: "Cubes and the bin tracked together."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/cubebintracking.png",
-        alt: "HoloAssist cube and bin tracking view",
-        caption: "Cube and bin tracking view connecting perception output to task context."
+        src: "assets/images/projects/holoassist/calibration.webp",
+        alt: "Checking where the camera sits relative to the arm.",
+        caption: "Checking where the camera sits relative to the arm."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/calibration.png",
-        alt: "HoloAssist hand-eye calibration",
-        caption: "Hand-eye calibration view supporting the camera-to-robot transform."
+        src: "assets/images/projects/holoassist/camera_setup.webp",
+        alt: "The camera on its stand above the robot's table.",
+        caption: "The camera on its stand above the robot's table."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/camera_setup.jpeg",
-        alt: "HoloAssist RealSense camera setup",
-        caption: "Physical RealSense camera setup used for the sim-to-real perception path."
+        src: "assets/images/projects/holoassist/teleoperation-loop.webp",
+        alt: "Picking up a cube.",
+        caption: "Picking up a cube."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/teleoperation.png",
-        alt: "HoloAssist teleoperation workflow",
-        caption: "Teleoperation workflow capture showing the operator-driven robot-control mode."
+        src: "assets/images/projects/holoassist/visualisation-loop.webp",
+        alt: "The menu in the headset.",
+        caption: "The menu in the headset."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/teleoperation.gif",
-        alt: "HoloAssist animated teleoperation demo",
-        caption: "Animated teleoperation demo showing the XR-to-robot interaction loop."
+        src: "assets/images/projects/holoassist/autonomous-loop.webp",
+        alt: "The arm working on its own.",
+        caption: "The arm working on its own."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/visualisation.png",
-        alt: "HoloAssist robot visualisation",
-        caption: "Robot visualisation view used to communicate live system state."
+        src: "assets/images/projects/holoassist/headsetstreamdashboard.webp",
+        alt: "What the headset sees, on the dashboard.",
+        caption: "What the headset sees, on the dashboard."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/visualisation.gif",
-        alt: "HoloAssist animated visualisation",
-        caption: "Animated visualisation capture showing live robot and scene feedback."
+        src: "assets/images/projects/holoassist/debugtabdashboard.webp",
+        alt: "The debug tab, with live plots.",
+        caption: "The debug tab, with live plots."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/autonomous.png",
-        alt: "HoloAssist autonomous workflow",
-        caption: "Autonomous workflow capture from the task-execution side of the project."
+        src: "assets/images/projects/holoassist/resourcemonitor.webp",
+        alt: "Checking how hard the computer was working.",
+        caption: "Checking how hard the computer was working."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/autonomous.gif",
-        alt: "HoloAssist autonomous demo animation",
-        caption: "Animated autonomous demo showing supervised task execution behavior."
+        src: "assets/images/projects/holoassist/session.webp",
+        alt: "The log saved after each session.",
+        caption: "The log saved after each session."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/headsetstreamdashboard.png",
-        alt: "HoloAssist headset stream dashboard",
-        caption: "Dashboard headset stream used for monitoring the operator's XR view."
+        src: "assets/images/projects/holoassist/apriltest.webp",
+        alt: "First test: holding a cube up to a webcam.",
+        caption: "First test: holding a cube up to a webcam."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/debugtabdashboard.png",
-        alt: "HoloAssist dashboard debug tab",
-        caption: "Debug dashboard view exposing runtime state for faster system diagnosis."
+        src: "assets/images/projects/holoassist/aprilcube2docs.webp",
+        alt: "Each cube with a tag on every face.",
+        caption: "Each cube with a tag on every face."
       },
       {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/resourcemonitor.png",
-        alt: "HoloAssist resource monitor",
-        caption: "Resource monitoring view used to understand runtime load during demos."
-      },
-      {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/session.png",
-        alt: "HoloAssist session logging",
-        caption: "Session logging view preserving interaction and demonstration context."
-      },
-      {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/ollieteleop.png",
-        alt: "HoloAssist teleoperation demo setup",
-        caption: "Teleoperation demo setup showing operator interaction with the robot workflow."
-      },
-      {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/apriltest.png",
-        alt: "HoloAssist AprilTag test capture",
-        caption: "AprilTag test capture used during perception validation."
-      },
-      {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/aprilcube2docs.png",
-        alt: "HoloAssist AprilTag cube documentation",
-        caption: "AprilTag cube documentation capture from the physical perception setup."
-      },
-      {
-        src: "https://john-a-chen.github.io/HoloAssist/screenshots/printingaprilcubes.png",
-        alt: "HoloAssist AprilTag cube printing",
-        caption: "Printed AprilTag cube preparation for repeatable physical perception tests."
+        src: "assets/images/projects/holoassist/printingaprilcubes.webp",
+        alt: "Tagged cubes ready to print.",
+        caption: "Tagged cubes ready to print."
       },
       {
         src: "assets/images/projects/holoassist/simulation-testing.webp",
-        alt: "HoloAssist simulation testing",
-        caption: "Simulation testing capture from an earlier system-integration pass."
+        alt: "Testing in simulation.",
+        caption: "Testing in simulation."
+      },
+      {
+        src: "assets/images/projects/holoassist/perception.webp",
+        alt: "Themed artwork for the project website, not a photo.",
+        caption: "Themed artwork for the project website, not a photo."
+      },
+      {
+        src: "assets/images/projects/holoassist/autonomous.webp",
+        alt: "Themed artwork for the project website, not a photo.",
+        caption: "Themed artwork for the project website, not a photo."
+      },
+      {
+        src: "assets/images/projects/holoassist/teleoperation.webp",
+        alt: "Themed artwork for the project website, not a photo.",
+        caption: "Themed artwork for the project website, not a photo."
+      },
+      {
+        src: "assets/images/projects/holoassist/visualisation.webp",
+        alt: "Themed artwork for the project website, not a photo.",
+        caption: "Themed artwork for the project website, not a photo."
+      },
+      {
+        src: "assets/images/projects/holoassist/ollieteleop.webp",
+        alt: "Themed artwork for the project website, not a photo.",
+        caption: "Themed artwork for the project website, not a photo."
       }
     ],
     lessonsLearned: [
-      "A perception subsystem is only useful when its outputs are framed, timed, documented, and connected clearly enough for the next subsystem to use.",
-      "Narrowing the perception scope from broad RGB-D workspace understanding to AprilTag cube tracking improved reliability, testability, and integration confidence.",
-      "Repository structure is a technical interface: submodules, launch scripts, Unity package paths, branch names, and documentation all affect whether another engineer can reproduce the system.",
-      "Calibration is not a side task; the TF chain determines whether a visually correct detection can become a robot-usable pose.",
-      "The hardest problem was getting things in Unity to match what ROS 2 reported.",
-      "At the UTS Tech Fest demo I spoke with a lot of industry guests and the response was good, though the project did not win an award.",
-      "The subject plans to run the project again next year so the next cohort can build on it."
+      "Doing less, reliably, beat doing everything badly. Tags on cubes worked; understanding the whole room did not.",
+      "Calibration is not a side task. It decides whether anything the camera sees is useful.",
+      "The hardest problem was getting Unity to match what ROS 2 reported.",
+      "Setup instructions are part of the project. If nobody else can start it, it is not finished.",
+      "I spoke with a lot of industry guests at Tech Fest and the response was good, though it did not win an award."
     ],
     futureWork: [
-      "Add quantitative cube-pose accuracy testing against known ground-truth positions.",
-      "Add automated launch smoke tests for fake hardware, perception-only, and MoveIt modes.",
-      "Combine the stable AprilTag pipeline with markerless RGB-D segmentation or point-cloud validation.",
-      "Create a dashboard calibration-status panel showing whether `base_link -> camera_link` is available.",
-      "Add a first-run setup script and submodule checks so fresh clones fail less mysteriously.",
-      "Tag a final handover release so docs, source code, and setup instructions refer to one exact commit."
+      "Measure how accurate the cube positions are against known points.",
+      "Try finding objects without tags.",
+      "Show on the dashboard whether the camera is calibrated.",
+      "Add a setup script and a quick automatic check that everything starts."
     ],
-    relatedProjects: ["holoassist-ai", "forestguard", "matlab-welding-robot"]
+    relatedProjects: [
+      "holoassist-ai",
+      "forestguard",
+      "matlab-welding-robot"
+    ]
   },
   {
     "slug": "self-driving-car",
@@ -1710,8 +1715,8 @@ export const allProjects = [
       "Simulation",
       "ROS 2"
     ],
-    "thumbnail": "assets/images/projects/self-driving-car/policy-lap.gif",
-    "heroImage": "assets/images/projects/self-driving-car/policy-lap.gif",
+    "thumbnail": "assets/images/projects/self-driving-car/policy-lap-loop.webp",
+    "heroImage": "assets/images/projects/self-driving-car/policy-lap-loop.webp",
     "summary": "My lidar-driven car from a university subject, taken further for fun with a learned racing line and an AI policy.",
     "overview": [
       "A car in the Gazebo simulator that drives a walled track using a lidar. It started as my project for a programming subject.",
@@ -1739,7 +1744,7 @@ export const allProjects = [
         "caption": "The nodes that drive it."
       },
       {
-        "src": "assets/images/projects/self-driving-car/chase-first-lap.gif",
+        "src": "assets/images/projects/self-driving-car/chase-first-lap-loop.webp",
         "alt": "First full lap with speed control.",
         "caption": "First full lap with speed control."
       },
@@ -1754,7 +1759,7 @@ export const allProjects = [
         "caption": "From one recorded lap to a followed line."
       },
       {
-        "src": "assets/images/projects/self-driving-car/chase-racing-line.gif",
+        "src": "assets/images/projects/self-driving-car/chase-racing-line-loop.webp",
         "alt": "Following the racing line.",
         "caption": "Following the racing line."
       },
@@ -1769,12 +1774,12 @@ export const allProjects = [
         "caption": "Everything the policy is given."
       },
       {
-        "src": "assets/images/projects/self-driving-car/policy-first-try.gif",
+        "src": "assets/images/projects/self-driving-car/policy-first-try-loop.webp",
         "alt": "An early attempt in Gazebo.",
         "caption": "An early attempt in Gazebo."
       },
       {
-        "src": "assets/images/projects/self-driving-car/policy-lap.gif",
+        "src": "assets/images/projects/self-driving-car/policy-lap-loop.webp",
         "alt": "The AI driving a lap.",
         "caption": "The AI driving a lap."
       },
@@ -1823,7 +1828,7 @@ export const allProjects = [
             ],
             "figures": [
               "assets/images/projects/self-driving-car/driving-nodes.svg",
-              "assets/images/projects/self-driving-car/chase-first-lap.gif"
+              "assets/images/projects/self-driving-car/chase-first-lap-loop.webp"
             ]
           }
         ]
@@ -1840,7 +1845,7 @@ export const allProjects = [
             "figures": [
               "assets/images/projects/self-driving-car/racing-line-map.png",
               "assets/images/projects/self-driving-car/racing-line.svg",
-              "assets/images/projects/self-driving-car/chase-racing-line.gif",
+              "assets/images/projects/self-driving-car/chase-racing-line-loop.webp",
               "assets/images/projects/self-driving-car/race-comparison.gif"
             ]
           }
@@ -1866,7 +1871,7 @@ export const allProjects = [
               "I measured the car: full brakes give about 5.5 m/s², grip is about 9 m/s² sideways, and the wheel takes about a second to get to full lock. My copy braked far too hard and steered too fast. Fixing that did not fix the crash."
             ],
             "figures": [
-              "assets/images/projects/self-driving-car/policy-first-try.gif"
+              "assets/images/projects/self-driving-car/policy-first-try-loop.webp"
             ]
           },
           {
@@ -1877,7 +1882,7 @@ export const allProjects = [
               "That is not a perfectly fair win over 75.2 s: the racing-line code plans its speeds cautiously and could probably be tuned faster."
             ],
             "figures": [
-              "assets/images/projects/self-driving-car/policy-lap.gif",
+              "assets/images/projects/self-driving-car/policy-lap-loop.webp",
               "assets/images/projects/self-driving-car/chase-corner.jpg"
             ]
           }
@@ -1924,8 +1929,8 @@ export const allProjects = [
       "Reinforcement Learning",
       "ROS 2"
     ],
-    "thumbnail": "assets/images/projects/holoassist-ai/pick-and-place.gif",
-    "heroImage": "assets/images/projects/holoassist-ai/pick-and-place.gif",
+    "thumbnail": "assets/images/projects/holoassist-ai/pick-and-place-loop.webp",
+    "heroImage": "assets/images/projects/holoassist-ai/pick-and-place-loop.webp",
     "summary": "A small MuJoCo model of the UR3e with a working RG2 gripper, made during a team project on learned grasping.",
     "overview": [
       "A MuJoCo (MJCF) model of a Universal Robots UR3e with an OnRobot RG2 gripper, plus a small scene with a cube to pick up. It opens without a ROS workspace."
@@ -1967,7 +1972,7 @@ export const allProjects = [
         "caption": "UR colours back, closing on the cube."
       },
       {
-        "src": "assets/images/projects/holoassist-ai/pick-and-place.gif",
+        "src": "assets/images/projects/holoassist-ai/pick-and-place-loop.webp",
         "alt": "The full run.",
         "caption": "The full run."
       },
@@ -2068,7 +2073,7 @@ export const allProjects = [
               "It is scripted. It knows where the cube is, and there is no camera or learning in it."
             ],
             "figures": [
-              "assets/images/projects/holoassist-ai/pick-and-place.gif"
+              "assets/images/projects/holoassist-ai/pick-and-place-loop.webp"
             ]
           },
           {
@@ -2134,8 +2139,8 @@ export const allProjects = [
       "Navigation",
       "Team Project"
     ],
-    "thumbnail": "assets/images/projects/forestguard/repo/images/23_ui_camera_and_radial_tree_map.png",
-    "heroImage": "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.png",
+    "thumbnail": "assets/images/projects/forestguard/repo/images/23_ui_camera_and_radial_tree_map.webp",
+    "heroImage": "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.webp",
     "summary": "A ROS 2 simulation where a Husky maps a forest, finds trees with LiDAR, checks their colour with cameras and reports the dead ones.",
     "overview": [
       "ForestGuard is a simulated ground robot for checking tree health. It drives around a forest, maps it, finds the trunks, and uses its cameras to decide whether each tree is healthy (green) or dead (red). You can watch and take over from one screen.",
@@ -2176,7 +2181,7 @@ export const allProjects = [
         "caption": "How the parts talk to each other."
       },
       {
-        "src": "assets/images/projects/forestguard/report/first-bringup.png",
+        "src": "assets/images/projects/forestguard/report/first-bringup.webp",
         "alt": "Early bringup: one tree, every transform OK, Nav2 active.",
         "caption": "Early bringup: one tree, every transform OK, Nav2 active."
       },
@@ -2191,17 +2196,17 @@ export const allProjects = [
         "caption": "Terrain with the tree instances placed on it."
       },
       {
-        "src": "assets/images/projects/forestguard/repo/images/24_blender_island_forest_layout.png",
+        "src": "assets/images/projects/forestguard/repo/images/24_blender_island_forest_layout.webp",
         "alt": "The island layout, with a river.",
         "caption": "The island layout, with a river."
       },
       {
-        "src": "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.png",
+        "src": "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.webp",
         "alt": "Down among the trees.",
         "caption": "Down among the trees."
       },
       {
-        "src": "assets/images/projects/forestguard/repo/images/13_gazebo_tree_detection_red_highlights.png",
+        "src": "assets/images/projects/forestguard/repo/images/13_gazebo_tree_detection_red_highlights.webp",
         "alt": "Green trees are healthy, red ones are the dead ones to find.",
         "caption": "Green trees are healthy, red ones are the dead ones to find."
       },
@@ -2211,7 +2216,7 @@ export const allProjects = [
         "caption": "Sketching the sensor frame in Blender."
       },
       {
-        "src": "assets/images/projects/forestguard/report/husky.png",
+        "src": "assets/images/projects/forestguard/report/husky.webp",
         "alt": "The robot, rendered from its description file.",
         "caption": "The robot, rendered from its description file."
       },
@@ -2221,7 +2226,7 @@ export const allProjects = [
         "caption": "Every TF frame on the robot."
       },
       {
-        "src": "assets/images/projects/forestguard/repo/images/39_topdown_scan_with_tree_detections.png",
+        "src": "assets/images/projects/forestguard/repo/images/39_topdown_scan_with_tree_detections.webp",
         "alt": "LiDAR hits on trunks, in red.",
         "caption": "LiDAR hits on trunks, in red."
       },
@@ -2256,17 +2261,17 @@ export const allProjects = [
         "caption": "The HSV tuning tab next to the camera."
       },
       {
-        "src": "assets/images/projects/forestguard/repo/images/17_multiview_ui_camera_lidar_panel.png",
+        "src": "assets/images/projects/forestguard/repo/images/17_multiview_ui_camera_lidar_panel.webp",
         "alt": "Camera, map, mission status and log.",
         "caption": "Camera, map, mission status and log."
       },
       {
-        "src": "assets/images/projects/forestguard/repo/images/35_ui_camera_and_polar_tree_plot.png",
+        "src": "assets/images/projects/forestguard/repo/images/35_ui_camera_and_polar_tree_plot.webp",
         "alt": "Waypoint tab with the radial tree plot.",
         "caption": "Waypoint tab with the radial tree plot."
       },
       {
-        "src": "assets/images/projects/forestguard/repo/images/36_ui_tree_distribution_topdown_map.png",
+        "src": "assets/images/projects/forestguard/repo/images/36_ui_tree_distribution_topdown_map.webp",
         "alt": "The tree plot beside the SLAM map.",
         "caption": "The tree plot beside the SLAM map."
       },
@@ -2291,7 +2296,7 @@ export const allProjects = [
         "caption": "The new state machine."
       },
       {
-        "src": "assets/images/projects/forestguard/report/forest-mission.gif",
+        "src": "assets/images/projects/forestguard/report/forest-mission-loop.webp",
         "alt": "Follow camera on top, the robot's four cameras below. 4x speed.",
         "caption": "Follow camera on top, the robot's four cameras below. 4x speed."
       },
@@ -2301,7 +2306,7 @@ export const allProjects = [
         "caption": "The operator screen during the new run."
       },
       {
-        "src": "assets/images/projects/forestguard/repo/images/27_gazebo_husky_tipped_near_red_tree.png",
+        "src": "assets/images/projects/forestguard/repo/images/27_gazebo_husky_tipped_near_red_tree.webp",
         "alt": "Husky on its side next to a dead tree.",
         "caption": "Husky on its side next to a dead tree."
       }
@@ -2343,7 +2348,7 @@ export const allProjects = [
               "The first version was just a Husky on a bumpy green mesh with one red tree, to check that every transform in the robot model was OK and Nav2 came up as active. Then the first tree markers: green cylinders for healthy, red for dead."
             ],
             "figures": [
-              "assets/images/projects/forestguard/report/first-bringup.png",
+              "assets/images/projects/forestguard/report/first-bringup.webp",
               "assets/images/projects/forestguard/report/first-tree-markers.png"
             ]
           }
@@ -2361,7 +2366,7 @@ export const allProjects = [
             ],
             "figures": [
               "assets/images/projects/forestguard/repo/images/10_blender_terrain_with_tree_instances.png",
-              "assets/images/projects/forestguard/repo/images/24_blender_island_forest_layout.png"
+              "assets/images/projects/forestguard/repo/images/24_blender_island_forest_layout.webp"
             ]
           },
           {
@@ -2370,8 +2375,8 @@ export const allProjects = [
               "The hills matter more than they look. A 2D LiDAR on a slope sees the ground as a wall, which the tree detection has to throw away."
             ],
             "figures": [
-              "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.png",
-              "assets/images/projects/forestguard/repo/images/13_gazebo_tree_detection_red_highlights.png"
+              "assets/images/projects/forestguard/repo/images/25_gazebo_forest_path_perspective.webp",
+              "assets/images/projects/forestguard/repo/images/13_gazebo_tree_detection_red_highlights.webp"
             ]
           }
         ]
@@ -2387,7 +2392,7 @@ export const allProjects = [
             ],
             "figures": [
               "assets/images/projects/forestguard/repo/images/29_blender_chassis_frame_mockup.png",
-              "assets/images/projects/forestguard/report/husky.png"
+              "assets/images/projects/forestguard/report/husky.webp"
             ]
           },
           {
@@ -2411,7 +2416,7 @@ export const allProjects = [
               "An EKF blends odometry and the IMU, SLAM Toolbox builds the map as the robot goes, and Nav2 plans and drives on it. Trees show up in the map as small dots with a shadow behind each one, which is why the map looks like a sunburst."
             ],
             "figures": [
-              "assets/images/projects/forestguard/repo/images/39_topdown_scan_with_tree_detections.png",
+              "assets/images/projects/forestguard/repo/images/39_topdown_scan_with_tree_detections.webp",
               "assets/images/projects/forestguard/repo/images/40_isometric_tree_map_overview.png"
             ]
           }
@@ -2471,7 +2476,7 @@ export const allProjects = [
               "I built the UI in PySide6 so whoever was driving did not need a terminal. Camera on one side, map on the other, mission status with a light for each step (spawn, scan, waypoint, move, confirm), a log, a table of trees, a waypoint list and a big E-stop."
             ],
             "figures": [
-              "assets/images/projects/forestguard/repo/images/17_multiview_ui_camera_lidar_panel.png"
+              "assets/images/projects/forestguard/repo/images/17_multiview_ui_camera_lidar_panel.webp"
             ]
           },
           {
@@ -2480,8 +2485,8 @@ export const allProjects = [
               "You can type in waypoints or add the robot's current pose and send them. The tree tab plots what has been found around the robot."
             ],
             "figures": [
-              "assets/images/projects/forestguard/repo/images/35_ui_camera_and_polar_tree_plot.png",
-              "assets/images/projects/forestguard/repo/images/36_ui_tree_distribution_topdown_map.png"
+              "assets/images/projects/forestguard/repo/images/35_ui_camera_and_polar_tree_plot.webp",
+              "assets/images/projects/forestguard/repo/images/36_ui_tree_distribution_topdown_map.webp"
             ]
           },
           {
@@ -2538,7 +2543,7 @@ export const allProjects = [
               "One recorded run did 17 inspections in about four minutes of simulated time. To get there the LiDAR mapper had to be fixed: it wanted fairly round shapes, but you only ever see the front of a trunk, which is a shallow arc, so it was rejecting every one."
             ],
             "figures": [
-              "assets/images/projects/forestguard/report/forest-mission.gif",
+              "assets/images/projects/forestguard/report/forest-mission-loop.webp",
               "assets/images/projects/forestguard/report/ui.jpg"
             ]
           }
@@ -2554,7 +2559,7 @@ export const allProjects = [
               "Simulators are happy to put a Husky on its side. Terrain, trunks and speed together did that more than once."
             ],
             "figures": [
-              "assets/images/projects/forestguard/repo/images/27_gazebo_husky_tipped_near_red_tree.png"
+              "assets/images/projects/forestguard/repo/images/27_gazebo_husky_tipped_near_red_tree.webp"
             ]
           }
         ]
@@ -2574,12 +2579,17 @@ export const allProjects = [
     ],
     featured: true,
     title: "STM32 Desk Cube",
-    subtitle:
-      "A compact STM32L476-based battery-powered desk device PCB, combining USB-C input, LiPo charging, 3.3 V regulation, display hardware, sensors, feedback components, enclosure CAD, and manufacturing exports.",
+    subtitle: "A small battery-powered clock, timer and desk toy, with my own circuit board and case.",
     year: "2026",
-    status: "Board ordered, bring-up on hold",
+    status: "Board made, waiting on the right parts",
     projectType: "Solo",
-    tags: ["PCB Design", "STM32", "Embedded Hardware", "Altium", "Enclosure CAD"],
+    tags: [
+      "PCB Design",
+      "STM32",
+      "Embedded Hardware",
+      "Altium",
+      "Enclosure CAD"
+    ],
     thumbnail: "assets/images/projects/john-stm/cad/enclosure-assembly-iso.png",
     heroImage: "assets/images/projects/john-stm/cad/enclosure-assembly-iso.png",
     cardImages: [
@@ -2587,88 +2597,77 @@ export const allProjects = [
       "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Mockup A.png",
       "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Mockup B.png"
     ],
-    summary: "Started as a Pomodoro timer and grew into a general desk device: clock, timer and desk toy in one. The board has been ordered, but the wrong parts arrived, so bring-up is on hold for now.",
+    summary: "It started as a Pomodoro timer and grew into a clock, timer and desk toy in one. I designed the circuit board in Altium and the case in SolidWorks.",
     overview: [
-      "The STM32 Desk Cube is a compact STM32L476-based hardware project built around a small battery-powered desk device. The repository contains Altium source files, generated PCB outputs, SolidWorks enclosure models, STEP/DXF exports, reusable part models, display module references, production files, and screenshots of PCB and enclosure iterations.",
-      "The project is not just a schematic exercise. It ties together power-system design, flat multi-sheet Altium organisation, PCB layout, ground-plane strategy, enclosure packaging, display and actuator fitment, JLCPCB fabrication workflow, stencil planning, and future firmware validation."
+      "A small desk gadget with a screen, buttons, a buzzer and a vibration motor. It runs from a battery, charges over USB-C and can tell which way up it is.",
+      "I designed the circuit board around an STM32L476 microcontroller, and the case that goes around it. The first order arrived with the wrong parts, so it has not been powered up yet."
     ],
     problem: [
-      "Small embedded desk devices can become messy when power, charging, display, sensing, feedback, firmware, and enclosure requirements are designed separately.",
-      "This project addresses that by developing one compact hardware platform that can be powered from USB-C, operate from a single-cell LiPo battery, regulate logic power, drive a small display, sense movement or orientation, and support future firmware modes without staying at breadboard level."
+      "I wanted a calm Pomodoro timer for my desk. Then I kept adding to it.",
+      "It was also a good excuse to design a whole product myself: power, board, case and all."
     ],
     role: [
-      "Defined the embedded desk-cube hardware concept and feature set",
-      "Designed the flat multi-sheet Altium project across power, MCU, and peripheral schematic sheets",
-      "Planned USB-C input, LiPo charging, 3.3 V regulation, display, motion sensing, buttons, buzzer, and haptic feedback hardware",
-      "Routed and reviewed the PCB layout, including layer views, ground pours, ground stitching vias, and manufacturing constraints",
-      "Developed enclosure CAD iterations and fitment checks for display, battery, buzzer, haptic motor, and panels",
-      "Prepared fabrication and assembly outputs including PCB exports, BOM/reference files, production archives, STEP/DXF files, and stencil-related files"
+      "Came up with the idea and features",
+      "Drew the schematics for power, microcontroller and peripherals",
+      "Laid out and routed both versions of the board",
+      "Designed and printed the cases",
+      "Prepared the files for manufacture"
     ],
     process: [
       {
-        title: "Concept and architecture",
-        body:
-          "The project started as a calm, low-clutter smart desk cube with possible modes such as a Pomodoro timer, desk clock, system monitor, ambient display, and orientation-based interactions. That forced hardware and firmware planning to happen together from the start."
+        title: "Choosing what goes in",
+        body: "A timer, a clock and maybe modes that change when you turn it over. That set the parts: a 1.69 inch screen, a motion sensor, three buttons, a buzzer and a vibration motor.",
+        figure: "assets/images/projects/john-stm/repo/hardware/parts/display-1-69-st7789v2/snapshot/Top Display 1.69 ST7789V2.jpg"
       },
       {
-        title: "Power and charging design",
-        body:
-          "The power path became a core subsystem: USB-C input, single-cell LiPo support, charging-current assumptions, regulator selection, 3.3 V distribution, and safe bring-up planning all had to be treated as engineering decisions rather than wiring details."
+        title: "Power",
+        body: "USB-C comes in, charges a single lithium battery, and a regulator makes the 3.3 V everything else runs on.",
+        figure: "assets/images/projects/john-stm/altium/schematic-power.png"
       },
       {
-        title: "PCB layout iteration",
-        body:
-          "The layout evolved through PCB1 and PCB2 outputs, with top/bottom signal views, inner ground and power layer checks, front/rear board views, component placement, vias, and ground stitching reviewed as the board moved toward fabrication readiness."
+        title: "First board",
+        body: "The first layout was wide, with the buttons down one side. ",
+        figure: "assets/images/projects/john-stm/repo/docs/screenshots/PCB1 Front.png"
       },
       {
-        title: "Enclosure and assembly fitment",
-        body:
-          "SolidWorks enclosure iterations tested screen mounting, printed fitment, buzzer and haptic placement, panel geometry, and exported handoff files so the PCB could be considered as part of a physical object rather than a loose board."
+        title: "Second board",
+        body: "The second is the same shape as the screen, so the screen, board and battery stack on top of each other.",
+        figure: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Mockup A.png"
       },
       {
-        title: "Manufacturing preparation",
-        body:
-          "The project moved into production-file thinking through Gerbers, drill files, board-outline checks, BOM/reference exports, JLCPCB feedback, stencil discussion, and first-power-up planning."
+        title: "The case",
+        body: "I printed three versions to check that the screen, buzzer and vibration motor fit.",
+        figure: "assets/images/projects/john-stm/repo/docs/screenshots/Enclosure 3 TFT Screen Mount B.jpg"
+      },
+      {
+        title: "Getting it made",
+        body: "JLCPCB found a problem with the board outline. Now I check the outline, drill holes and every layer before ordering.",
+        figure: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Front.png"
       }
     ],
     technicalHighlights: [
       {
-        title: "Flat multi-sheet Altium design",
-        body:
-          "The source project is organised as a flat Altium PCB project with separate power, MCU, and peripherals sheets, keeping subsystem boundaries readable without introducing unnecessary hierarchy."
+        title: "Three sheets",
+        body: "Power, microcontroller and peripherals each have their own schematic sheet, so it is easy to find things.",
+        figure: "assets/images/projects/john-stm/altium/schematic-mcu.png"
       },
       {
-        title: "Battery-powered USB-C architecture",
-        body:
-          "The design includes USB-C input, single-cell LiPo support, charging circuitry, 3.3 V regulation, and power-distribution decisions that need to be safe and testable before firmware work can be trusted."
+        title: "A proper ground",
+        body: "One inner layer is all ground, with vias tying the other layers to it. That gives every signal a short way back.",
+        figure: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Ground Layer.png"
       },
       {
-        title: "Ground-plane and via strategy",
-        body:
-          "The layout uses ground planes, ground pours, and stitching vias to strengthen return paths and avoid relying only on local top-layer copper for ground connectivity."
-      },
-      {
-        title: "Manufacturing feedback loop",
-        body:
-          "The JLCPCB board-outline issue made fabrication files part of the engineering process, showing that a board is not submission-ready until outline, drill, copper, solder mask, silkscreen, and export settings are all checked."
-      },
-      {
-        title: "Mechanical-electrical co-design",
-        body:
-          "Display snapshots, battery models, buzzer and haptic motor CAD, enclosure prints, and screen-mount checks connect the electronic design to the physical packaging."
+        title: "Board and case together",
+        body: "The board, screen and battery are all modelled in the case, so I could check the fit before printing anything.",
+        figure: "assets/images/projects/john-stm/cad/enclosure-assembly-top.png"
       }
     ],
     tools: [
       "Altium Designer",
       "SolidWorks",
       "STM32L476",
-      "USB-C power design",
-      "LiPo charging design",
-      "ST7789 display module",
-      "ADXL335-style motion sensing",
-      "JLCPCB fabrication workflow",
-      "PCB layout and routing",
-      "Gerber / drill / stencil exports"
+      "3D printing",
+      "JLCPCB"
     ],
     links: {
       repo: "https://github.com/John-A-Chen/John-STM/",
@@ -2678,8 +2677,22 @@ export const allProjects = [
       docs: "https://github.com/John-A-Chen/John-STM#readme",
       media: "https://github.com/John-A-Chen/John-STM/tree/main/docs/screenshots"
     },
-    galleryPreviewLimit: 18,
     gallery: [
+      {
+        src: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Mockup A.png",
+        alt: "Screen, second board and battery stacked up.",
+        caption: "Screen, second board and battery stacked up."
+      },
+      {
+        src: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Front.png",
+        alt: "Second board, front.",
+        caption: "Second board, front."
+      },
+      {
+        src: "assets/images/projects/john-stm/repo/docs/screenshots/PCB1 Front.png",
+        alt: "First board, front.",
+        caption: "First board, front."
+      },
       {
         src: "assets/images/projects/john-stm/cad/enclosure-assembly-iso.png",
         alt: "Enclosure assembly, isometric view",
@@ -2744,54 +2757,47 @@ export const allProjects = [
         source: "altium-pdf"
       },
       {
-        src: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Mockup A.png",
-        alt: "STM32 Desk Cube PCB2 mockup view",
-        caption: "PCB2 mockup showing the compact board direction after layout iteration."
-      },
-      {
-        src: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Front.png",
-        alt: "STM32 Desk Cube PCB2 front view",
-        caption: "Front board view used to review component placement and routing density."
-      },
-      {
         src: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Top Signal Layer.png",
-        alt: "STM32 Desk Cube PCB2 top signal layer",
-        caption: "Top signal layer view for routing and component-side layout review."
+        alt: "Second board, top copper.",
+        caption: "Second board, top copper."
       },
       {
         src: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Ground Layer.png",
-        alt: "STM32 Desk Cube PCB2 ground layer",
-        caption: "Ground layer view used to check return-path quality and plane continuity."
+        alt: "Second board, ground layer.",
+        caption: "Second board, ground layer."
       },
       {
         src: "assets/images/projects/john-stm/repo/docs/screenshots/Enclosure 3 Fitment.jpg",
-        alt: "STM32 Desk Cube enclosure fitment photo",
-        caption: "Printed enclosure fitment check for the display and internal hardware."
+        alt: "Third case, closed.",
+        caption: "Third case, closed."
       },
       {
         src: "assets/images/projects/john-stm/repo/docs/screenshots/Enclosure 3 Buzzer Haptic.jpg",
-        alt: "STM32 Desk Cube buzzer and haptic fitment",
-        caption: "Buzzer and haptic motor placement review inside the enclosure."
+        alt: "Buzzer and vibration motor in the third case.",
+        caption: "Buzzer and vibration motor in the third case."
       },
       {
         src: "assets/images/projects/john-stm/repo/hardware/parts/display-1-69-st7789v2/snapshot/Top Display 1.69 ST7789V2.jpg",
-        alt: "STM32 Desk Cube ST7789V2 display top side",
-        caption: "1.69 inch ST7789V2 display module reference used for packaging and interface planning."
+        alt: "The 1.69 inch screen (manufacturer's model).",
+        caption: "The 1.69 inch screen (manufacturer's model)."
       }
     ],
     lessonsLearned: [
-      "It began as a Pomodoro timer and grew into a broader desk device as I kept adding to it.",
-      "The hardest part was learning via-in-pad, power design and placement. Routing around the microcontroller was straightforward. Arranging the functional blocks so they sit well together was the harder problem.",
-      "The first order arrived with the wrong parts, so the board has not been powered up yet.",
-      "A top-layer ground pour does not replace deliberate via placement when an internal ground plane is available."
+      "Routing around the microcontroller was straightforward. Arranging the blocks so they sit well together was the harder problem.",
+      "The hardest things to learn were via-in-pad, power design and placement.",
+      "Pouring ground on the top layer does not replace putting vias in the right places.",
+      "Check the parts list as carefully as the board. The first order came with the wrong parts."
     ],
     futureWork: [
-      "Use polygon pours more deliberately, now that I have learned them properly this semester.",
+      "Order the right parts, then power it up one section at a time, starting with 3.3 V.",
+      "Write the firmware.",
       "Do impedance calculations for the routed signals.",
-      "Clean up the silkscreen so the board is easier to read and assemble.",
-      "Order the correct parts, then bring the board up one subsystem at a time, starting with the 3.3 V rail."
+      "Use polygon pours properly, now that I have learned them, and tidy the silkscreen."
     ],
-    relatedProjects: ["solid-connections", "robo-arm"]
+    relatedProjects: [
+      "solid-connections",
+      "robo-arm"
+    ]
   },
   {
     slug: "solid-connections",
@@ -2803,9 +2809,9 @@ export const allProjects = [
     course: "41070 Embedded Mechatronics Studio 2",
     featured: true,
     title: "ESP32 Step Tracker",
-    subtitle: "A wearable ESP32 step tracker with a custom two-layer PCB, an analogue-filtered ADXL335 accelerometer, an OLED menu interface, and a 3D-printed Tamagotchi-style enclosure. Built by team Solid Connections.",
+    subtitle: "A wearable step counter with our own circuit board, in a case inspired by a Tamagotchi.",
     year: "2025-2026",
-    status: "Private repository, documented case study",
+    status: "Finished and tested",
     projectType: "Project",
     tags: [
       "ESP32",
@@ -2820,14 +2826,14 @@ export const allProjects = [
       "assets/images/projects/solid-connections/cad/device-assembly-iso.png",
       "assets/images/projects/solid-connections/cad/electronics-package-iso.png"
     ],
-    summary: "Counts steps, tells walking from running, and keeps the count through power loss. Tested at under 5% step-count error on one-minute walks and runs.",
+    summary: "Counts steps, tells walking from running, and keeps the count when the power goes. Within 5% of hand-counted steps on one-minute walks and runs.",
     overview: [
-      "The Compact Step Tracker (CST-01) is a wearable motion-sensing device built by a four-person team, Solid Connections. An ESP32 reads an ADXL335 analogue accelerometer through a filter stage on a custom PCB, shows results on a 0.96 inch OLED, and is operated with three buttons and three status LEDs. It runs from a 9 V battery or an external supply through a barrel jack, and weighs 124.9 g in its 3D-printed enclosure.",
-      "The firmware has five modes: Sleep, Walking, Calibration, Self-Test and Battery. Walking mode counts walking and running steps separately, estimates calories burned, and saves the total to flash memory after every step so it survives a reboot."
+      "A step counter you clip to your clothes. An ESP32 reads a motion sensor through a filter on our own circuit board and shows the count on a small screen. It runs from a 9 V battery and weighs 124.9 g in its printed case.",
+      "It has five modes: sleep, walking, calibration, self-test and battery. Walking and running steps are counted separately, and the total is saved after every step so it survives a restart."
     ],
     problem: [
-      "The brief was a step tracker that can tell whether the wearer is stationary, walking or running, count their steps, and be comfortable and simple to use.",
-      "That meant getting four things to work together in one small device: a clean accelerometer signal, a board that fits a wearable case, firmware that separates real steps from noise, and a simple interface."
+      "The brief was a step tracker that knows whether you are still, walking or running, counts your steps, and is comfortable and simple to use.",
+      "That meant getting a clean signal, a small board, reliable step counting and a simple menu all working in one case."
     ],
     role: [
       "Integration lead in a four-person team",
@@ -2837,46 +2843,56 @@ export const allProjects = [
     ],
     process: [
       {
-        title: "Design 1: proof of concept",
-        body: "An Arduino Uno/Nano, a 9 V battery, a single-layer board and a basic second-order filter in a simple box. There was no user interface yet, and the connections were convoluted with no real microcontroller integration."
+        title: "Design 1: does it work",
+        body: "An Arduino, a 9 V battery and a basic filter on a single-layer board, in a plain box. No screen or buttons yet, and the wiring was a mess.",
+        figure: null
       },
       {
         title: "Design 2: moving to the ESP32",
-        body: "Switched to an ESP32 and a two-layer board, added buttons and an OLED, and moved to a Sallen-Key second-order filter. This revision had incorrect ADXL335 pin assignments and headers, and the filter had no buffer amplifier. The Tamagotchi-style enclosure idea came from this stage."
+        body: "We switched to an ESP32 and a two-layer board, and added buttons and a screen. The motion sensor was wired to the wrong pins and the filter had no buffer. The Tamagotchi idea came from this stage.",
+        figure: "assets/images/projects/solid-connections/repo/Documentation/Images/cad-enclosure-concept-angle-02.png"
       },
       {
-        title: "Design 3: corrected and complete",
-        body: "Fixed the accelerometer connections and ESP32 pin alignment, added a buffer amplifier to the filter, and implemented the full interface of buttons, OLED and LEDs. The enclosure was refined to be more ergonomic."
+        title: "Design 3: fixing it",
+        body: "Corrected pins, a buffered filter, and a working screen, buttons and lights.",
+        figure: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-pcb-powered-test-setup-01.webp"
       },
       {
-        title: "Enclosure prototypes 1 to 4",
-        body: "The enclosure was reworked when the PCB became double-sided, then gained M3 threaded inserts, button caps, an LED diffuser, an embossed logo, battery mounting and a USB port cover, with the geometry cleaned up for easy assembly."
+        title: "Four cases",
+        body: "The case changed when the board became double-sided. Later versions gained threaded inserts, button caps, a light diffuser, a battery mount and a cover for the USB port.",
+        figure: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-printed-parts-set-01.webp"
       },
       {
-        title: "Testing the assembled device",
-        body: "Integration tests used an oscilloscope, a multimeter and the Arduino serial plotter. System tests were one-minute walks and runs with the Revision 2 PCB in its enclosure, comparing the device's count against steps counted by the wearer."
+        title: "Testing",
+        body: "We checked the signals with an oscilloscope, then went for one-minute walks and runs and compared the device with steps counted by hand.",
+        figure: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-device-worn-on-shirt.jpg"
       }
     ],
     technicalHighlights: [
       {
-        title: "Analogue filter on the accelerometer",
-        body: "Each axis passes through a Sallen-Key second-order low-pass filter with a buffer amplifier. The design review lists 160 kΩ resistors, 33 nF capacitors and a 30 Hz cut-off. The filtered Z axis is also brought out on a BNC connector so the signal can be analysed directly."
+        title: "Cleaning up the signal",
+        body: "Each axis of the ADXL335 goes through a second-order low-pass filter (Sallen-Key, 30 Hz cut-off) with a buffer. The Z axis also comes out on a BNC connector, so you can see it on a scope.",
+        figure: "assets/images/projects/solid-connections/altium/schematic-top-level.png"
       },
       {
-        title: "Double-sided board",
-        body: "Through-hole parts sit on top and surface-mount parts underneath. The ADXL335 is mounted on top with its filter on the other side under the ESP32 to save space, and the board edges are bevelled."
+        title: "Both sides of the board",
+        body: "Large parts sit on top and small ones underneath. The motion sensor is on top with its filter directly on the other side, to save space.",
+        figure: "assets/images/projects/solid-connections/repo/Documentation/Images/render-pcb-with-barrel-jack-angle-01.png"
       },
       {
-        title: "Step detection",
-        body: "A threshold algorithm on acceleration magnitude classifies steps as walking (about 0.7 g) or running (about 2.2 g). Requiring two consecutive threshold crossings and tuning the detection window for typical walking and running speeds removed most false counts, and accelerations above 5 g are rejected."
+        title: "Counting a step",
+        body: "A step is a peak in acceleration: about 0.7 g for walking and 2.2 g for running. It has to cross the threshold twice in a row, which removed most false counts, and anything above 5 g is ignored.",
+        figure: "assets/images/projects/solid-connections/repo/Documentation/Images/flowchart-development-process.png"
       },
       {
         title: "Calibration and self-test",
-        body: "Calibration holds the device at +1 g and -1 g on each axis for 5 seconds and averages 100 samples to find the zero-g offset and sensitivity. Self-test toggles the ADXL335 self-test pin and compares the voltage change on each axis with the expected datasheet values."
+        body: "Calibration holds the device still each way up on every axis for 5 seconds and averages 100 readings. Self-test nudges the sensor electrically and checks that it responds as the datasheet says.",
+        figure: null
       },
       {
-        title: "Battery monitoring",
-        body: "A P-MOSFET switches the battery sense divider on only while Battery mode is active, so measuring the battery does not drain it. Voltages from 6.0 V to 9.0 V are read to within 0.2 V and shown as a percentage on the OLED and as a level on the LEDs."
+        title: "Battery level",
+        body: "The battery is only measured while Battery mode is open, so checking it does not drain it. It reads 6 to 9 V to within 0.2 V.",
+        figure: "assets/images/projects/solid-connections/altium/schematic-ui-interface.png"
       }
     ],
     tools: [
@@ -2896,6 +2912,36 @@ export const allProjects = [
       media: null
     },
     gallery: [
+      {
+        src: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-device-in-hand-front-view-01.jpg",
+        alt: "Switched on.",
+        caption: "Switched on."
+      },
+      {
+        src: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-device-worn-on-shirt.jpg",
+        alt: "Worn on the hip.",
+        caption: "Worn on the hip."
+      },
+      {
+        src: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-device-weight-on-scale.jpg",
+        alt: "124.9 g on the scale.",
+        caption: "124.9 g on the scale."
+      },
+      {
+        src: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-pcb-powered-test-setup-01.webp",
+        alt: "Powered up for testing.",
+        caption: "Powered up for testing."
+      },
+      {
+        src: "assets/images/projects/solid-connections/repo/Documentation/Images/render-exploded-assembly-angle-a.webp",
+        alt: "Everything that goes inside.",
+        caption: "Everything that goes inside."
+      },
+      {
+        src: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-enclosure-front-angle-01.jpg",
+        alt: "Printed case.",
+        caption: "Printed case."
+      },
       {
         src: "assets/images/projects/solid-connections/cad/device-assembly-iso.png",
         alt: "Device assembly, isometric view",
@@ -2968,32 +3014,35 @@ export const allProjects = [
       },
       {
         src: "assets/images/projects/solid-connections/repo/Documentation/Diagrams/diagram-system-block-v2.png",
-        alt: "Solid Connections system block diagram",
-        caption: "Updated system block diagram showing current cross-domain integration points."
+        alt: "How the parts connect.",
+        caption: "How the parts connect."
       },
       {
-        src: "assets/images/projects/solid-connections/repo/Documentation/Images/render-cad-exploded-assembly-purple.png",
-        alt: "Solid Connections CAD exploded render",
-        caption: "Exploded CAD render highlighting enclosure and internal assembly packaging."
+        src: "assets/images/projects/solid-connections/repo/Documentation/Images/render-cad-exploded-assembly-purple.webp",
+        alt: "Early case, taken apart.",
+        caption: "Early case, taken apart."
       },
       {
-        src: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-pcb-front-with-oled.jpg",
-        alt: "Solid Connections PCB and OLED hardware photo",
-        caption: "Hardware capture of PCB and OLED integration used during bringup and validation."
+        src: "assets/images/projects/solid-connections/repo/Documentation/Images/photo-pcb-front-with-oled.webp",
+        alt: "The finished board with its screen.",
+        caption: "The finished board with its screen."
       }
     ],
     lessonsLearned: [
       "Step counts were within 5% of hand-counted steps on one-minute walks and runs.",
-      "Counting through a change between walking and running was weaker, at up to 15% deviation.",
-      "Calibration came within 10% of the ADXL335 datasheet values after increasing to 100 samples over 5 seconds.",
-      "Step counts persisted across 10 reboots, and mode switching held up through more than 50 rapid button presses with 100 ms debouncing.",
-      "One bug was never resolved: self-test fails when the Z axis points in the positive direction. The same code passes on other step trackers and replacing the accelerometer did not fix it, leaving a circuit error as the likely cause."
+      "Changing between walking and running was weaker, at up to 15% off.",
+      "Calibration got within 10% of the datasheet once we took 100 readings over 5 seconds.",
+      "The count survived 10 restarts, and the buttons survived more than 50 quick presses.",
+      "We never solved one bug: self-test fails when Z points up. The same code passes on other step trackers and a new sensor did not help, so it is probably the circuit."
     ],
     futureWork: [
       "Find the cause of the Z-axis self-test failure.",
-      "Improve step counting across walk-to-run transitions, the weakest test result."
+      "Count better when someone changes between walking and running."
     ],
-    relatedProjects: ["john-stm", "robo-arm"]
+    relatedProjects: [
+      "john-stm",
+      "robo-arm"
+    ]
   }
 ];
 

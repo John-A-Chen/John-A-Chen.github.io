@@ -30,7 +30,9 @@ Short, separate pages; Work follows the opening screen on the home page.
 
 The main picture for a project is set in `pictures` in `assets/js/site.js`; without one, `heroImage` is used.
 CAD renders in a project's `cad/` folder are shown with the backdrop cut away: run `python tools/cad-renders/cutouts.py` after adding one.
-The Images section shows `heroImage`, `thumbnail`, `gallery` and the entries in `data/repo-images.js`.
+The Images section shows `heroImage`, `thumbnail`, `gallery` and the entries in `data/repo-images.js`. The first 12 show straight away and the rest open with a button, so put the best ones first.
+Give every image a short caption that says what is in it. In a process or highlight step, `figure` picks its picture and `figure: null` leaves it without one.
+Keep images local and under about 200 KB (WebP, 1400 px wide at most), so pages load on a phone.
 
 ## Editing Projects
 

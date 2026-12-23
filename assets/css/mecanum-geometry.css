@@ -105,6 +105,7 @@
   .calc-presets { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
+  .field input[type="range"], .field input[type="number"], .calc-presets button { height: auto; min-height: 44px; }
   .fingers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plot-grid { grid-template-columns: minmax(0, 1fr); }
 }

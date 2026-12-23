@@ -70,6 +70,8 @@ body { --tint: var(--sky); }
   .moving { flex: none; height: 36svh; }
 }
 @media (max-width: 560px) {
+  /* Leave room beside the canvas to keep scrolling the page */
+  .space canvas { height: 48svh; }
   .three { grid-template-columns: minmax(0, 1fr); }
   .row { grid-template-columns: minmax(0, 1fr) 4em; gap: 4px 12px; }
   .row span { grid-column: 1 / -1; }
