@@ -1915,206 +1915,247 @@ export const allProjects = [
     ]
   },
   {
-    "slug": "holoassist-ai",
-    "featured": true,
-    "title": "UR3e + RG2 in MuJoCo",
-    "subtitle": "My MuJoCo package for the UR3e arm and OnRobot RG2 gripper, and the grasping project around it.",
-    "year": "2026",
-    "status": "Package works; learned grasping parked",
-    "projectType": "Solo",
-    "tags": [
+    slug: "holoassist-ai",
+    featured: true,
+    title: "UR3e + RG2 in MuJoCo",
+    subtitle: "My MuJoCo package for the UR3e arm and OnRobot RG2 gripper, and the grasping project around it.",
+    year: "2026",
+    status: "Package and picking work; learned grasping parked",
+    projectType: "Solo",
+    tags: [
       "AI Robotics",
       "Simulation",
       "MuJoCo",
       "Reinforcement Learning",
       "ROS 2"
     ],
-    "thumbnail": "assets/images/projects/holoassist-ai/pick-and-place-loop.webp",
-    "heroImage": "assets/images/projects/holoassist-ai/pick-and-place-loop.webp",
-    "summary": "A small MuJoCo model of the UR3e with a working RG2 gripper, made during a team project on learned grasping.",
-    "overview": [
+    thumbnail: "assets/images/projects/holoassist-ai/pick-two-ways.webp",
+    heroImage: "assets/images/projects/holoassist-ai/pick-two-ways.webp",
+    summary: "A small MuJoCo model of the UR3e with a working RG2 gripper. It can pick up a cube from above or at 45 degrees, and I measured how well each one works.",
+    overview: [
       "A MuJoCo (MJCF) model of a Universal Robots UR3e with an OnRobot RG2 gripper, plus a small scene with a cube to pick up. It opens without a ROS workspace."
     ],
-    "problem": [
+    problem: [
       "I wanted the arm and gripper from our ROS 2 work as one small model I could open straight in MuJoCo and try things with. Mostly for fun."
     ],
-    "role": [
+    role: [
       "Ported Tony Le's RG2 and Universal Robots' UR3e ROS 2 descriptions into one MuJoCo model, matched the frames and added the demo",
       "In the team project: the MuJoCo simulation and staged policies, the move to Ignition Gazebo, and the project website"
     ],
-    "tools": [
+    tools: [
       "MuJoCo",
       "Python",
       "ROS 2 Humble",
       "PPO"
     ],
-    "links": {
-      "repo": "https://github.com/John-A-Chen/onrobot-rg2-mujoco",
-      "calculator": {
-        "href": "https://sebastian-baudille.github.io/HoloAssist-AI/",
-        "label": "HoloAssist AI team site"
+    links: {
+      repo: "https://github.com/John-A-Chen/onrobot-rg2-mujoco",
+      calculator: {
+        href: "https://sebastian-baudille.github.io/HoloAssist-AI/",
+        label: "HoloAssist AI team site"
       }
     },
-    "gallery": [
+    gallery: [
       {
-        "src": "assets/images/projects/holoassist-ai/how-it-fits.svg",
-        "alt": "Where each piece comes from.",
-        "caption": "Where each piece comes from."
+        src: "assets/images/projects/holoassist-ai/pick-two-ways.webp",
+        alt: "Straight down and at 45 degrees, side by side.",
+        caption: "Straight down and at 45 degrees, side by side."
       },
       {
-        "src": "assets/images/projects/holoassist-ai/open-closed.png",
-        "alt": "Open and closed, from the same model.",
-        "caption": "Open and closed, from the same model."
+        src: "assets/images/projects/holoassist-ai/two-grasps.webp",
+        alt: "Closing on the cube both ways.",
+        caption: "Closing on the cube both ways."
       },
       {
-        "src": "assets/images/projects/holoassist-ai/grasp.png",
-        "alt": "UR colours back, closing on the cube.",
-        "caption": "UR colours back, closing on the cube."
+        src: "assets/images/projects/holoassist-ai/where-it-works.webp",
+        alt: "Where each grasp works, out of 600 random cube positions.",
+        caption: "Where each grasp works, out of 600 random cube positions."
       },
       {
-        "src": "assets/images/projects/holoassist-ai/pick-and-place-loop.webp",
-        "alt": "The full run.",
-        "caption": "The full run."
+        src: "assets/images/projects/holoassist-ai/position-error.webp",
+        alt: "How often it still works when the arm is told the wrong place.",
+        caption: "How often it still works when the arm is told the wrong place."
       },
       {
-        "src": "assets/images/projects/holoassist-ai/carry.png",
-        "alt": "Carrying the cube across.",
-        "caption": "Carrying the cube across."
+        src: "assets/images/projects/holoassist-ai/how-it-fits.svg",
+        alt: "Where each piece comes from.",
+        caption: "Where each piece comes from."
       },
       {
-        "src": "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering.gif",
-        "alt": "A teammate's clustering finding the cubes.",
-        "caption": "A teammate's clustering finding the cubes."
+        src: "assets/images/projects/holoassist-ai/open-closed.png",
+        alt: "Open and closed, from the same model.",
+        caption: "Open and closed, from the same model."
       },
       {
-        "src": "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif",
-        "alt": "A learned MuJoCo policy from the project.",
-        "caption": "A learned MuJoCo policy from the project."
+        src: "assets/images/projects/holoassist-ai/grasp.png",
+        alt: "The proper UR colours.",
+        caption: "The proper UR colours."
       },
       {
-        "src": "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif",
-        "alt": "A teammate's Isaac Sim training.",
-        "caption": "A teammate's Isaac Sim training."
+        src: "assets/images/projects/holoassist-ai/pick-and-place-loop.webp",
+        alt: "The first version, straight down only.",
+        caption: "The first version, straight down only."
+      },
+      {
+        src: "assets/images/projects/holoassist-ai/carry.png",
+        alt: "Carrying the cube across.",
+        caption: "Carrying the cube across."
+      },
+      {
+        src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering.gif",
+        alt: "A teammate's clustering finding the cubes.",
+        caption: "A teammate's clustering finding the cubes."
+      },
+      {
+        src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif",
+        alt: "A learned MuJoCo policy from the project.",
+        caption: "A learned MuJoCo policy from the project."
+      },
+      {
+        src: "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif",
+        alt: "A teammate's Isaac Sim training.",
+        caption: "A teammate's Isaac Sim training."
       }
     ],
-    "lessonsLearned": [
+    lessonsLearned: [
       "RL progress depends heavily on observation design, action scale, and environment fidelity; training plots need interpretation, not just display.",
       "The policies were never run on the real arm, because we were not allowed to.",
       "Gazebo cannot run environments in parallel unless it is headless, and a headless run cannot be checked by eye, so we used other methods for training."
     ],
-    "relatedProjects": [
+    relatedProjects: [
       "holoassist",
       "forestguard",
       "matlab-welding-robot"
     ],
-    "chapters": [
+    chapters: [
       {
-        "id": "package",
-        "label": "The package",
-        "parts": [
+        id: "package",
+        label: "The package",
+        parts: [
           {
-            "title": "Why a separate model",
-            "text": [
+            title: "Why a separate model",
+            text: [
               "Our ROS 2 setup needs a workspace, a driver and a launch file before you can see anything. I wanted one folder I could open straight in MuJoCo and poke at.",
               "The gripper is not my design. It is OnRobot's RG2, and the ROS 2 description of it, the one our arm setup used, is Tony Le's. The arm is from Universal Robots' description. Both are linked as git submodules. What I made is the MuJoCo version that puts them together."
             ],
-            "figures": [
+            figures: [
               "assets/images/projects/holoassist-ai/how-it-fits.svg"
             ]
           }
         ]
       },
       {
-        "id": "gripper",
-        "label": "The gripper",
-        "parts": [
+        id: "gripper",
+        label: "The gripper",
+        parts: [
           {
-            "title": "One motor, two moving fingers",
-            "text": [
+            title: "One motor, two moving fingers",
+            text: [
               "The RG2 is a four-bar parallel jaw: each side has an outer knuckle, an inner knuckle and a fingertip, and the tips stay parallel while they close. Tony Le's description expresses this with URDF mimic joints. In my MuJoCo version I drive one joint and tie the other five to it with equality constraints, with the fingertips on the opposite sign so they stay parallel.",
               "The driven joint goes from 0 (open) to 0.8 rad (closed). I also had to switch off collisions between neighbouring links, otherwise the linkage fights itself."
             ],
-            "figures": [
+            figures: [
               "assets/images/projects/holoassist-ai/open-closed.png"
             ]
           }
         ]
       },
       {
-        "id": "arm",
-        "label": "The arm",
-        "parts": [
+        id: "arm",
+        label: "The arm",
+        parts: [
           {
-            "title": "Frames",
-            "text": [
+            title: "Frames",
+            text: [
               "This one was annoying. Rotations written as Euler angles that looked equivalent put the tool the wrong way round in MuJoCo. Writing the multi-axis ones as quaternions, checked against the ROS 2 model, fixed it."
             ],
-            "figures": []
+            figures: []
           },
           {
-            "title": "Why it was grey",
-            "text": [
+            title: "Why it was grey",
+            text: [
               "MuJoCo could not load UR's Collada visual meshes here, so a script converts them to OBJ. MuJoCo gives each mesh one colour, so the script splits every part by colour. In December 2026 I got it back to the proper UR blue and greys."
             ],
-            "figures": [
+            figures: [
               "assets/images/projects/holoassist-ai/grasp.png"
             ]
           }
         ]
       },
       {
-        "id": "demo",
-        "label": "The demo",
-        "parts": [
+        id: "demo",
+        label: "Picking",
+        parts: [
           {
-            "title": "Pick it up, put it down",
-            "text": [
-              "Added in December 2026 with an AI coding assistant. The script works out joint angles for a gripper-pointing-down pose (damped least squares inverse kinematics), eases between them, closes, lifts, moves and opens. The cube is 4 cm and 50 g, and it finished 14 mm from the target in the recorded run.",
-              "It is scripted. It knows where the cube is, and there is no camera or learning in it."
+            title: "Two ways to pick it up",
+            text: [
+              "Added in December 2026 with an AI coding assistant. The arm can now pick up a cube from straight above or leaning over at 45 degrees, even when the cube is turned.",
+              "It is still scripted. It is told where the cube is, and there is no camera or learning in it."
             ],
-            "figures": [
-              "assets/images/projects/holoassist-ai/pick-and-place-loop.webp"
+            figures: [
+              "assets/images/projects/holoassist-ai/pick-two-ways.webp"
             ]
           },
           {
-            "title": "Halfway",
-            "text": [
-              "The friction between the pads and the cube is all that holds it, so if the grip or contact settings are off it just slides out."
+            title: "Fixing the miss",
+            text: [
+              "The first version left the cube 14 mm from the target. Most of that was the arm sagging under its own weight, which a real UR arm corrects for and my simulation did not.",
+              "Friction is all that holds the cube, so it also crept slowly through the fingers. Gripping slightly lower and changing the contact settings stopped that. Straight down, the typical miss is now 0.8 mm."
             ],
-            "figures": [
-              "assets/images/projects/holoassist-ai/carry.png"
+            figures: [
+              "assets/images/projects/holoassist-ai/two-grasps.webp"
+            ]
+          },
+          {
+            title: "Which way is better",
+            text: [
+              "I tried 600 random cube positions with each. Straight down is more precise, but it runs out of reach about 40 cm from the base, so it placed 430 of the 600.",
+              "At 45 degrees it placed 564, with a typical miss of 3.7 mm. It has to lean sideways, because leaning towards or away from the base did not work."
+            ],
+            figures: [
+              "assets/images/projects/holoassist-ai/where-it-works.webp"
+            ]
+          },
+          {
+            title: "If the camera is wrong",
+            text: [
+              "A real camera is always a bit off, so I told the arm the wrong place on purpose, 200 cubes at a time. Straight down still worked 97% of the time when it was 15 mm out. At 45 degrees it started to drop past 6 mm.",
+              "All of this is simulation, with one 4 cm, 50 g cube."
+            ],
+            figures: [
+              "assets/images/projects/holoassist-ai/position-error.webp"
             ]
           }
         ]
       },
       {
-        "id": "project",
-        "label": "Where it came from",
-        "parts": [
+        id: "project",
+        label: "Where it came from",
+        parts: [
           {
-            "title": "HoloAssist AI",
-            "text": [
+            title: "HoloAssist AI",
+            text: [
               "A team add-on to HoloAssist: find coloured cubes with an RGB-D camera, then learn to pick them up. A teammate's point-cloud clustering found the cubes to within about 1.6 cm in simulation."
             ],
-            "figures": [
+            figures: [
               "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/clustering.gif"
             ]
           },
           {
-            "title": "My side of it",
-            "text": [
+            title: "My side of it",
+            text: [
               "I did the MuJoCo simulation and the staged policies, the move to Ignition Gazebo and the project website. My first training scene had a gripper that was just an open or closed flag. I made this package, with fingers that actually move, in June 2026 during the project."
             ],
-            "figures": [
+            figures: [
               "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/mujoco.gif"
             ]
           },
           {
-            "title": "Where it stopped",
-            "text": [
+            title: "Where it stopped",
+            text: [
               "We went Gazebo, then Ignition, then MuJoCo, and a teammate tried Isaac Sim. No single learned policy ever did the whole pick and place, and nothing ran on the real arm. It is parked there."
             ],
-            "figures": [
+            figures: [
               "https://sebastian-baudille.github.io/HoloAssist-AI/screenshots/isaacsim.gif"
             ]
           }
