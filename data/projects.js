@@ -2852,7 +2852,7 @@ export const allProjects = [
     featured: true,
     title: "ESP32 Step Tracker",
     subtitle: "A wearable step counter with our own circuit board, in a case inspired by a Tamagotchi.",
-    year: "2025-2026",
+    year: "2025",
     status: "Finished and tested",
     projectType: "Project",
     tags: [

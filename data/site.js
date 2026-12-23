@@ -114,7 +114,7 @@ export const siteProfile = {
     },
     {
       title: "MVP (Mechanical)",
-      note: "Award / UTS Motorsports Autonomous / Nov 2025"
+      note: "Award / UTS Motorsports Autonomous / 2024"
     },
     {
       title: "First Place, Inter-University Design Competition",
