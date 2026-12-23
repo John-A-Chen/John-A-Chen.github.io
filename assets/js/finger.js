@@ -1,8 +1,8 @@
 // Finger linkage calculator: the whole finger moves together and every link can be tuned.
 
-import { $, FONT, buildFields, css, download, dxfText, plot, setup } from "./calc-tools.js?v=202612231140";
-import { FINGERS, atStraight, straight, sweep } from "./finger-model.js?v=202612231140";
-import { initTabs } from "./site.js?v=202612231140";
+import { $, FONT, buildFields, css, download, dxfText, plot, setup } from "./calc-tools.js?v=202612231143";
+import { FINGERS, atStraight, straight, sweep } from "./finger-model.js?v=202612231143";
+import { initTabs } from "./site.js?v=202612231143";
 
 // ---------------------------------------------------------------- inputs
 const mm = (id, label, min, max) => ({ id, label, min, max, step: 0.05, value: FINGERS.index.dims[id] });

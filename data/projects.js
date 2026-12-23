@@ -1840,7 +1840,7 @@ export const allProjects = [
           {
             "title": "Learn the track, then drive it properly",
             "text": [
-              "Added in December 2026, with an AI coding assistant (Claude). Record one lap, smooth a line through it inside the walls, plan a speed for every point from how tight the corner is, and follow it with a small C++ node. 75.2 s."
+              "Added in December 2026, with an AI coding assistant. Record one lap, smooth a line through it inside the walls, plan a speed for every point from how tight the corner is, and follow it with a small C++ node. 75.2 s."
             ],
             "figures": [
               "assets/images/projects/self-driving-car/racing-line-map.png",
@@ -2069,7 +2069,7 @@ export const allProjects = [
           {
             "title": "Pick it up, put it down",
             "text": [
-              "Added in December 2026 with an AI coding assistant (Claude). The script works out joint angles for a gripper-pointing-down pose (damped least squares inverse kinematics), eases between them, closes, lifts, moves and opens. The cube is 4 cm and 50 g, and it finished 14 mm from the target in the recorded run.",
+              "Added in December 2026 with an AI coding assistant. The script works out joint angles for a gripper-pointing-down pose (damped least squares inverse kinematics), eases between them, closes, lifts, moves and opens. The cube is 4 cm and 50 g, and it finished 14 mm from the target in the recorded run.",
               "It is scripted. It knows where the cube is, and there is no camera or learning in it."
             ],
             "figures": [
@@ -2531,7 +2531,7 @@ export const allProjects = [
           {
             "title": "Going back to it",
             "text": [
-              "In December 2026 I went back with an AI coding assistant (Claude). The new one is simple: look, pick the nearest unchecked tree, drive to 1.5 m short of it facing it, stop and look, repeat, then go home. If Nav2 cannot reach a tree it gets skipped. Top speed went from 1.0 to 0.5 m/s with much gentler acceleration."
+              "In December 2026 I went back with an AI coding assistant. The new one is simple: look, pick the nearest unchecked tree, drive to 1.5 m short of it facing it, stop and look, repeat, then go home. If Nav2 cannot reach a tree it gets skipped. Top speed went from 1.0 to 0.5 m/s with much gentler acceleration."
             ],
             "figures": [
               "assets/images/projects/forestguard/report/behaviour.svg"

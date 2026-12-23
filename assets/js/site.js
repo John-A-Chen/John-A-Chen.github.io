@@ -1,4 +1,4 @@
-import { siteProfile } from "../../data/site.js?v=202612231140";
+import { siteProfile } from "../../data/site.js?v=202612231143";
 
 const root = document.body.dataset.root || "";
 const asset = (path) => (/^(https?:|data:)/.test(path) ? path : encodeURI(root + path));
