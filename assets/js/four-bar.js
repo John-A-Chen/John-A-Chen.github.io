@@ -1,8 +1,8 @@
 // Four-bar linkage calculator.
 // O2 is at (0, 0) and O4 at (d, 0). The input link a turns about O2 and the output link c about O4.
 
-import { $, DEG, FONT, buildFields, css, download, dxfText, plot, setup } from "./calc-tools.js?v=202612231643";
-import { initTabs } from "./site.js?v=202612231643";
+import { $, DEG, FONT, buildFields, css, download, dxfText, plot, setup } from "./calc-tools.js?v=202612241827";
+import { initTabs } from "./site.js?v=202612241827";
 
 // ---------------------------------------------------------------- inputs
 const P = {};

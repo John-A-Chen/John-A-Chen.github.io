@@ -1,4 +1,4 @@
-import { disciplines, jobs } from "../../data/skills.js?v=202612231643";
+import { disciplines, jobs } from "../../data/skills.js?v=202612241827";
 
 const W = 1280;
 const H = 560;

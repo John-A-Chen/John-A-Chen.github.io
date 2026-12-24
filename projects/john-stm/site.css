@@ -1,0 +1,27 @@
+/* Desk cube write-ups. Loads after the main site.css and the robot hand's site.css. */
+body { --tint: var(--mint); }
+.doc th[scope] { width: 15em; color: #fff; vertical-align: top; }
+.doc th + th { padding-left: 24px; }
+.doc td { line-height: 1.5; }
+.doc td + td, .doc th + td { padding-left: 24px; }
+.doc .fold-body > p { max-width: 46em; }
+.doc .fold-body > * + p, .doc .fold-body > * + ul, .doc .fold-body > * + ol { margin-top: 14px; }
+.doc .fold-body > * + h3, .doc .wide-table + h3 { margin-top: 40px; }
+.doc figure { margin-top: 20px; }
+.doc .wide-table { margin-top: 14px; }
+.doc ol { padding-left: 1.4em; list-style: decimal; }
+.doc li + li { margin-top: 6px; }
+.doc .fold-body ul:not(.lines) { padding-left: 1.2em; list-style: disc; }
+.parts th[scope] { width: 13em; }
+.wait { color: var(--yellow); }
+
+/* Pin map and voltage plots */
+.chip svg, .wave { display: block; width: 100%; height: auto; }
+.chip { overflow-x: auto; }
+.chip svg { min-width: 700px; }
+.plot { overflow-x: auto; }
+.plot .wave { min-width: 620px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 4px; font-size: .9rem; }
+.key i { display: inline-block; width: 11px; height: 11px; margin-right: 7px; }
+.case-hero img.fit { object-fit: contain; background: #10161e; }
+.read { margin-left: auto; color: #fff; font-variant-numeric: tabular-nums; }

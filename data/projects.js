@@ -1726,7 +1726,7 @@ export const allProjects = [
     ],
     "role": [
       "Wrote the original C++ controllers, LiDAR processing and mission code.",
-      "In December 2026 I added speed control, a racing line, a trained policy and a way to click out a route. I used an AI coding assistant for this work and the drift experiments.",
+      "In December 2026 I added speed control, a racing line, a trained policy and a way to click out a route. I also ran the drift experiments.",
       "The course supplied the simulator, car model and vehicle interface."
     ],
     "tools": [
@@ -2089,7 +2089,7 @@ export const allProjects = [
           {
             title: "Two ways to pick it up",
             text: [
-              "In December 2026 I added two scripted picks with an AI coding assistant. I could approach the cube vertically or tilt the gripper 45° to the side. I also varied the rotation of the cube on the table.",
+              "In December 2026 I added two scripted picks. I could approach the cube vertically or tilt the gripper 45° to the side. I also varied the rotation of the cube on the table.",
               "For these tests I gave the script the cube position directly. That let me check the mechanics of the pick independently of the camera and the policies we trained at uni."
             ],
             figures: [
@@ -2197,7 +2197,7 @@ export const allProjects = [
       "Built the PySide6 interface for driving the Husky, setting waypoints and checking the tree log",
       "Set up the simulated cameras and LiDAR and combined their detections",
       "Worked on the forest generator and adjusted tree spacing and trunk diameters",
-      "Reworked the inspection sequence and fixed the trunk detector in December 2026 with an AI coding assistant"
+      "Reworked the inspection sequence and fixed the trunk detector in December 2026"
     ],
     "tools": [
       "ROS 2 Humble",
@@ -2573,7 +2573,7 @@ export const allProjects = [
           {
             "title": "Going back to it",
             "text": [
-              "In December 2026 I revisited the behaviour with an AI coding assistant. The Husky now picks the nearest unchecked tree, stops 1.5 m short of it, faces it and checks the colour. If Nav2 can’t reach it, the Husky skips that tree. Once it’s finished, it heads home. I also halved the top speed from 1.0 to 0.5 m/s and reduced the acceleration."
+              "In December 2026 I revisited the behaviour. The Husky now picks the nearest unchecked tree, stops 1.5 m short of it, faces it and checks the colour. If Nav2 can’t reach it, the Husky skips that tree. Once it’s finished, it heads home. I also halved the top speed from 1.0 to 0.5 m/s and reduced the acceleration."
             ],
             "figures": [
               "assets/images/projects/forestguard/report/behaviour.svg"
@@ -2621,9 +2621,9 @@ export const allProjects = [
     ],
     featured: true,
     title: "STM32 Desk Cube",
-    subtitle: "I started off making a Pomodoro timer for my desk. By the second board revision I was trying to fit a display, battery, buzzer and vibration motor into a cube.",
+    subtitle: "I started off making a Pomodoro timer for my desk. Three boards later, it’s a 60 mm cube with a touchscreen, wireless charging and a speaker.",
     year: "2026",
-    status: "Board made, waiting on the right parts",
+    status: "Third board routed, not ordered yet",
     projectType: "Solo",
     tags: [
       "PCB Design",
@@ -2639,10 +2639,10 @@ export const allProjects = [
       "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Mockup A.png",
       "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Mockup B.png"
     ],
-    summary: "It started as a Pomodoro timer and grew into a clock, timer and desk toy in one. I designed the circuit board in Altium and the case in SolidWorks.",
+    summary: "It started as a Pomodoro timer and grew into a clock, timer and desk toy in one. I’m on the third circuit board, which is routed in Altium but not built yet.",
     overview: [
-      "I designed the Desk Cube around an STM32L476. The idea is to use it as a clock and timer, with three buttons and a motion sensor so I can change what it does by turning it over.",
-      "I’ve made the board and printed three versions of the case. The wrong parts arrived with the first order, so I haven’t powered it up yet."
+      "The idea is a clock and timer with three buttons and a motion sensor, so I can change what it does by turning it over. The second board used an STM32L432. The third uses an STM32U575, which has enough memory for a bigger touchscreen.",
+      "I had the second board made and printed three versions of its case. The order had the wrong parts, and a review then found wiring faults in the circuit itself. I started a third board in December 2026, with the schematics, layout and checks scripted in Altium."
     ],
     problem: [
       "I wanted to design the electronics and the enclosure together. Where I put a button in Altium determines where I need a hole in the case, and moving it later means changing both.",
@@ -2650,20 +2650,21 @@ export const allProjects = [
     ],
     role: [
       "Came up with the idea and features",
-      "Drew the schematics for power, microcontroller and peripherals",
-      "Laid out and routed both versions of the board",
+      "Drew the schematics for the first two boards",
+      "Laid out and routed the first two boards",
       "Designed and printed the cases",
-      "Prepared the files for manufacture"
+      "Prepared the files for manufacture",
+      "Set the requirements, parts and placement for the third board"
     ],
     process: [
       {
         title: "Choosing what goes in",
-        body: "A timer, a clock and maybe modes that change when you turn it over. That set the parts: a 1.69 inch screen, a motion sensor, three buttons, a buzzer and a vibration motor.",
+        body: "A timer, a clock and maybe modes that change when you turn it over. That set the parts for the first two boards: a 1.69 inch screen, a motion sensor, three buttons, a buzzer and a vibration motor.",
         figure: "assets/images/projects/john-stm/repo/hardware/parts/display-1-69-st7789v2/snapshot/Top Display 1.69 ST7789V2.jpg"
       },
       {
         title: "Power",
-        body: "I used USB-C for the input, a charging circuit for the single LiPo cell and a regulator to supply 3.3 V to the logic.",
+        body: "On the second board I used USB-C for the input, a charging circuit for the single LiPo cell and a regulator to supply 3.3 V to the logic.",
         figure: "assets/images/projects/john-stm/altium/schematic-power.png"
       },
       {
@@ -2685,13 +2686,28 @@ export const allProjects = [
         title: "Getting it made",
         body: "JLCPCB found a problem with the board outline. Now I check the outline, drill holes and every layer before ordering.",
         figure: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Front.png"
+      },
+      {
+        title: "Finding out what went wrong",
+        body: "The order had 100 pF capacitors where I needed 0.1 µF, because I’d typed new values over one library part. The USB protection diodes were backwards, and the reset, battery reading and buzzer circuits were wired wrong. A new layout wouldn’t have fixed any of that.",
+        figure: null
+      },
+      {
+        title: "Third board",
+        body: "It’s 45 mm square with 131 parts and four layers. It has a 2.16 inch touchscreen, MagSafe-style charging, USB-C and a speaker. One chip now handles charging, battery level and 3.3 V. Altium finds no shorts or missing connections. <a href=\"john-stm/design.html\">See the full design</a>.",
+        figure: "assets/images/projects/john-stm/board-3/board-front.webp"
+      },
+      {
+        title: "Simulating the USB port",
+        body: "In LTspice, plugging in USB pulled its 5 V down to about 2 V, and the charger could get stuck retrying. Adding one resistor and one capacitor makes the power turn on slowly, and the simulated voltage stays above 4.6 V. I still need to measure it on a real board. <a href=\"john-stm/checks.html#usb\">See the simulation</a>.",
+        figure: "assets/images/projects/john-stm/board-3/usb-simulation.webp"
       }
     ],
     technicalHighlights: [
       {
-        title: "Three sheets",
-        body: "Power, microcontroller and peripherals each have their own schematic sheet, so it is easy to find things.",
-        figure: "assets/images/projects/john-stm/altium/schematic-mcu.png"
+        title: "Separate sheets",
+        body: "Power, microcontroller and peripherals each have their own schematic sheet, and the third board adds one for the screen.",
+        figure: "assets/images/projects/john-stm/board-3/schematic-power.webp"
       },
       {
         title: "A proper ground",
@@ -2700,26 +2716,60 @@ export const allProjects = [
       },
       {
         title: "Board and case together",
-        body: "The board, screen and battery are all modelled in the case, so I could check the fit before printing anything.",
+        body: "For the second board, I modelled the board, screen and battery in the case, so I could check the fit before printing anything.",
         figure: "assets/images/projects/john-stm/cad/enclosure-assembly-top.png"
       }
     ],
     tools: [
       "Altium Designer",
       "SolidWorks",
-      "STM32L476",
+      "LTspice",
+      "STM32U575",
       "3D printing",
       "JLCPCB"
     ],
     links: {
+      tool: {
+        href: "john-stm/design.html",
+        label: "Read the design write-up"
+      },
+      calculator: {
+        href: "john-stm/checks.html",
+        label: "Checks and simulation"
+      },
       repo: "https://github.com/John-A-Chen/John-STM/",
       cad: "https://github.com/John-A-Chen/John-STM/tree/main/hardware/enclosure",
-      drawings: "https://github.com/John-A-Chen/John-STM/blob/main/hardware/pcb/exports/John%20STM.pdf",
+      drawings: "https://github.com/John-A-Chen/John-STM/tree/main/hardware/pcb/altium-board3",
       print: "https://github.com/John-A-Chen/John-STM/tree/main/docs/production%20file",
-      docs: "https://github.com/John-A-Chen/John-STM#readme",
+      documentation: "https://github.com/John-A-Chen/John-STM/blob/main/docs/Desk%20Cube%20Board%203.pdf",
       media: "https://github.com/John-A-Chen/John-STM/tree/main/docs/screenshots"
     },
     gallery: [
+      {
+        src: "assets/images/projects/john-stm/board-3/board.webp",
+        alt: "Third board, front and back, drawn to scale.",
+        caption: "Third board, front and back, drawn to scale."
+      },
+      {
+        src: "assets/images/projects/john-stm/board-3/board-front.webp",
+        alt: "Third board, the side that faces the screen.",
+        caption: "Third board, the side that faces the screen."
+      },
+      {
+        src: "assets/images/projects/john-stm/board-3/copper.webp",
+        alt: "Third board, top and bottom copper.",
+        caption: "Third board, top and bottom copper."
+      },
+      {
+        src: "assets/images/projects/john-stm/board-3/usb-simulation.webp",
+        alt: "Simulated USB voltage when the cable goes in, before and after the fix.",
+        caption: "Simulated USB voltage when the cable goes in, before and after the fix."
+      },
+      {
+        src: "assets/images/projects/john-stm/board-3/schematic-power.webp",
+        alt: "Third board, power schematic.",
+        caption: "Third board, power schematic."
+      },
       {
         src: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Mockup A.png",
         alt: "Screen, second board and battery stacked up.",
@@ -2779,22 +2829,22 @@ export const allProjects = [
       },
       {
         src: "assets/images/projects/john-stm/altium/schematic-mcu.png",
-        alt: "MCU schematic sheet",
-        caption: "MCU schematic sheet.",
+        alt: "Second board, MCU schematic sheet",
+        caption: "Second board, MCU schematic sheet.",
         group: "Altium",
         source: "altium-pdf"
       },
       {
         src: "assets/images/projects/john-stm/altium/schematic-power.png",
-        alt: "Power schematic sheet: battery sense, charger and 3.3 V regulator",
-        caption: "Power schematic sheet: battery sense, charger and 3.3 V regulator.",
+        alt: "Second board, power schematic sheet: battery sense, charger and 3.3 V regulator",
+        caption: "Second board, power schematic sheet: battery sense, charger and 3.3 V regulator.",
         group: "Altium",
         source: "altium-pdf"
       },
       {
         src: "assets/images/projects/john-stm/altium/schematic-peripherals.png",
-        alt: "Peripherals schematic sheet",
-        caption: "Peripherals schematic sheet.",
+        alt: "Second board, peripherals schematic sheet",
+        caption: "Second board, peripherals schematic sheet.",
         group: "Altium",
         source: "altium-pdf"
       },
@@ -2828,13 +2878,13 @@ export const allProjects = [
       "I’d settle on the position of the screen, buttons and connectors before routing the next board. They’re the parts that also affect the case.",
       "Via-in-pad and the power circuit took me the longest to get my head around.",
       "The outline issue JLCPCB picked up gave me a reason to check the exported Gerbers separately from the board in Altium.",
-      "Check the parts list as carefully as the board. The first order came with the wrong parts."
+      "Check the part number behind every value. That’s how the wrong capacitors got ordered."
     ],
     futureWork: [
-      "Order the right parts, then power it up one section at a time, starting with 3.3 V.",
-      "Write the firmware.",
-      "Do impedance calculations for the routed signals.",
-      "Use polygon pours properly, now that I have learned them, and tidy the silkscreen."
+      "Buy the screen and check its cable against the board before ordering.",
+      "Give every resistor and capacitor a real part number.",
+      "Power it up one circuit at a time, starting with 3.3 V.",
+      "Write the firmware and design the new case."
     ],
     relatedProjects: [
       "solid-connections",
