@@ -2694,7 +2694,7 @@ export const allProjects = [
       },
       {
         title: "Third board",
-        body: "It’s 45 mm square with 131 parts and four layers. It has a 2.16 inch touchscreen, MagSafe-style charging, USB-C and a speaker. One chip now handles charging, battery level and 3.3 V. Altium finds no shorts or missing connections. <a href=\"john-stm/design.html\">See the full design</a>.",
+        body: "It’s 45 mm square with 129 parts and four layers. It has a 2.16 inch touchscreen, MagSafe-style charging, USB-C and a speaker. One chip now handles charging, battery level and 3.3 V. Altium finds no shorts or missing connections. <a href=\"john-stm/design.html\">See the full design</a>.",
         figure: "assets/images/projects/john-stm/board-3/board-front.webp"
       },
       {
