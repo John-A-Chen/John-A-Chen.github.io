@@ -1,8 +1,8 @@
 // Mecanum wheel geometry calculator.
 // Wheel axis is z. One roller's axis passes through (d, 0, 0) with direction (0, sin a, cos a).
 
-import { $, DEG, FONT, buildFields, css, download, dxfText, plot, setup } from "./calc-tools.js?v=202612252100";
-import { initTabs } from "./site.js?v=202612252100";
+import { $, DEG, FONT, buildFields, css, download, dxfText, plot, setup } from "./calc-tools.js?v=202612252338";
+import { initTabs } from "./site.js?v=202612252338";
 
 // ---------------------------------------------------------------- inputs
 const P = {};

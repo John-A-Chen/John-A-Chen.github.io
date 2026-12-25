@@ -1,5 +1,5 @@
-import { projects } from "../../data/projects.js?v=202612252100";
-import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=202612252100";
+import { projects } from "../../data/projects.js?v=202612252338";
+import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=202612252338";
 
 const hand = document.getElementById("hand");
 const motion = document.getElementById("motion");
