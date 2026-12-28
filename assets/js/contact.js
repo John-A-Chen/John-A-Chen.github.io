@@ -1,4 +1,4 @@
-import { siteProfile } from "./site.js?v=202612252338";
+import { siteProfile } from "./site.js?v=202612281911";
 
 document.getElementById("socials").innerHTML = siteProfile.socials
   .filter((social) => social.label !== "LinkedIn")

@@ -21,7 +21,7 @@ export const siteProfile = {
       label: "PCB",
       title: "Embedded hardware",
       body: "Schematic, layout and enclosure designed together.",
-      image: "assets/images/projects/john-stm/repo/docs/screenshots/PCB2 Mockup A.png",
+      image: "assets/images/projects/john-stm/cube/circuit-board.webp",
       href: "projects/john-stm.html"
     },
     {

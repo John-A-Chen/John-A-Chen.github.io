@@ -1,4 +1,4 @@
-import { siteProfile } from "../../data/site.js?v=202612252338";
+import { siteProfile } from "../../data/site.js?v=202612281911";
 
 const root = document.body.dataset.root || "";
 const asset = (path) => (/^(https?:|data:)/.test(path) ? path : encodeURI(root + path));
@@ -27,7 +27,7 @@ const home = (name) => `assets/images/home/${name}.webp`;
 const cutOut = (name) => `assets/images/cut/${name}.webp`;
 const pictures = {
   "robo-arm": { src: home("hand-point"), alt: "Robot hand with one finger pointing and three curled" },
-  "john-stm": { src: cutOut("john-stm/enclosure-assembly-iso"), cut: true, alt: "CAD render of the desk cube with its screen and circuit board visible through a clear case" },
+  "john-stm": { src: cutOut("john-stm/desk-cube"), cut: true, alt: "Render of the ivory desk cube with a coral top, a red pixel heart on its side and 10:09 on its screen" },
   "solid-connections": { src: cutOut("solid-connections/device-assembly-iso"), cut: true, alt: "CAD render of the pink step tracker with its small screen and side connector" },
   "mecanum-wheel-study": { src: cutOut("mecanum-wheel-study/wheel-assembly-latest-iso"), cut: true, alt: "CAD render of a mecanum wheel with black angled rollers around a grey hub" },
   "test-bench-vehicle": { src: cutOut("test-bench-vehicle/chassis-7-iso"), cut: true, alt: "CAD render of the four-wheeled test-bench chassis" },
