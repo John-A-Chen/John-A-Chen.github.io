@@ -33,7 +33,7 @@
     </header>
     <main id="main-content">
       <section class="opening">
-        <video id="hand" src="assets/images/home/i8.mp4" poster="assets/images/home/i8-0.webp" width="1280" height="960" muted loop playsinline aria-label="Iteration 8 simulation. The thumb rolls under the index finger, then the fingers close in sequence."></video>
+        <video id="hand" src="assets/images/home/i8-mobile.mp4" preload="metadata" poster="assets/images/home/i8-0.webp" width="720" height="540" muted loop playsinline aria-label="Iteration 8 simulation. The thumb rolls under the index finger, then the fingers close in sequence."></video>
         <div class="opening-text">
           <h1>John Alfred Chen</h1>
           <p>I’m a mechanical and mechatronic engineering student at UTS in Sydney, graduating in 2027. I currently work as a mechanical engineering intern at Toshiba.</p>
@@ -42,10 +42,31 @@
         <div class="hand-caption">
           <a href="projects/robo-arm.html">Four-Bar Robot Hand · Iteration 8</a>
           <button type="button" id="motion" aria-controls="hand" hidden>Play animation</button>
+          <script>
+            // Start playback independently of the project catalogue.
+            (() => {
+              const video = document.getElementById("hand");
+              const button = document.getElementById("motion");
+              const update = () => {
+                button.textContent = video.error ? "Retry animation" :
+                  video.paused ? "Play animation" : "Pause animation";
+              };
+              video.muted = true;
+              for (const event of ["playing", "pause", "error"]) video.addEventListener(event, update);
+              button.onclick = () => {
+                if (video.error) video.load();
+                if (video.paused) video.play().catch(update);
+                else video.pause();
+              };
+              button.hidden = false;
+              update();
+              if (!matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(update);
+            })();
+          </script>
         </div>
       </section>
       <section class="work" id="work" aria-label="Work"><ul class="picker" id="picker" aria-label="Projects"></ul><div class="stage" id="stage"></div></section>
     </main>
-    <script type="module" src="assets/js/work.js?v=i8angle2"></script>
+    <script type="module" src="assets/js/work.js?v=hands3"></script>
   </body>
 </html>

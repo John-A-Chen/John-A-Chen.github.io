@@ -436,33 +436,28 @@ export const allProjects = [
       "I liked the exposed links on a Gundam hand. I wanted to see how much of the movement I could get mechanically, before adding another motor. On each finger, moving the knuckle also bends the middle and end joints."
     ],
     problem: [
-      "My first actuator was 72 mm long before it even moved. I needed that space for the thumb, so I designed a shorter one. The same actuator now drives the four fingers, bends the thumb and rolls it across the palm."
+      "I wanted to keep the wrist free. With four linear actuators in the palm I managed that, but I’d used up the space I wanted for the thumb. I ended up designing my own 45 mm actuator."
     ],
     role: [
       "Redesigned the finger linkage and modelled the hand in SolidWorks",
-      "Calculated joint angles, actuator travel and fingertip paths in Python",
+      "Checked joint angles, actuator travel and fingertip paths using Python and MATLAB",
       "Compared link, actuator and palm designs using FEA",
       "Rendered and animated it in Blender"
     ],
     process: [
       {
-        title: "Iteration 1: one finger",
-        body: "I started with a single finger. The paper gave the bone lengths and joint angles, so I had to work backwards to find a set of link lengths that would give me the same movement.",
+        title: "Hand 1 · Iteration 1",
+        body: "I was going to run tendons through the fingers. The biomedical society was already doing that and I didn’t particularly want to deal with all the extra servos. I would’ve used up the whole wrist just storing them.",
         figure: "assets/images/projects/robo-arm/cad/iteration-1-finger-iso.png"
       },
       {
-        title: "Iterations 2 and 3: a hand",
-        body: "Once I had the finger moving, I added a servo mount and laid out the fingers together to see how much room I had in the hand.",
+        title: "Hand 1 · Iterations 2–5",
+        body: "I reverse engineered a servo-driven finger from <a href='https://www.mdpi.com/1424-8220/20/15/4174'>Abdul Wahit et al.</a> and ran into the same limitations they described. I didn’t know how to calculate much of the motion back then, so I’d move a pin and see what happened. I never really worked out how to fit all the servos in the palm.",
         figure: "assets/images/projects/robo-arm/cad/iteration-3-hand-iso.png"
       },
       {
-        title: "Iterations 4 and 5: more room",
-        body: "More clearance and range in the linkage, and first attempts at a thumb. ",
-        figure: "assets/images/projects/robo-arm/cad/iteration-5-hand-iso.png"
-      },
-      {
-        title: "Hand 2: my own proportions",
-        body: "Scaled to my own hand, with one linear actuator per finger. The index, middle and ring fingers now curl about 296 degrees. <a href=\"robo-arm/design.html#geometry\">See the geometry and sketches</a>.",
+        title: "Hand 2 · Iteration 6",
+        body: "This is where I think the project really started. I redrew the links around my own hand and used Python and MATLAB to <a href='https://github.com/John-A-Chen/Robo-Arm/tree/main/analysis'>check the geometry</a>. I’d had good luck with parts from AliExpress, so I picked the LA-WR. It was cheap, but even fully retracted it made the palm too long. <a href='robo-arm/design.html#geometry'>See the sketches</a>.",
         figure: "assets/images/projects/robo-arm/renders/hand2-hero-open.jpg"
       },
       {
@@ -471,13 +466,18 @@ export const allProjects = [
         figure: "assets/images/projects/robo-arm/renders/one-finger-test.jpg"
       },
       {
-        title: "My own actuator",
+        title: "Hand 3 · My own actuator",
         body: "The bought actuator set the length of the whole hand, so I’m designing a 45 mm one around a small geared motor with an encoder. <a href=\"robo-arm/actuator.html\">How it works</a>.",
         figure: "assets/images/projects/robo-arm/renders/n20-actuator-open.jpg"
       },
       {
-        title: "Where the sixth actuator went",
-        body: "I had a servo under the index finger in the <a href='robo-arm/thumb.html'>previous palm</a>. In Iteration 8 I turned an actuator sideways across the wrist. It pushes a short lever to roll the thumb, so I can use the same drive in all six positions.",
+        title: "Hand 3 · Iteration 7",
+        body: "I tried a <a href='robo-arm/thumb.html'>DYNAMIXEL servo under the index finger</a> to roll the thumb. I liked being able to roll it without having to curl it, but it meant buying a different drive just for that joint.",
+        figure: "assets/images/projects/robo-arm/renders/hand3-open.jpg"
+      },
+      {
+        title: "Hand 3 · Iteration 8",
+        body: "I turned one of my actuators sideways across the palm and used it to push a short lever on the thumb shaft. Now all six drives are the same. I think that’ll be simpler and cheaper for me to build.",
         figure: "assets/images/home/i8-0.webp"
       }
     ],
@@ -758,7 +758,7 @@ export const allProjects = [
       }
     ],
     lessonsLearned: [
-      "Each generation works from a published design, improving the clearance and range of motion of its linkage: Abdul Wahit et al., <a class=\"text-link\" href=\"https://www.mdpi.com/1424-8220/20/15/4174\" target=\"_blank\" rel=\"noreferrer\">3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application</a>, Sensors, 2020.",
+      "I kept coming back to which joints I wanted to move separately. I’m happy for the fingers to follow a fixed path. I want the thumb to be able to swing across to meet them. <a href='robo-arm/iteration-8.html#papers'>How SyLink, DexLink and the HRI Hand influenced my design</a>.",
       "I was initially concerned about how much load the printed links could take. The force in the first link is about 15 times the fingertip load, and my calculations suggest the wire pins would bend first.",
       "I picked up a mounting error when I ran the kinematics for the whole assembly. I’d missed it while I was checking each finger on its own.",
       "Simulate the palm, not only the links. My first one looked fine and could only take about 1.1 times a hard fist."

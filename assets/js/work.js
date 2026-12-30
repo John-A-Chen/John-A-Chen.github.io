@@ -1,22 +1,5 @@
-import { projects } from "../../data/projects.js?v=i8angle2";
-import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=i8angle2";
-
-const hand = document.getElementById("hand");
-const motion = document.getElementById("motion");
-const updateMotion = () => {
-  motion.textContent = hand.paused ? "Play animation" : "Pause animation";
-};
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  hand.play().catch(updateMotion);
-}
-hand.addEventListener("play", updateMotion);
-hand.addEventListener("pause", updateMotion);
-motion.addEventListener("click", () => {
-  if (hand.paused) hand.play().catch(updateMotion);
-  else hand.pause();
-});
-updateMotion();
-motion.hidden = false;
+import { projects } from "../../data/projects.js?v=hands3";
+import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=hands3";
 
 // Order on the page. Projects not named here follow at the end.
 const order = ["robo-arm", "john-stm", "solid-connections", "mecanum-wheel-study", "holoassist", "holoassist-ai", "self-driving-car", "test-bench-vehicle", "matlab-welding-robot", "forestguard", "helical-heat-exchanger"];
