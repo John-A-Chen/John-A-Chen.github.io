@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A mostly printed linear actuator built around an N20 motor with an encoder." />
+    <title>My own linear actuator | John Alfred Chen</title>
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="My own linear actuator" />
+    <meta property="og:description" content="A mostly printed linear actuator built around an N20 motor with an encoder." />
+    <meta property="og:url" content="https://john-a-chen.github.io/projects/robo-arm/actuator.html" />
+    <meta property="og:image" content="https://john-a-chen.github.io/assets/images/projects/robo-arm/renders/n20-actuator-open.jpg" />
+    <link rel="canonical" href="https://john-a-chen.github.io/projects/robo-arm/actuator.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../assets/css/site.css?v=202612281911" />
+    <link rel="stylesheet" href="site.css?v=202612281911" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/profile/mark.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="bar">
+      <a class="brand" href="../../index.html" aria-label="John Alfred Chen, home"><img src="../../assets/images/profile/mark.svg" alt="" width="32" height="32" /><span>John Alfred Chen</span></a>
+      <nav aria-label="Main"><a href="../../index.html#work">Work</a><a href="../../skills.html">Skills</a><a href="../../experience.html">Experience</a><a href="../../assets/docs/John_A_Chen_CV.pdf" target="_blank" rel="noopener">CV</a><a href="../../contact.html">Contact</a></nav>
+    </header>
+    <main id="main-content">
+    <nav class="tabs" aria-label="Robot hand write-ups"><a class="back" href="../robo-arm.html">Robot hand</a><a href="design.html">Finger design</a><a href="thumb.html">Palm and thumb</a><a href="actuator.html" aria-current="page">Actuator</a><a href="workspace-3d.html">3D workspace</a><a href="iteration-8.html">Iteration 8</a></nav><p style="margin:1rem auto;max-width:70ch;padding:0 1rem">Earlier design study · <a href="iteration-8.html">See the current hand, thumb drive and pinch checks</a></p>
+    <section class="short-hero"><h1>My own linear actuator</h1><p>An N20 motor with an encoder, a printed gear and an M4 eye bolt for a screw. Modelled in SolidWorks; not bought or printed yet.</p></section>
+    <article class="doc">
+      <header class="doc-bar"><span class="doc-file">actuator.md</span></header>
+      <section class="fold-body plain">
+        <div class="split">
+          <div>
+            <h3>Why make one</h3>
+            <p>The fingers were designed around a bought linear actuator, the LA-WR. It is about 72 mm long closed, so it sets the length of the hand, and it reports no position. A shorter one with an encoder leaves room for a thumb and lets the software know where each finger is.</p>
+            <p>Mine uses an N20 gear motor with an encoder. The motor turns a steel gear, which turns a printed gear with a brass nut inside it. The screw is an M4 eye bolt: a square nut on its tail slides in a channel so it cannot spin, and the same nut is the hard stop at each end. A small thrust bearing takes the push.</p>
+          </div>
+          <figure><img src="../../assets/images/projects/robo-arm/renders/n20-actuator-open.jpg" alt="The actuator with its lid off, showing the motor, gears and screw" loading="lazy" /><figcaption>Lid off: motor, gear pair and screw.</figcaption></figure>
+        </div>
+        <div class="split gap">
+          <figure><img src="../../assets/images/projects/robo-arm/renders/n20-actuator-closed.jpg" alt="The actuator with its lid on" loading="lazy" /><figcaption>Lid on, held by six M2 screws.</figcaption></figure>
+          <div>
+            <h3>How short it got</h3>
+            <p>The first version was 50 mm closed. Making it strong enough took it to 52.8 mm. Turning the motor to the palm side and using a threaded eye bolt brought it down to 45 mm, with 14 mm of travel.</p>
+            <div class="bars"><div class="row"><span>Bought LA-WR</span><i style="--v:100%"></i><b>72</b></div><div class="row"><span>First version</span><i style="--v:69%"></i><b>50</b></div><div class="row"><span>Version 3</span><i style="--v:73%"></i><b>52.8</b></div><div class="row mine"><span>Current layout</span><i style="--v:62%"></i><b>45</b></div></div>
+            <p class="small">Length closed, pin to pin, mm.</p>
+          </div>
+        </div>
+        <div class="split gap">
+          <div>
+            <h3>What it gives up</h3>
+            <p>It pushes less: about 60 N by calculation, against 100 N for the bought one, and it is slower. The printed parts have a lowest safety factor of 2.8 in PLA and 2.6 in ABS in simulation. Wear, heat and creep are not covered, and those are the things a printed actuator tends to fail by.</p>
+            <h3>Testing it</h3>
+            <p>I modelled a bench stand for version 3 to measure push, speed and temperature. The next step is to buy one motor and eye bolt, measure them, print, and see whether it really makes 60 N.</p>
+          </div>
+          <figure><img src="../../assets/images/projects/robo-arm/renders/n20-test-stand.jpg" alt="Bench stand holding the actuator" loading="lazy" /><figcaption>Test stand for version 3.</figcaption></figure>
+        </div>
+      </section>
+    </article>
+    </main>
+    <footer class="foot">
+      <p>&copy; 2026 John Alfred Chen, Sydney</p>
+      <img src="../../assets/images/profile/channels4_profile.jpg" alt="Drawing of a round pink bird sheltering under a leaf" width="52" height="52" loading="lazy" />
+    </footer>
+    <script type="module" src="site.js?v=202612281911"></script>
+  </body>
+</html>

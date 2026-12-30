@@ -1,5 +1,5 @@
-import { projects } from "../../data/projects.js?v=202612281911";
-import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=202612281911";
+import { projects } from "../../data/projects.js?v=20261230i8";
+import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=20261230i8";
 
 const hand = document.getElementById("hand");
 const motion = document.getElementById("motion");
@@ -25,7 +25,7 @@ const list = [...projects].sort((a, b) => rank(a) - rank(b));
 
 // Short versions for this page. Other projects use their summary.
 const intros = {
-  "robo-arm": "Each finger curls all three joints from one linear actuator. I used Python to work out how the fingers move and checked the loads on the links with FEA. Four fingers now close in CAD, with the palm and thumb in progress.",
+  "robo-arm": "I wanted one motor to curl all three joints of a finger. Getting four of them into the palm left very little room for the thumb, so I designed my own 45 mm actuator.",
   "john-stm": "A desk clock and timer that changes when you turn it over, with a touchscreen and wireless charging. The circuit board is designed in Altium, the case in SolidWorks, and its program runs in a simulator. It isn’t built yet.",
   "solid-connections": "A wearable that counts steps and tells walking from running, tested at under 5% step-count error on one-minute walks and runs. I led integration in a team of four and wrote the routine that classifies walking pace.",
   "mecanum-wheel-study": "I could not afford the $90 set my class was buying, so I designed a mostly printable wheel that students can make themselves. The hub plates printed well. I’m still working on the rollers."

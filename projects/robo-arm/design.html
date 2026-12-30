@@ -25,13 +25,13 @@
       <nav aria-label="Main"><a href="../../index.html#work">Work</a><a href="../../skills.html">Skills</a><a href="../../experience.html">Experience</a><a href="../../assets/docs/John_A_Chen_CV.pdf" target="_blank" rel="noopener">CV</a><a href="../../contact.html">Contact</a></nav>
     </header>
     <main id="main-content">
-    <nav class="tabs" id="tabs" aria-label="Finger design"><a class="back" href="../robo-arm.html">Robot hand</a><a href="#overview">Overview</a><a href="#answer">Short answer</a><a href="#start">Starting point</a><a href="#mechanism">How it moves</a><a href="#geometry">Geometry</a><a href="#range">Range</a><a href="#strength">Strength</a><a href="#next">What is next</a></nav>
+    <nav class="tabs" id="tabs" aria-label="Finger design"><a class="back" href="../robo-arm.html">Robot hand</a><a href="#overview">Overview</a><a href="#answer">Short answer</a><a href="#start">Starting point</a><a href="#mechanism">How it moves</a><a href="#geometry">Geometry</a><a href="#range">Range</a><a href="#strength">Strength</a><a href="#since">Since Hand 2</a><a href="#next">What is next</a><a href="iteration-8.html">Iteration 8</a></nav><p style="margin:1rem auto;max-width:70ch;padding:0 1rem">Earlier design study · <a href="iteration-8.html">See the current hand, thumb drive and pinch checks</a></p>
     <section id="overview" class="case-hero">
       <div>
         <h1>Is my finger better than the paper's?</h1>
         <p>The fingers of this hand began as the four-bar finger in Abdul Wahit et al. (2020), a 3D-printed prosthetic hand. This write-up checks whether mine is stronger, or the same finger adapted to my hand and to linear actuators.</p>
         <p class="meta">Hand 2, Iteration 6, as of 2 December 2026<br>All from CAD and models; nothing here has been measured on a print yet</p>
-        <div class="actions"><a class="btn btn-solid" href="../four-bar.html">Tune the finger yourself</a><a class="btn" href="workspace-3d.html">3D workspace</a><a class="btn" href="thumb.html">Thumb plan</a></div>
+        <div class="actions"><a class="btn btn-solid" href="../four-bar.html">Tune the finger yourself</a><a class="btn" href="workspace-3d.html">3D workspace</a><a class="btn" href="thumb.html">Palm and thumb</a><a class="btn" href="actuator.html">Actuator</a></div>
       </div>
       <video class="moving" src="img/wave.mp4?v=202612281911" poster="img/poses/ripple.jpg" autoplay loop muted playsinline aria-label="Render of the hand with all four fingers curling one after another"></video>
     </section>
@@ -210,6 +210,27 @@
         </div>
       </div></details>
 
+      <details class="fold" id="since" open><summary><h2>Since Hand 2</h2></summary><div class="fold-body">
+        <div class="split">
+          <div>
+            <p>The sections above describe Hand 2 as it stood on 2 December. Since then I moved the link pins (the middle link is now 35.5 mm and the end link 19.2 mm), put M3 screws through the middle and end joints, and reshaped both links: straight, with no holes, and widest in the middle.</p>
+            <p>I built one finger in SolidWorks to print first. Checking the real actuator&rsquo;s drawing showed its rod is 9 mm, not 6, so the first-bone plates need a scoop and the knuckle stops at 64&deg;, for about 210&deg; of total curl.</p>
+            <p>The hand now has <a href="thumb.html">a new palm and thumb</a> and <a href="actuator.html">its own actuator</a>.</p>
+          </div>
+          <figure><video controls loop muted playsinline preload="none" poster="../../assets/images/projects/robo-arm/renders/one-finger-test.jpg" src="img/one-finger-curl.mp4" style="width:100%" aria-label="Render of the one-finger test curling"></video><figcaption>The one-finger test, curling.</figcaption></figure>
+        </div>
+        <h3 class="gap">Against other four-bar fingers</h3>
+        <p>I put the published geometry of other linkage fingers into <a href="../four-bar.html">my calculator</a>, scaled to the same 80 mm finger and the same drive torque. Mine curls furthest. Compared at the same amount of curl, though, it presses the least. It only leads on force late in the curl.</p>
+        <div class="wide-table"><table>
+          <caption>Calculated, at 1 N&middot;m of drive torque.</caption>
+          <tr><th>Finger</th><th>Curl at a 64&deg; knuckle</th><th>Tip force there</th><th>Tip force at 150&deg; of curl</th></tr>
+          <tr><td>Mine</td><td>216&deg;</td><td>16.2 N</td><td>9.9 N</td></tr>
+          <tr><td><a href="https://doi.org/10.3390/biomimetics10030170">Biomimetics, 2025</a></td><td>186&deg;</td><td>13.5 N</td><td>10.7 N</td></tr>
+          <tr><td><a href="https://osf.io/sfpb2/">HRI hand</a></td><td>156&deg;</td><td>13.0 N</td><td>12.4 N</td></tr>
+          <tr><td>Ability Hand</td><td>135&deg;</td><td>13.7 N</td><td>15.3 N</td></tr>
+        </table></div>
+      </div></details>
+
       <details class="fold" id="next" open><summary><h2>What is next</h2></summary><div class="fold-body">
         <div class="split">
           <div>
@@ -224,7 +245,7 @@
               <li>Parts hitting each other through the curl</li>
               <li>Friction and play in the joints</li>
               <li>The strength of the M3 joints and printed plates</li>
-              <li>The palm and <a href="thumb.html">thumb</a>, which are not finished</li>
+              <li>The <a href="thumb.html">palm and thumb</a>, which have their own page</li>
             </ul>
           </div>
         </div>

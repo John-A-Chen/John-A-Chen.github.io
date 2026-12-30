@@ -289,3 +289,20 @@ figcaption { margin-top: 8px; color: #98a2b5; font-size: .92rem; line-height: 1.
 @media (prefers-reduced-motion: reduce) {
   .foot img, .zoom img { transition: none; }
 }
+
+/* Keep the full 4:3 thumb sweep visible next to the introduction. */
+.home .opening {background:#e5ecf2;color:#111e32}
+.home .opening > video {object-fit:contain;object-position:center;background:#e5ecf2}
+.home .opening-text {background:none}
+.home .hand-caption {color:white}
+.home .opening .btn-solid {background:#16273d;color:white;border-color:#16273d}
+@media(min-width:821px){
+ .home .opening {grid-template-columns:40% 60%;align-items:center}
+ .home .opening > video {width:60%;left:auto;right:0}
+ .home .opening-text {padding-right:0;padding-bottom:84px}
+ .home .opening h1 {font-size:clamp(3rem,5.5vw,7rem)}
+}
+@media(max-width:820px){
+ .home .opening > video {height:auto;aspect-ratio:4/3;min-height:0;flex:auto}
+ .home .hand-caption {font-size:.8rem}
+}

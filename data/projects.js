@@ -416,9 +416,9 @@ export const allProjects = [
     slug: "robo-arm",
     featured: true,
     title: "Four-Bar Robot Hand",
-    subtitle: "I wanted to curl all three joints of a finger with one linear actuator. Six CAD iterations later, I have four fingers closing together and I’m working out how to fit the thumb into the palm.",
+    subtitle: "One actuator curls all three joints of each finger. Making enough room for an opposable thumb took a bit more work.",
     year: "2024-2026",
-    status: "Four fingers closing in CAD, palm and thumb in progress",
+    status: "Iteration 8 · CAD and simulation, awaiting a bench test",
     projectType: "Solo",
     tags: [
       "Robotics",
@@ -428,27 +428,20 @@ export const allProjects = [
       "FEA",
       "3D Printing"
     ],
-    thumbnail: "assets/images/projects/robo-arm/renders/hand2-hero-closed.jpg",
-    heroImage: "assets/images/projects/robo-arm/renders/hand2-hero-closed.jpg",
-    cardImages: [
-      "assets/images/projects/robo-arm/renders/hand2-hero-closed.jpg",
-      "assets/images/projects/robo-arm/renders/hand2-hero-open.jpg",
-      "assets/images/projects/robo-arm/renders/hand2-side-closed.jpg",
-      "assets/images/projects/robo-arm/renders/hand2-front-closed.jpg",
-      "assets/images/projects/robo-arm/cad/iteration-5-hand-iso.png",
-      "assets/images/projects/robo-arm/cad/iteration-1-finger-iso.png"
-    ],
-    summary: "A mecha hand with rigid linkages and visible pistons instead of tendons. Each finger curls all three joints from one linear actuator through two crossed four-bar linkages. The detailed write-up compares the finger with the paper it came from.",
+    thumbnail: "assets/images/home/i8-0.webp",
+    heroImage: "assets/images/home/i8-0.webp",
+    cardImages: ["assets/images/home/i8-0.webp", "assets/images/home/i8-3.5.webp", "assets/images/home/i8-8.5.webp"],
+    summary: "Four fingers, two four-bar linkages per finger and a thumb that can roll underneath them. Six linear actuators drive the hand.",
     overview: [
-      "A robot hand with four-bar linkage fingers. Instead of hidden tendons, each finger is pushed by a small linear actuator you can see, a bit like a Gundam hand. It started from a published prosthetic hand, and has been through six iterations since."
+      "I liked the exposed links on a Gundam hand. I wanted to see how much of the movement I could get mechanically, before adding another motor. On each finger, moving the knuckle also bends the middle and end joints."
     ],
     problem: [
-      "Putting an actuator on every joint makes a hand heavy and complicated. A linkage couples the joints, so one input curls the whole finger. The published design left out its linkage dimensions and only reached 79% of its range when printed, so I <a href=\"robo-arm/design.html#start\">rebuilt the linkage</a> to see if I could do better."
+      "My first actuator was 72 mm long before it even moved. I needed that space for the thumb, so I designed a shorter one. The same actuator now drives the four fingers, bends the thumb and rolls it across the palm."
     ],
     role: [
       "Redesigned the finger linkage and modelled the hand in SolidWorks",
-      "Solved how it moves and what it can hold in Python",
-      "Checked every link with FEA",
+      "Calculated joint angles, actuator travel and fingertip paths in Python",
+      "Compared link, actuator and palm designs using FEA",
       "Rendered and animated it in Blender"
     ],
     process: [
@@ -464,13 +457,28 @@ export const allProjects = [
       },
       {
         title: "Iterations 4 and 5: more room",
-        body: "More clearance and range in the linkage, and first attempts at a thumb. The <a href=\"robo-arm/thumb.html\">current thumb plan</a> is drawn to scale.",
+        body: "More clearance and range in the linkage, and first attempts at a thumb. ",
         figure: "assets/images/projects/robo-arm/cad/iteration-5-hand-iso.png"
       },
       {
         title: "Hand 2: my own proportions",
         body: "Scaled to my own hand, with one linear actuator per finger. The index, middle and ring fingers now curl about 296 degrees. <a href=\"robo-arm/design.html#geometry\">See the geometry and sketches</a>.",
         figure: "assets/images/projects/robo-arm/renders/hand2-hero-open.jpg"
+      },
+      {
+        title: "A finger to print first",
+        body: "I moved the link pins, swapped the wire at the middle and end joints for M3 screws and rebuilt one finger in SolidWorks as a test. <a href=\"robo-arm/design.html#since\">See what changed</a>.",
+        figure: "assets/images/projects/robo-arm/renders/one-finger-test.jpg"
+      },
+      {
+        title: "My own actuator",
+        body: "The bought actuator set the length of the whole hand, so I’m designing a 45 mm one around a small geared motor with an encoder. <a href=\"robo-arm/actuator.html\">How it works</a>.",
+        figure: "assets/images/projects/robo-arm/renders/n20-actuator-open.jpg"
+      },
+      {
+        title: "Where the sixth actuator went",
+        body: "I had a servo under the index finger in the <a href='robo-arm/thumb.html'>previous palm</a>. In Iteration 8 I turned an actuator sideways across the wrist. It pushes a short lever to roll the thumb, so I can use the same drive in all six positions.",
+        figure: "assets/images/home/i8-0.webp"
       }
     ],
     technicalHighlights: [
@@ -481,13 +489,18 @@ export const allProjects = [
       },
       {
         title: "What limits the fingertip load",
-        body: "The links should hold more than the load that broke the paper's finger, but my wire pins would bend at about 4 N. <a href=\"robo-arm/design.html#strength\">See the strength check</a>.",
+        body: "The links should hold more than the load that broke the paper's finger, but the thin wire pins of Hand 2 would have bent at about 4 N. <a href=\"robo-arm/design.html#strength\">See the strength check</a>.",
         figure: "assets/images/projects/robo-arm/analysis/fea-in-place.jpg"
       },
       {
-        title: "Reach",
-        body: "A ball about 65 mm across fits inside the fingertip paths. <a href=\"robo-arm/workspace-3d.html\">Turn the 3D workspace around</a>.",
-        figure: "assets/images/projects/robo-arm/renders/hand2-side-closed.jpg"
+        title: "Can it pinch with two fingers?",
+        body: "I nearly lined the thumb up with the index. Leaving the shaft between the index and middle fingers lets both tips reach it. In the model, closing either finger another 0.2° from the three-point pose takes it into the thumb. <a href='robo-arm/iteration-8.html#pinch'>See the contact check</a>.",
+        figure: "assets/images/home/i8-3.5.webp"
+      },
+      {
+        title: "Why I kept the thicker case",
+        body: "The knuckles already set the spacing between fingers. Making the actuator 3 mm narrower weakened the lid in the closed-stop simulation without making the hand any narrower. <a href='robo-arm/iteration-8.html#drive'>Compare the cases</a>.",
+        figure: "assets/images/home/i8-8.5.webp"
       }
     ],
     tools: [
@@ -505,8 +518,8 @@ export const allProjects = [
       docs: "https://github.com/John-A-Chen/Robo-Arm/tree/main/docs",
       media: null,
       tool: {
-        href: "robo-arm/design.html",
-        label: "Read the design write-up"
+        href: "robo-arm/iteration-8.html",
+        label: "Watch Iteration 8 and see the calculations"
       },
       calculator: {
         href: "four-bar.html",
@@ -514,6 +527,80 @@ export const allProjects = [
       }
     },
     gallery: [
+      {"src": "assets/images/home/i8-0.webp", "alt": "Iteration 8 open. The roll actuator sits across the wrist.", "caption": "Iteration 8 open. The roll actuator sits across the wrist.", "group": "Iteration 8", "source": "render"},
+      {"src": "assets/images/home/i8-3.5.webp", "alt": "Index pinch in the animation. The tips are still 0.91 mm apart.", "caption": "Index pinch in the animation. The tips are still 0.91 mm apart.", "group": "Iteration 8", "source": "render"},
+      {"src": "assets/images/home/i8-8.5.webp", "alt": "The four fingers curling in the Blender model.", "caption": "The four fingers curling in the Blender model.", "group": "Iteration 8", "source": "render"},
+
+      {
+        src: "assets/images/projects/robo-arm/renders/hand3-open.jpg",
+        alt: "The hand open with its thumb out to the side",
+        caption: "Version 3 of the palm and thumb. Colours are placeholders.",
+        group: "Palm and thumb",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand3-grip.jpg",
+        alt: "Thumb and index finger pinching",
+        caption: "A pinch with the index finger.",
+        group: "Palm and thumb",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand3-top.jpg",
+        alt: "The hand from above",
+        caption: "From above: parallel fingers and the thumb under the index column.",
+        group: "Palm and thumb",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand3-under.jpg",
+        alt: "The hand from the palm side",
+        caption: "From the palm side.",
+        group: "Palm and thumb",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand3-thumb-70.jpg",
+        alt: "Thumb part way through its roll",
+        caption: "The thumb rolled 70 degrees.",
+        group: "Palm and thumb",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/hand3-palm-2.jpg",
+        alt: "The version 3 palm",
+        caption: "The printed palm on its own.",
+        group: "Palm and thumb",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/n20-actuator-open.jpg",
+        alt: "Actuator with its lid off",
+        caption: "My actuator with the lid off.",
+        group: "Actuator",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/n20-actuator-closed.jpg",
+        alt: "Actuator with its lid on",
+        caption: "Lid on: 45 mm closed.",
+        group: "Actuator",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/n20-test-stand.jpg",
+        alt: "Actuator test stand",
+        caption: "The test stand, for the version before this one.",
+        group: "Actuator",
+        source: "render"
+      },
+      {
+        src: "assets/images/projects/robo-arm/renders/one-finger-test.jpg",
+        alt: "One-finger test half curled",
+        caption: "The one-finger test, half curled.",
+        group: "Analysis",
+        source: "render"
+      },
       {
         src: "assets/images/projects/robo-arm/renders/hand2-pose-point.jpg",
         alt: "Hand 2 pointing, index open and the other fingers closed",
@@ -673,13 +760,14 @@ export const allProjects = [
     lessonsLearned: [
       "Each generation works from a published design, improving the clearance and range of motion of its linkage: Abdul Wahit et al., <a class=\"text-link\" href=\"https://www.mdpi.com/1424-8220/20/15/4174\" target=\"_blank\" rel=\"noreferrer\">3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application</a>, Sensors, 2020.",
       "I was initially concerned about how much load the printed links could take. The force in the first link is about 15 times the fingertip load, and my calculations suggest the wire pins would bend first.",
-      "I picked up a mounting error when I ran the kinematics for the whole assembly. I’d missed it while I was checking each finger on its own."
+      "I picked up a mounting error when I ran the kinematics for the whole assembly. I’d missed it while I was checking each finger on its own.",
+      "Simulate the palm, not only the links. My first one looked fine and could only take about 1.1 times a hard fist."
     ],
     futureWork: [
-      "Finish the palm and the thumb, starting with the curl actuator and a locked swing.",
-      "Replace the wire pins with dowels so the links, not the pins, set the strength.",
-      "Print the hand and measure its joint angles and fingertip load against the paper.",
-      "Wire the actuators to an ESP32 with fingertip switches so each finger stops on contact."
+      "Buy one motor, print the actuator and measure its push and temperature on the stand.",
+      "Measure how much play the screw and pivot pins introduce when the finger reverses.",
+      "Print one finger and measure its joint angles and fingertip load against the paper.",
+      "Compare encoder travel with the measured joint angles before designing a multi-channel board."
     ],
     relatedProjects: [
       "mecanum-wheel-study",
