@@ -428,9 +428,9 @@ export const allProjects = [
       "FEA",
       "3D Printing"
     ],
-    thumbnail: "assets/images/home/i8-0.webp",
-    heroImage: "assets/images/home/i8-0.webp",
-    cardImages: ["assets/images/home/i8-0.webp", "assets/images/home/i8-3.5.webp", "assets/images/home/i8-8.5.webp"],
+    thumbnail: "assets/images/home/hand-wave.png",
+    heroImage: "assets/images/home/hand-wave.png",
+    cardImages: ["assets/images/home/hand-wave.png", "assets/images/home/i8-3.5.webp", "assets/images/home/i8-8.5.webp"],
     summary: "Four fingers, two four-bar linkages per finger and a thumb that can roll underneath them. Six linear actuators drive the hand.",
     overview: [
       "I liked the exposed links on a Gundam hand. I wanted to see how much of the movement I could get mechanically, before adding another motor. On each finger, moving the knuckle also bends the middle and end joints."

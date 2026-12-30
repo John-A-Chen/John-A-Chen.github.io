@@ -1,5 +1,5 @@
-import { projects } from "../../data/projects.js?v=20261230i8";
-import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=20261230i8";
+import { projects } from "../../data/projects.js?v=i8angle2";
+import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=i8angle2";
 
 const hand = document.getElementById("hand");
 const motion = document.getElementById("motion");
@@ -39,9 +39,9 @@ stage.innerHTML = list
     const picture = pictureFor(project);
     const art = project.slug === "robo-arm"
       ? `<picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="${asset('assets/images/home/hand-wave.png')}">
-          <source type="image/webp" srcset="${asset('assets/images/home/hand-wave.webp')}">
-          <img src="${asset('assets/images/home/hand-wave.gif')}" width="640" height="480" alt="" loading="lazy">
+          <source media="(prefers-reduced-motion: reduce)" srcset="${asset('assets/images/home/hand-wave.png?v=angle2')}">
+          <source type="image/webp" srcset="${asset('assets/images/home/hand-wave.webp?v=angle2')}">
+          <img src="${asset('assets/images/home/hand-wave.gif?v=angle2')}" width="640" height="528" alt="" loading="lazy">
         </picture>`
       : `<img src="${asset(picture.src)}" alt="" loading="lazy">`;
     return `<article class="show${picture.cut ? " cut" : picture.whole ? " whole" : ""}" data-panel="${project.slug}" style="--tint:${tintFor(project.slug)}" hidden>

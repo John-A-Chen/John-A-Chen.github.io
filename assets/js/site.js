@@ -26,7 +26,7 @@ const tints = {
 const home = (name) => `assets/images/home/${name}.webp`;
 const cutOut = (name) => `assets/images/cut/${name}.webp`;
 const pictures = {
-  "robo-arm": { src: home("i8-0"), whole: true, alt: "Iteration 8 showing four parallel fingers and the thumb swung out" },
+  "robo-arm": { src: "assets/images/home/hand-wave.png?v=angle2", whole: true, alt: "Iteration 8 from the fingertips, showing the knuckle linkages and thumb" },
   "john-stm": { src: cutOut("john-stm/desk-cube"), cut: true, alt: "Render of the ivory desk cube with a coral top, a red pixel heart on its side and 10:09 on its screen" },
   "solid-connections": { src: cutOut("solid-connections/device-assembly-iso"), cut: true, alt: "CAD render of the pink step tracker with its small screen and side connector" },
   "mecanum-wheel-study": { src: cutOut("mecanum-wheel-study/wheel-assembly-latest-iso"), cut: true, alt: "CAD render of a mecanum wheel with black angled rollers around a grey hub" },

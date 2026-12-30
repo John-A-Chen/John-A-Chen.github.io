@@ -1,6 +1,6 @@
-import { getProjectBySlug } from "../../data/projects.js?v=20261230i8";
-import { repoImages } from "../../data/repo-images.js?v=20261230i8";
-import { asset, followScroll, initFolds, pictureFor, siteProfile, teamLabel, tintFor } from "./site.js?v=20261230i8";
+import { getProjectBySlug } from "../../data/projects.js?v=i8angle2";
+import { repoImages } from "../../data/repo-images.js?v=i8angle2";
+import { asset, followScroll, initFolds, pictureFor, siteProfile, teamLabel, tintFor } from "./site.js?v=i8angle2";
 
 const project = getProjectBySlug(document.body.dataset.projectSlug);
 const page = document.getElementById("main-content");
