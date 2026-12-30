@@ -37,11 +37,18 @@ nav.innerHTML = list.map((project) => `<li><a href="#${project.slug}">${project.
 stage.innerHTML = list
   .map((project) => {
     const picture = pictureFor(project);
+    const art = project.slug === "robo-arm"
+      ? `<picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="${asset('assets/images/home/hand-wave.png')}">
+          <source type="image/webp" srcset="${asset('assets/images/home/hand-wave.webp')}">
+          <img src="${asset('assets/images/home/hand-wave.gif')}" width="640" height="480" alt="" loading="lazy">
+        </picture>`
+      : `<img src="${asset(picture.src)}" alt="" loading="lazy">`;
     return `<article class="show${picture.cut ? " cut" : picture.whole ? " whole" : ""}" data-panel="${project.slug}" style="--tint:${tintFor(project.slug)}" hidden>
       <div class="show-text"><h2>${project.title}</h2><p class="meta">${teamLabel(project)}, ${project.year}</p>
         <p>${intros[project.slug] || project.summary}</p>
         <div class="actions"><a class="btn btn-solid" href="projects/${project.slug}.html">Open project</a></div></div>
-      <a class="show-art" href="projects/${project.slug}.html" tabindex="-1" aria-hidden="true"><img src="${asset(picture.src)}" alt="" loading="lazy"></a>
+      <a class="show-art" href="projects/${project.slug}.html" tabindex="-1" aria-hidden="true">${art}</a>
     </article>`;
   })
   .join("");
