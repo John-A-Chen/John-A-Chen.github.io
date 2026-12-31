@@ -11,13 +11,12 @@ Static GitHub Pages portfolio for mechatronics, robotics, CAD, and engineering c
 
 ## Run It Locally
 
-There is nothing to install or build. From this folder:
+From the repository root, run the command for your system.
 
-```bash
-python3 -m http.server 8000
-```
+- Windows: `python -m http.server 8000`
+- macOS or Linux: `python3 -m http.server 8000`
 
-Then open http://localhost:8000. Opening `index.html` directly does not work, because browsers block the scripts from loading that way.
+Open http://localhost:8000. The site scripts need HTTP to load, so use that URL when previewing `index.html`.
 
 ## Site Structure
 
