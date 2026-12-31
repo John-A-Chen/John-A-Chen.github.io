@@ -11,9 +11,9 @@ import time
 from pathlib import Path
 
 VERSION = time.strftime("%Y%m%d%H%M")
-LINK = re.compile(r'((?:href|src)="(?!https?:)[^"?]+\.(?:css|js))(?:\?v=\d+)?"')
-IMPORT = re.compile(r'(from "\.[^"?]+\.js)(?:\?v=\d+)?"')
-VIDEO = re.compile(r'(src="(?!https?:)[^"?]+\.mp4)(?:\?v=\d+)?"')
+LINK = re.compile(r'((?:href|src)="(?!https?:)[^"?]+\.(?:css|js))(?:\?v=[a-zA-Z0-9_-]+)?"')
+IMPORT = re.compile(r'(from "\.[^"?]+\.js)(?:\?v=[a-zA-Z0-9_-]+)?"')
+VIDEO = re.compile(r'(src="(?!https?:)[^"?]+\.mp4)(?:\?v=[a-zA-Z0-9_-]+)?"')
 
 pages = [p for p in Path(".").rglob("*.html") if ".git" not in p.parts]
 scripts = [*Path("assets/js").glob("*.js"), *Path("data").glob("*.js"), *Path("projects").glob("*/*.js")]

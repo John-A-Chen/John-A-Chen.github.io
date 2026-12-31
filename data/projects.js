@@ -1194,11 +1194,11 @@ export const allProjects = [
       "GitHub documentation"
     ],
     links: {
-      repo: "https://github.com/John-A-Chen/Camera-Study",
-      cad: "https://github.com/John-A-Chen/Camera-Study/tree/main/cad",
+      repo: "",
+      cad: "",
       drawings: null,
       print: null,
-      docs: "https://github.com/John-A-Chen/Camera-Study/tree/main/docs",
+      docs: "",
       media: null
     },
     gallery: [
@@ -1300,11 +1300,11 @@ export const allProjects = [
       "3D printing"
     ],
     links: {
-      repo: "https://github.com/John-A-Chen/JohnCar",
-      cad: "https://github.com/John-A-Chen/JohnCar/tree/main/cad",
+      repo: "",
+      cad: "",
       drawings: null,
-      print: "https://github.com/John-A-Chen/JohnCar/tree/main/print",
-      docs: "https://github.com/John-A-Chen/JohnCar/tree/main/docs",
+      print: "",
+      docs: "",
       media: null
     },
     gallery: [
@@ -1406,11 +1406,11 @@ export const allProjects = [
       "Bambu Lab P1S (planned print validation)"
     ],
     links: {
-      repo: "https://github.com/John-A-Chen/CycloidialStudy",
-      cad: "https://github.com/John-A-Chen/CycloidialStudy/tree/main/cad",
+      repo: "",
+      cad: "",
       drawings: null,
       print: null,
-      docs: "https://github.com/John-A-Chen/CycloidialStudy/tree/main/docs",
+      docs: "",
       media: null
     },
     gallery: [],

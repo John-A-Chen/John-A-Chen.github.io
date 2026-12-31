@@ -1,4 +1,4 @@
-import { siteProfile } from "../../data/site.js?v=202612281911";
+import { siteProfile } from "../../data/site.js?v=202612311846";
 
 const root = document.body.dataset.root || "";
 const asset = (path) => (/^(https?:|data:)/.test(path) ? path : encodeURI(root + path));
@@ -42,7 +42,13 @@ const pictureFor = (project) =>
 export function initTabs(nav, panels, onChange = () => {}, { keepScroll = false } = {}) {
   const links = [...nav.querySelectorAll("a[href^='#']")];
   const show = () => {
-    const wanted = decodeURIComponent(window.location.hash.slice(1));
+    let wanted = window.location.hash.slice(1);
+    try {
+      wanted = decodeURIComponent(wanted);
+    } catch (error) {
+      if (!(error instanceof URIError)) throw error;
+      // An invalid fragment can still fall back to the first panel.
+    }
     const link = links.find((item) => item.hash.slice(1) === wanted) || links[0];
     const id = link.hash.slice(1);
     links.forEach((item) => (item === link ? item.setAttribute("aria-current", "true") : item.removeAttribute("aria-current")));

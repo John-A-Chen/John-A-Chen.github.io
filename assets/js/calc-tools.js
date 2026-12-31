@@ -20,10 +20,13 @@ export function buildFields(host, list, values, onChange) {
     const [range, number] = row.querySelectorAll("input");
     const set = (raw, from) => {
       const x = parseFloat(raw);
-      if (!Number.isFinite(x)) return;
+      if (!Number.isFinite(x)) {
+        number.value = values[f.id];
+        return;
+      }
       values[f.id] = Math.min(f.max, Math.max(f.min, x));
       if (from !== range) range.value = values[f.id];
-      if (from !== number) number.value = values[f.id];
+      number.value = values[f.id];
       onChange();
     };
     range.addEventListener("input", () => set(range.value, range));
