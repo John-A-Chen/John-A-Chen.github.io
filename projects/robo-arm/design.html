@@ -14,8 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../assets/css/site.css?v=202612311846" />
-    <link rel="stylesheet" href="site.css?v=202612311846" />
+    <link rel="stylesheet" href="../../assets/css/site.css?v=202701022320" />
+    <link rel="stylesheet" href="site.css?v=202701022320" />
     <link rel="icon" type="image/svg+xml" href="../../assets/images/profile/mark.svg" />
   </head>
   <body>
@@ -25,7 +25,7 @@
       <nav aria-label="Main"><a href="../../index.html#work">Work</a><a href="../../skills.html">Skills</a><a href="../../experience.html">Experience</a><a href="../../assets/docs/John_A_Chen_CV.pdf" target="_blank" rel="noopener">CV</a><a href="../../contact.html">Contact</a></nav>
     </header>
     <main id="main-content">
-    <nav class="tabs" id="tabs" aria-label="Finger design"><a class="back" href="../robo-arm.html">Robot hand</a><a href="#overview">Overview</a><a href="#answer">Short answer</a><a href="#start">Starting point</a><a href="#mechanism">How it moves</a><a href="#geometry">Geometry</a><a href="#range">Range</a><a href="#strength">Strength</a><a href="#since">Since Hand 2</a><a href="#next">What is next</a><a href="iteration-8.html">Iteration 8</a></nav><p style="margin:1rem auto;max-width:70ch;padding:0 1rem">Earlier design study · <a href="iteration-8.html">See the current hand, thumb drive and pinch checks</a></p>
+    <nav class="tabs" id="tabs" aria-label="Finger design"><a class="back" href="../robo-arm.html">Robot hand</a><a href="#overview">Overview</a><a href="#answer">Short answer</a><a href="#start">Starting point</a><a href="#mechanism">How it moves</a><a href="#geometry">Geometry</a><a href="#range">Range</a><a href="#strength">Strength</a><a href="#since">Since Hand 2</a><a href="#next">What is next</a><a href="iteration-8.html">Current hand</a></nav><p style="margin:1rem auto;max-width:70ch;padding:0 1rem">Earlier design study · <a href="iteration-8.html">See the current hand, thumb drive and pinch checks</a></p>
     <section id="overview" class="case-hero">
       <div>
         <h1>Is my finger better than the paper's?</h1>
@@ -33,7 +33,7 @@
         <p class="meta">Hand 2, Iteration 6, as of 2 December 2026<br>All from CAD and models; nothing here has been measured on a print yet</p>
         <div class="actions"><a class="btn btn-solid" href="../four-bar.html">Tune the finger yourself</a><a class="btn" href="workspace-3d.html">3D workspace</a><a class="btn" href="thumb.html">Palm and thumb</a><a class="btn" href="actuator.html">Actuator</a></div>
       </div>
-      <video class="moving" src="img/wave.mp4?v=202612311846" poster="img/poses/ripple.jpg" autoplay loop muted playsinline aria-label="Render of the hand with all four fingers curling one after another"></video>
+      <video class="moving" src="img/wave.mp4?v=202701022320" poster="img/poses/ripple.jpg" autoplay loop muted playsinline aria-label="Render of the hand with all four fingers curling one after another"></video>
     </section>
     <article class="doc">
       <header class="doc-bar"><span class="doc-file">finger-design.md</span><button type="button" id="fold-all">Fold all</button></header>
@@ -216,8 +216,9 @@
             <p>The sections above describe Hand 2 as it stood on 2 December. Since then I moved the link pins (the middle link is now 35.5 mm and the end link 19.2 mm), put M3 screws through the middle and end joints, and reshaped both links: straight, with no holes, and widest in the middle.</p>
             <p>I built one finger in SolidWorks to print first. Checking the real actuator&rsquo;s drawing showed its rod is 9 mm, not 6, so the first-bone plates need a scoop and the knuckle stops at 64&deg;, for about 210&deg; of total curl.</p>
             <p>The hand now has <a href="thumb.html">a new palm and thumb</a> and <a href="actuator.html">its own actuator</a>.</p>
+            <p>On 2 January 2027 I redrew the finger plates and links with plain lines and arcs. Every pin stayed where it was, so the lengths and the motion on this page still hold. <a href="iteration-8.html#plates">See them before and after</a>.</p>
           </div>
-          <figure><video controls loop muted playsinline preload="none" poster="../../assets/images/projects/robo-arm/renders/one-finger-test.jpg" src="img/one-finger-curl.mp4?v=202612311846" style="width:100%" aria-label="Render of the one-finger test curling"></video><figcaption>The one-finger test, curling.</figcaption></figure>
+          <figure><video controls loop muted playsinline preload="none" poster="../../assets/images/projects/robo-arm/renders/one-finger-test.jpg" src="img/one-finger-curl.mp4?v=202701022320" style="width:100%" aria-label="Render of the one-finger test curling"></video><figcaption>The one-finger test, curling.</figcaption></figure>
         </div>
         <h3 class="gap">Against other four-bar fingers</h3>
         <p>I put the published geometry of other linkage fingers into <a href="../four-bar.html">my calculator</a>, scaled to the same 80 mm finger and the same drive torque. Mine curls furthest. Compared at the same amount of curl, though, it presses the least. It only leads on force late in the curl.</p>
@@ -261,6 +262,6 @@
       <p>&copy; 2026 John Alfred Chen, Sydney</p>
       <img src="../../assets/images/profile/channels4_profile.jpg" alt="Drawing of a round pink bird sheltering under a leaf" width="52" height="52" loading="lazy" />
     </footer>
-    <script type="module" src="site.js?v=202612311846"></script>
+    <script type="module" src="site.js?v=202701022320"></script>
   </body>
 </html>

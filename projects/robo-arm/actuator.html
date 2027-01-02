@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A mostly printed linear actuator built around an N20 motor with an encoder." />
+    <meta name="description" content="A 47.5 mm linear actuator built around an N20 motor with an encoder, for a robot hand." />
     <title>My own linear actuator | John Alfred Chen</title>
     <meta property="og:type" content="article" />
     <meta property="og:title" content="My own linear actuator" />
-    <meta property="og:description" content="A mostly printed linear actuator built around an N20 motor with an encoder." />
+    <meta property="og:description" content="A 47.5 mm linear actuator built around an N20 motor with an encoder, for a robot hand." />
     <meta property="og:url" content="https://john-a-chen.github.io/projects/robo-arm/actuator.html" />
-    <meta property="og:image" content="https://john-a-chen.github.io/assets/images/projects/robo-arm/renders/n20-actuator-open.jpg" />
+    <meta property="og:image" content="https://john-a-chen.github.io/assets/images/projects/robo-arm/renders/n20-actuator-d-open.webp" />
     <link rel="canonical" href="https://john-a-chen.github.io/projects/robo-arm/actuator.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../assets/css/site.css?v=202612311846" />
-    <link rel="stylesheet" href="site.css?v=202612311846" />
+    <link rel="stylesheet" href="../../assets/css/site.css?v=202701022320" />
+    <link rel="stylesheet" href="site.css?v=202701022320" />
     <link rel="icon" type="image/svg+xml" href="../../assets/images/profile/mark.svg" />
   </head>
   <body>
@@ -25,8 +25,8 @@
       <nav aria-label="Main"><a href="../../index.html#work">Work</a><a href="../../skills.html">Skills</a><a href="../../experience.html">Experience</a><a href="../../assets/docs/John_A_Chen_CV.pdf" target="_blank" rel="noopener">CV</a><a href="../../contact.html">Contact</a></nav>
     </header>
     <main id="main-content">
-    <nav class="tabs" aria-label="Robot hand write-ups"><a class="back" href="../robo-arm.html">Robot hand</a><a href="design.html">Finger design</a><a href="thumb.html">Palm and thumb</a><a href="actuator.html" aria-current="page">Actuator</a><a href="workspace-3d.html">3D workspace</a><a href="iteration-8.html">Iteration 8</a></nav><p style="margin:1rem auto;max-width:70ch;padding:0 1rem">Earlier design study · <a href="iteration-8.html">See the current hand, thumb drive and pinch checks</a></p>
-    <section class="short-hero"><h1>My own linear actuator</h1><p>An N20 motor with an encoder, a printed gear and an M4 eye bolt for a screw. Modelled in SolidWorks; not bought or printed yet.</p></section>
+    <nav class="tabs" aria-label="Robot hand write-ups"><a class="back" href="../robo-arm.html">Robot hand</a><a href="design.html">Finger design</a><a href="thumb.html">Palm and thumb</a><a href="actuator.html" aria-current="page">Actuator</a><a href="workspace-3d.html">3D workspace</a><a href="iteration-8.html">Current hand</a></nav>
+    <section class="short-hero"><h1>My own linear actuator</h1><p>A small geared motor, a printed gear and an M4 bolt, 47.5 mm long. Six of them drive the hand. Modelled in SolidWorks and simulated; not built yet.</p></section>
     <article class="doc">
       <header class="doc-bar"><span class="doc-file">actuator.md</span></header>
       <section class="fold-body plain">
@@ -34,25 +34,28 @@
           <div>
             <h3>Why make one</h3>
             <p>I used 72 mm closed for this LA-WR comparison. The <a href="https://github.com/John-A-Chen/Robo-Arm/tree/main/analysis">Hand 2 model</a> used 82.5 mm and 77.5 mm versions. The actuator set the length of the palm and gave me no position feedback. A shorter one with an encoder leaves room for a thumb and lets the software know where each finger is.</p>
-            <p>Mine uses an N20 gear motor with an encoder. The motor turns a steel gear, which turns a printed gear with a brass nut inside it. The screw is an M4 eye bolt: a square nut on its tail slides in a channel so it cannot spin, and the same nut is the hard stop at each end. A small thrust bearing takes the push.</p>
+            <p>Mine uses a 12 V N20 gear motor with an encoder. The motor turns a 20-tooth steel gear, which turns a printed gear with a brass nut inside it. An ordinary M4 bolt runs through that nut. Its hex head slides in a channel so it can’t spin, which means turning the nut pushes the bolt in or out. A small thrust bearing takes the push.</p>
           </div>
-          <figure><img src="../../assets/images/projects/robo-arm/renders/n20-actuator-open.jpg" alt="The actuator with its lid off, showing the motor, gears and screw" loading="lazy" /><figcaption>Lid off: motor, gear pair and screw.</figcaption></figure>
+          <figure><img src="../../assets/images/projects/robo-arm/renders/n20-actuator-d-open.webp" alt="The actuator with its lid off, showing the motor above, the gear pair and the bolt sliding in its channel" loading="lazy" /><figcaption>Lid off. Motor on top, the gear pair at the front, and the bolt below with its head in the channel.</figcaption></figure>
         </div>
         <div class="split gap">
-          <figure><img src="../../assets/images/projects/robo-arm/renders/n20-actuator-closed.jpg" alt="The actuator with its lid on" loading="lazy" /><figcaption>Lid on, held by six M2 screws.</figcaption></figure>
+          <figure><img src="../../assets/images/projects/robo-arm/renders/n20-actuator-d-closed.webp" alt="The actuator with its lid on, held by six screws, with nuts showing in slots along the side" loading="lazy" /><figcaption>Lid on. The nuts for its six M2 screws slide in from the sides.</figcaption></figure>
           <div>
             <h3>How short it got</h3>
-            <p>The first version was 50 mm closed. Making it strong enough took it to 52.8 mm. Turning the motor to the palm side and using a threaded eye bolt brought it down to 45 mm, with 14 mm of travel.</p>
-            <div class="bars"><div class="row"><span>Bought LA-WR</span><i style="--v:100%"></i><b>72</b></div><div class="row"><span>First version</span><i style="--v:69%"></i><b>50</b></div><div class="row"><span>Version 3</span><i style="--v:73%"></i><b>52.8</b></div><div class="row mine"><span>Current layout</span><i style="--v:62%"></i><b>45</b></div></div>
+            <p>The first version was 50 mm closed. Making it strong enough took it to 52.8 mm. Turning the motor to the palm side and threading the rod brought it down to 45 mm, with 14 mm of travel.</p>
+            <p>I then gave 2.5 mm back. I didn’t want any screws threading into plastic. The lid now screws into brass nuts, and the printed eye on the end of the bolt has a brass insert. That makes it 47.5 mm closed and 61.5 mm open, still about a third shorter than the one I was going to buy.</p>
+            <div class="bars"><div class="row"><span>Bought LA-WR</span><i style="--v:100%"></i><b>72</b></div><div class="row"><span>First version</span><i style="--v:69%"></i><b>50</b></div><div class="row"><span>Version 3</span><i style="--v:73%"></i><b>52.8</b></div><div class="row"><span>45 mm version</span><i style="--v:62%"></i><b>45</b></div><div class="row mine"><span>Now</span><i style="--v:66%"></i><b>47.5</b></div></div>
             <p class="small">Length closed, pin to pin, mm.</p>
           </div>
         </div>
         <div class="split gap">
           <div>
             <h3>What it gives up</h3>
-            <p>It pushes less: about 60 N by calculation, against 100 N for the bought one, and it is slower. The printed parts have a lowest safety factor of 2.8 in PLA and 2.6 in ABS in simulation. Wear, heat and creep are not covered, and those are the things a printed actuator tends to fail by.</p>
+            <p>It pushes less: about 60 N by calculation, against 100 N for the bought one, and it is slower. I simulated the printed parts well past that, at 160 N, which is about what the motor could do stalled.</p>
+            <div class="wide-table"><table><caption>Times the load before yielding, simulated. Target: 2.5.</caption><tr><th>Load</th><th>PLA</th><th>ABS</th></tr><tr><td>160 N into the closed stop</td><td>2.8</td><td>2.9</td></tr><tr><td>160 N push</td><td>2.7</td><td>2.8</td></tr><tr><td>160 N into the open stop</td><td>2.6</td><td>2.7</td></tr><tr><td>160 N push on the eye</td><td>2.5</td><td>2.6</td></tr><tr><td>100 N pull</td><td>4.2</td><td>4.4</td></tr></table></div>
+            <p>Wear, heat and creep are not covered, and those are the things a printed actuator tends to fail by. The hand uses a slimmer eye to fit between its plates, which is <a href="iteration-8.html#plates">weaker than this one</a>.</p>
             <h3>Testing it</h3>
-            <p>I modelled a bench stand for version 3 to measure push, speed and temperature. The next step is to buy one motor and eye bolt, measure them, print, and see whether it really makes 60 N.</p>
+            <p>I modelled a bench stand for version 3 to measure push, speed and temperature. The next step is to buy one set of parts, measure them, print a case, and see whether it really makes 60 N.</p>
           </div>
           <figure><img src="../../assets/images/projects/robo-arm/renders/n20-test-stand.jpg" alt="Bench stand holding the actuator" loading="lazy" /><figcaption>Test stand for version 3.</figcaption></figure>
         </div>
@@ -63,6 +66,6 @@
       <p>&copy; 2026 John Alfred Chen, Sydney</p>
       <img src="../../assets/images/profile/channels4_profile.jpg" alt="Drawing of a round pink bird sheltering under a leaf" width="52" height="52" loading="lazy" />
     </footer>
-    <script type="module" src="site.js?v=202612311846"></script>
+    <script type="module" src="site.js?v=202701022320"></script>
   </body>
 </html>

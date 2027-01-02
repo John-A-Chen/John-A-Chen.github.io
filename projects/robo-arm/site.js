@@ -1,5 +1,5 @@
 // Section bar, folding sections and full-size pictures for the robot hand write-ups.
-import { followScroll, initFolds } from "../../assets/js/site.js?v=202612311846";
+import { followScroll, initFolds } from "../../assets/js/site.js?v=202701022320";
 
 const nav = document.getElementById("tabs");
 if (nav?.querySelector("a[href^='#']")) followScroll(nav);

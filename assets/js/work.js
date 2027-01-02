@@ -1,5 +1,5 @@
-import { projects } from "../../data/projects.js?v=202612311846";
-import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=202612311846";
+import { projects } from "../../data/projects.js?v=202701022320";
+import { asset, initTabs, pictureFor, teamLabel, tintFor } from "./site.js?v=202701022320";
 
 // Order on the page. Projects not named here follow at the end.
 const order = ["robo-arm", "john-stm", "solid-connections", "mecanum-wheel-study", "holoassist", "holoassist-ai", "self-driving-car", "test-bench-vehicle", "matlab-welding-robot", "forestguard", "helical-heat-exchanger"];
@@ -8,7 +8,7 @@ const list = [...projects].sort((a, b) => rank(a) - rank(b));
 
 // Short versions for this page. Other projects use their summary.
 const intros = {
-  "robo-arm": "I wanted one motor to curl all three joints of a finger. Getting four of them into the palm left very little room for the thumb, so I designed my own 45 mm actuator.",
+  "robo-arm": "One motor curls all three joints of a finger. Four bought ones filled the palm and left no room for a thumb, so I designed a shorter actuator. The thumb can now pinch with the index finger, the middle finger or both.",
   "john-stm": "A desk clock and timer that changes when you turn it over, with a touchscreen and wireless charging. The circuit board is designed in Altium, the case in SolidWorks, and its program runs in a simulator. It isn’t built yet.",
   "solid-connections": "A wearable that counts steps and tells walking from running, tested at under 5% step-count error on one-minute walks and runs. I led integration in a team of four and wrote the routine that classifies walking pace.",
   "mecanum-wheel-study": "I could not afford the $90 set my class was buying, so I designed a mostly printable wheel that students can make themselves. The hub plates printed well. I’m still working on the rollers."
@@ -22,9 +22,9 @@ stage.innerHTML = list
     const picture = pictureFor(project);
     const art = project.slug === "robo-arm"
       ? `<picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="${asset('assets/images/home/hand-wave.png?v=angle2')}">
-          <source type="image/webp" srcset="${asset('assets/images/home/hand-wave.webp?v=angle2')}">
-          <img src="${asset('assets/images/home/hand-wave.gif?v=angle2')}" width="640" height="528" alt="" loading="lazy">
+          <source media="(prefers-reduced-motion: reduce)" srcset="${asset('assets/images/home/i9-hand.png')}">
+          <source type="image/webp" srcset="${asset('assets/images/home/i9-hand.webp')}">
+          <img src="${asset('assets/images/home/i9-hand.gif')}" width="640" height="528" alt="" loading="lazy">
         </picture>`
       : `<img src="${asset(picture.src)}" alt="" loading="lazy">`;
     return `<article class="show${picture.cut ? " cut" : picture.whole ? " whole" : ""}" data-panel="${project.slug}" style="--tint:${tintFor(project.slug)}" hidden>
